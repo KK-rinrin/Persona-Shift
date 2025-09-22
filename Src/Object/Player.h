@@ -1,0 +1,38 @@
+#pragma once
+#include <DxLib.h>
+
+class AnimationController;
+
+class Player
+{
+public:
+	// 定数
+	// アニメーションの再生速度
+	static constexpr float ANIM_SPEED = 20.0f;
+
+	// アニメーション種別
+	enum class ANIM_TYPE
+	{
+		IDLE,
+		WALK,
+		MAX
+	};
+
+	Player();
+	~Player();
+
+	void Init();	// 初期化
+	void Update();	// 更新
+	void Draw();	// 描画
+	void Delete();	// 解放
+
+private:
+	// アニメーション制御
+	AnimationController* animControll_;
+
+	// モデル情報
+	int modelId_;	// モデルID
+	VECTOR pos_;	// 座標
+	VECTOR angle_;	// 角度
+	VECTOR scale_;	// 拡大値
+};

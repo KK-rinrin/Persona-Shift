@@ -1,6 +1,7 @@
 #pragma once
 #include "SceneBase.h"
 class Grid;
+class Stage;
 
 class TitleScene : public SceneBase
 {
@@ -23,4 +24,6 @@ private:
 	// グリッド線
 	Grid* grid_;
 
+	// ステージ
+	Stage* stage_;
 };
