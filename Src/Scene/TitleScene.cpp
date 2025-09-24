@@ -5,12 +5,14 @@
 #include "../Manager/Camera.h"
 #include "../Object/Grid.h"
 #include "../Object/Stage.h"
+#include "../Object/Player.h"
 #include "TitleScene.h"
 
 TitleScene::TitleScene(void) : SceneBase()
 {
 	grid_ = nullptr;
 	stage_ = nullptr;
+	player_ = nullptr;
 }
 
 TitleScene::~TitleScene(void)
@@ -30,6 +32,10 @@ void TitleScene::Init(void)
 	// ステージ初期化
 	stage_ = new Stage();
 	stage_->Init();
+
+	// プレイヤー初期化
+	player_ = new Player();
+	player_->Init();
 }
 
 void TitleScene::Update(void)
@@ -39,6 +45,9 @@ void TitleScene::Update(void)
 
 	// ステージ更新
 	stage_->Update();
+
+	// プレイヤー更新
+	player_->Update();
 }
 
 void TitleScene::Draw(void)
@@ -48,6 +57,9 @@ void TitleScene::Draw(void)
 
 	// ステージ描画
 	stage_->Draw();
+
+	// プレイヤー描画
+	player_->Draw();
 }
 
 void TitleScene::Release(void)
@@ -59,4 +71,8 @@ void TitleScene::Release(void)
 	// ステージ解放
 	stage_->Delete();
 	delete stage_;
+
+	// プレイヤー解放
+	player_->Delete();
+	delete player_;
 }
