@@ -35,4 +35,7 @@ private:
 	VECTOR pos_;	// 座標
 	VECTOR angle_;	// 角度
 	VECTOR scale_;	// 拡大値
+
+	// ローカル角度
+	VECTOR localAngle_;
 };
