@@ -38,4 +38,17 @@ private:
 
 	// ローカル角度
 	VECTOR localAngle_;
+
+	// ??モデル
+	int diceModelId_;
+
+	VECTOR dicePos_;
+	VECTOR diceAngle_;
+	VECTOR diceScale_;
+
+	VECTOR diceLocalPos_;
+	VECTOR diceLocalAngle_;
+
+	void InitDice();
+	void SyncDice();
 };

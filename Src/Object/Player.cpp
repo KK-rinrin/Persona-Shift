@@ -46,6 +46,9 @@ void Player::Init()
 
 	// 初期アニメーションの再生
 	animControll_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+
+	// さいころの初期化
+	InitDice();
 }
 
 void Player::Update()
@@ -63,11 +66,18 @@ void Player::Update()
 
 	// アニメの更新
 	animControll_->Update();
+
+	// さいころのZ軸回転
+	diceAngle_.z += 0.01f;
+	if (AsoUtility::Rad2DegF(diceAngle_.z) >= 360.0f) { diceAngle_.z = 0.0f; }
+	SyncDice();
 }
 
 void Player::Draw()
 {
 	MV1DrawModel(modelId_);
+	MV1DrawModel(diceModelId_);
+
 	DrawFormatString(0, 50, 0xffffff,
 		"キャラ角度：（%.1f,%.1f,%.1f）",
 		AsoUtility::Rad2DegF(angle_.x),
@@ -79,4 +89,44 @@ void Player::Draw()
 void Player::Delete()
 {
 	MV1DeleteModel(modelId_);
+	MV1DeleteModel(diceModelId_);
+	delete animControll_;
+}
+
+void Player::InitDice()
+{
+	diceModelId_ = MV1LoadModel((Application::PATH_MODEL + "Dice.mv1").c_str());
+
+	diceScale_ = { 0.1f,0.1f,0.1f };
+	MV1SetScale(diceModelId_, diceScale_);
+
+	diceAngle_ = { 0.0f,0.0f,0.0f };
+	diceLocalAngle_ = { 0.0f,0.0f,0.0f };
+
+	// プレイヤーからの相対座標
+	diceLocalPos_ = { 200.0f,100.0f,0.0f };
+}
+
+void Player::SyncDice()
+{
+	// 行列の合成
+	MATRIX mat = MatrixUtility::Multiplication(diceLocalAngle_, diceAngle_);
+
+	// 親の回転行列
+	MATRIX pMat = MatrixUtility::GetMatrixRotateXYZ(angle_);
+
+	// 行列の合成
+	MATRIX sMat = MatrixUtility::Multiplication(mat, pMat);
+
+	// 行列を使用してモデルの角度を設定
+	MV1SetRotationMatrix(diceModelId_, sMat);
+
+	// さいころの相対座標を親の回転で回転させる
+	VECTOR localRotPos = VTransform(diceLocalPos_, sMat);
+
+	// さいころのワールド座標
+	dicePos_ = VAdd(localRotPos, pos_);
+
+	// さいころの位置を設定
+	MV1SetPosition(diceModelId_, dicePos_);
 }
