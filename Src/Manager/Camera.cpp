@@ -179,30 +179,30 @@ void Camera::MoveXYZDirection()
 	if (ins.IsNew(KEY_INPUT_RIGHT)) { angle_.y += rotPow; }
 	if (ins.IsNew(KEY_INPUT_LEFT)) { angle_.y -= rotPow; }
 
-	// WASDでカメラを移動する
-	const float movePow = 3.0f;
-	VECTOR dir = AsoUtility::VECTOR_ZERO;
+	//// WASDでカメラを移動する
+	//const float movePow = 3.0f;
+	//VECTOR dir = AsoUtility::VECTOR_ZERO;
 
-	if (ins.IsNew(KEY_INPUT_W)) { dir = { 0.0f,0.0f,1.0f }; }
-	if (ins.IsNew(KEY_INPUT_A)) { dir = { -1.0f,0.0f,0.0f }; }
-	if (ins.IsNew(KEY_INPUT_S)) { dir = { 0.0f,0.0f,-1.0f }; }
-	if (ins.IsNew(KEY_INPUT_D)) { dir = { 1.0f,0.0f,0.0f }; }
+	//if (ins.IsNew(KEY_INPUT_W)) { dir = { 0.0f,0.0f,1.0f }; }
+	//if (ins.IsNew(KEY_INPUT_A)) { dir = { -1.0f,0.0f,0.0f }; }
+	//if (ins.IsNew(KEY_INPUT_S)) { dir = { 0.0f,0.0f,-1.0f }; }
+	//if (ins.IsNew(KEY_INPUT_D)) { dir = { 1.0f,0.0f,0.0f }; }
 
-	// 動いていたら
-	if (!AsoUtility::EqualsVZero(dir))
-	{
-		// XYZの回転行列
-		// XZ平面移動にする場合はXZの回転を考慮しないようにする
-		MATRIX mat = MGetIdent();
+	//// 動いていたら
+	//if (!AsoUtility::EqualsVZero(dir))
+	//{
+	//	// XYZの回転行列
+	//	// XZ平面移動にする場合はXZの回転を考慮しないようにする
+	//	MATRIX mat = MGetIdent();
 
-		mat = MMult(mat, MGetRotX(angle_.x));
-		mat = MMult(mat, MGetRotY(angle_.y));
-		mat = MMult(mat, MGetRotZ(angle_.z));
+	//	mat = MMult(mat, MGetRotX(angle_.x));
+	//	mat = MMult(mat, MGetRotY(angle_.y));
+	//	mat = MMult(mat, MGetRotZ(angle_.z));
 
-		// 回転行列を使用して、ベクトルを回転させる
-		VECTOR moveDir = VTransform(dir, mat);
+	//	// 回転行列を使用して、ベクトルを回転させる
+	//	VECTOR moveDir = VTransform(dir, mat);
 
-		// 方向＊スピードで移動量を作成して座標に足す
-		pos_ = VAdd(pos_, VScale(moveDir, movePow));
-	}
+	//	// 方向＊スピードで移動量を作成して座標に足す
+	//	pos_ = VAdd(pos_, VScale(moveDir, movePow));
+	//}
 }

@@ -363,4 +363,31 @@ bool InputManager::IsPadBtnTrgUp(JOYPAD_NO no, JOYPAD_BTN btn) const
 	return padInfos_[static_cast<int>(no)].IsTrgUp[static_cast<int>(btn)];
 }
 
+VECTOR InputManager::GetDirectionXZAKey(int aKeyX, int aKeyY)
+{
+	VECTOR ret = { 0.0f,0.0f,0.0f };
+	
+	// スティックの入力値を-1.0～1.0に正規化
+	float dirX = static_cast<float>(aKeyX) / AKEY_VAL_MAX;
+	float dirZ = static_cast<float>(aKeyY) / AKEY_VAL_MAX;
+
+	// 平方根により、おおよその最大値が1.0となる
+	float len = sqrtf(dirX * dirX + dirZ * dirZ);
+
+	// しきい値より低いか？
+	if (len < THRESHOLD)
+	{
+		return ret;		// (0.0f, 0.0f, 0.0f)
+	}
+
+	float scale = (len - THRESHOLD) / (1.0 - THRESHOLD);
+	dirX = (dirX / len) * scale;
+	dirZ = (dirZ / len) * scale;
+
+	// Zは前に倒すとマイナス値が返ってくるので反転
+	ret = VNorm({ dirX,0.0f,-dirZ });
+
+	return ret;
+}
+
 

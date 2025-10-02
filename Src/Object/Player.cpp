@@ -3,6 +3,9 @@
 #include "../Utility/AsoUtility.h"
 #include "../Utility/MatrixUtility.h"
 #include "../Object/Common/AnimationController.h"
+#include "../Manager/InputManager.h"
+#include "../Manager/SceneManager.h"
+#include "../Manager/Camera.h"
 
 Player::Player()
 {
@@ -54,15 +57,19 @@ void Player::Init()
 void Player::Update()
 {
 
-	//	モデルの総回転
-	angle_.y += 0.01f;
-	if (AsoUtility::Rad2DegF(angle_.y) >= 360.0f) { angle_.y = 0.0f; }
+	////	モデルの総回転
+	//angle_.y += 0.01f;
+	//if (AsoUtility::Rad2DegF(angle_.y) >= 360.0f) { angle_.y = 0.0f; }
 
 	// 行列の合成（子、親と指定すると親⇒子の順に適用される）
 	MATRIX mat = MatrixUtility::Multiplication(localAngle_, angle_);
 
 	// 回転行列をモデルに反映
 	MV1SetRotationMatrix(modelId_, mat);
+
+	// プレイヤーの移動処理
+	Move();
+	MV1SetPosition(modelId_, pos_);
 
 	// アニメの更新
 	animControll_->Update();
@@ -91,6 +98,48 @@ void Player::Delete()
 	MV1DeleteModel(modelId_);
 	MV1DeleteModel(diceModelId_);
 	delete animControll_;
+}
+
+void Player::Move()
+{
+	auto& ins = InputManager::GetInstance();
+
+	// カメラの角度を取得
+	VECTOR cameraAngle = SceneManager::GetInstance().GetCamera()->GetAngle();
+	
+	// 移動量
+	const float MOVE_POW = 5.0f;
+	VECTOR dir = { 0.0f,0.0f,0.0f };
+
+	// WASD移動
+	if (ins.IsNew(KEY_INPUT_W)) { dir = { 0.0f,0.0f,1.0f }; }
+	if (ins.IsNew(KEY_INPUT_A)) { dir = { -1.0f,0.0f,0.0f }; }
+	if (ins.IsNew(KEY_INPUT_S)) { dir = { 0.0f,0.0f,-1.0f }; }
+	if (ins.IsNew(KEY_INPUT_D)) { dir = { 1.0f,0.0f,0.0f }; }
+
+	if (GetJoypadNum() != 0){
+		// 接続されているゲームパッド１の情報を取得
+		InputManager::JOYPAD_IN_STATE padState =
+			ins.GetJPadInputState(InputManager::JOYPAD_NO::PAD1);
+
+		// アナログキーの入力値から方向を取得
+		dir = ins.GetDirectionXZAKey(padState.AKeyLX, padState.AKeyLY);
+	}
+
+	// 移動しているか
+	if (!AsoUtility::EqualsVZero(dir))
+	{
+		// XYZの回転行列
+		MATRIX mat = MGetIdent();
+		mat = MMult(mat, MGetRotY(cameraAngle.y));
+		
+		// 回転行列を使用してベクトルを回転させる
+		VECTOR moveDir = VTransform(dir, mat);
+
+		// 方向＊スピードで移動量を作成して座標に足す
+		pos_ = VAdd(pos_, VScale(moveDir, MOVE_POW));
+	}
+
 }
 
 void Player::InitDice()
@@ -122,7 +171,7 @@ void Player::SyncDice()
 	MV1SetRotationMatrix(diceModelId_, sMat);
 
 	// さいころの相対座標を親の回転で回転させる
-	VECTOR localRotPos = VTransform(diceLocalPos_, sMat);
+	VECTOR localRotPos = VTransform(diceLocalPos_, pMat);
 
 	// さいころのワールド座標
 	dicePos_ = VAdd(localRotPos, pos_);

@@ -49,6 +49,8 @@ private:
 	VECTOR diceLocalPos_;
 	VECTOR diceLocalAngle_;
 
+	void Move();
+
 	void InitDice();
 	void SyncDice();
 };
