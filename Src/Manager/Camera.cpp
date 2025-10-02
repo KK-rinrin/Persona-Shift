@@ -60,8 +60,18 @@ void Camera::SetBeforeDrawFree()
 	// ②角度によるXZ平面の移動
 	//MoveXZAngle();
 
-	// ③方向回転によるXYZの移動
-	MoveXYZDirection();
+	// ゲームパッドの接続数で処理を分ける
+	if (GetJoypadNum() == 0)
+	{
+		// ③方向回転によるXYZの移動
+		MoveXYZDirection();
+	}
+	else
+	{
+		// ③方向回転によるXYZの移動（げーむぱっど）
+		MoveXYZDirectionPad();
+	}
+
 
 }
 
@@ -205,4 +215,29 @@ void Camera::MoveXYZDirection()
 	//	// 方向＊スピードで移動量を作成して座標に足す
 	//	pos_ = VAdd(pos_, VScale(moveDir, movePow));
 	//}
+}
+
+void Camera::MoveXYZDirectionPad()
+{
+	auto& ins = InputManager::GetInstance();
+
+	// 接続されているゲームパッドの情報を取得
+	InputManager::JOYPAD_IN_STATE padState =
+		ins.GetJPadInputState(InputManager::JOYPAD_NO::PAD1);
+
+	VECTOR dir = { 0.0f,0.0f,0.0f };
+
+	const float ROT_POW_DEG = 2.0f;
+	const float ROT_POW = ROT_POW_DEG * DX_PI_F / 180.0f;
+
+	// 右スティックの傾き
+	dir = ins.GetDirectionXZAKey(padState.AKeyRX, padState.AKeyRY);
+
+	// 右スティック左右の傾き
+	angle_.y += dir.x * ROT_POW;
+
+	// 右スティック上下の傾き
+	angle_.x += dir.z * -ROT_POW;
+
+
 }

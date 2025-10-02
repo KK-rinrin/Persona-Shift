@@ -24,6 +24,9 @@ void Player::Init()
 	angle_ = AsoUtility::VECTOR_ZERO;
 	localAngle_ = { 0.0f,AsoUtility::Deg2RadF(180.0f),0.0f };
 
+	// 角度から方向を変換する
+	moveDir_ = { sinf(angle_.y),0.0f,cosf(angle_.y) };
+
 	// 行列の合成（子、親と指定すると親⇒子の順に適用される）
 	MATRIX mat = MatrixUtility::Multiplication(localAngle_, angle_);
 
@@ -60,6 +63,9 @@ void Player::Update()
 	////	モデルの総回転
 	//angle_.y += 0.01f;
 	//if (AsoUtility::Rad2DegF(angle_.y) >= 360.0f) { angle_.y = 0.0f; }
+
+	// プレイヤーの遅延回転処理
+	DelayRotate();
 
 	// 行列の合成（子、親と指定すると親⇒子の順に適用される）
 	MATRIX mat = MatrixUtility::Multiplication(localAngle_, angle_);
@@ -134,11 +140,24 @@ void Player::Move()
 		mat = MMult(mat, MGetRotY(cameraAngle.y));
 		
 		// 回転行列を使用してベクトルを回転させる
-		VECTOR moveDir = VTransform(dir, mat);
+		moveDir_ = VTransform(dir, mat);
+
+		// 移動方向から角度に変換する
+		// angle_.y = atan2f(moveDir.x, moveDir.z);
 
 		// 方向＊スピードで移動量を作成して座標に足す
-		pos_ = VAdd(pos_, VScale(moveDir, MOVE_POW));
+		pos_ = VAdd(pos_, VScale(moveDir_, MOVE_POW));
 	}
+
+}
+
+void Player::DelayRotate()
+{
+	// 移動方向から角度に変換する
+	float goal = atan2f(moveDir_.x, moveDir_.z);
+
+	// 最短経路で補間
+	angle_.y = AsoUtility::LerpAngle(angle_.y, goal, 0.2f);
 
 }
 

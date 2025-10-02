@@ -39,7 +39,16 @@ private:
 	// ローカル角度
 	VECTOR localAngle_;
 
-	// ??モデル
+	//移動方向
+	VECTOR moveDir_;
+
+	// プレイヤー移動
+	void Move();
+
+	// プレイヤーの遅延回転処理
+	void DelayRotate();
+
+	// さいころモデル
 	int diceModelId_;
 
 	VECTOR dicePos_;
@@ -48,8 +57,6 @@ private:
 
 	VECTOR diceLocalPos_;
 	VECTOR diceLocalAngle_;
-
-	void Move();
 
 	void InitDice();
 	void SyncDice();

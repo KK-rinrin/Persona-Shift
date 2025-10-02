@@ -168,6 +168,20 @@ int AsoUtility::DirNearAroundDeg(float from, float to)
 
 }
 
+float AsoUtility::NormalizeAngle(float rad)
+{
+    while (rad > DX_PI_F)
+    {
+        rad -= DX_TWO_PI_F;
+    }
+    while (rad < -DX_PI_F)
+    {
+        rad += DX_TWO_PI_F;
+    }
+
+    return rad;
+}
+
 int AsoUtility::Lerp(int start, int end, float t)
 {
     // üŒ`•âŠÔ
@@ -268,6 +282,13 @@ double AsoUtility::LerpDeg(double start, double end, double t)
 
     return ret;
 
+}
+
+float AsoUtility::LerpAngle(float start, float end, float t)
+{
+    float diff = NormalizeAngle(end - start);   // Å’ZŒo˜H‚ÌŠp“x·‚ðŒvŽZ
+
+    return start + diff * t;    // ·•ª‚¾‚¯•âŠÔ‚µ‚Ä‘«‚·
 }
 
 COLOR_F AsoUtility::Lerp(const COLOR_F& start, const COLOR_F& end, float t)

@@ -77,4 +77,6 @@ private:
 	// 方向回転によるXYZの移動
 	void MoveXYZDirection();
 
+	// 方向回転によるXYZの移動（ゲームパッド）
+	void MoveXYZDirectionPad();
 };

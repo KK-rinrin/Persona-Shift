@@ -58,6 +58,9 @@ public:
 	
 	// 回転が少ない方の回転向きを取得する(時計回り:1、反時計回り:-1)
 	static int DirNearAroundDeg(float from, float to);
+
+	// 角度を-π～πに正規化
+	static float NormalizeAngle(float rad);
 	
 	// 線形補間
 	static int Lerp(int start, int end, float t);
@@ -69,9 +72,12 @@ public:
 	// 角度の線形補間
 	static double LerpDeg(double start, double end, double t);
 
+	// 角度の線形補間（常に最短経路）
+	static float LerpAngle(float start, float end, float t);
+
 	// 色の線形補間
 	static COLOR_F Lerp(const COLOR_F& start, const COLOR_F& end, float t);
-
+	
 	// ベジェ曲線
 	static Vector2 Bezier(const Vector2& p1, const Vector2& p2, const Vector2& p3, float t);
 	static VECTOR Bezier(const VECTOR& p1, const VECTOR& p2, const VECTOR& p3, float t);
