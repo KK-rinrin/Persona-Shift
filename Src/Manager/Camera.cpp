@@ -92,18 +92,19 @@ void Camera::SetBeforeDrawFollow()
 		MoveXYZDirectionPad();
 	}
 
-	// 注視点の移動
-	VECTOR followPos = follow_->GetPos();
-	targetPos_ = followPos;
-
 	// カメラの移動
 	// カメラの回転行列
 	MATRIX mat = MGetIdent();
 	mat = MMult(mat, MGetRotX(angle_.x));
 	mat = MMult(mat, MGetRotY(angle_.y));
+	
+	// 注視点の移動
+	VECTOR followPos = follow_->GetPos();
+	VECTOR targetLocalRotPos = VTransform(FOLLOW_TARGET_LOCAL_POS, mat);
+	targetPos_ = VAdd(followPos,targetLocalRotPos);
 
 	// 相対座標を回転させて、回転後の相対座標を取得する
-	VECTOR localRotPos = VTransform(FOLLOW_LOCAL_POS, mat);
+	VECTOR localRotPos = VTransform(FOLLOW_CAMERA_LOCAL_POS, mat);
 
 	// 相対座標からワールド座標に直してカメラ座標とする
 	pos_ = VAdd(followPos, localRotPos);
