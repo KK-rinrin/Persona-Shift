@@ -1,7 +1,7 @@
 #include "Camera.h"
 #include "InputManager.h"
 #include "../Utility/AsoUtility.h"
-#include "../Object/Player.h"
+#include "../Object/Actor/Player.h"
 
 Camera::Camera(void)
 {

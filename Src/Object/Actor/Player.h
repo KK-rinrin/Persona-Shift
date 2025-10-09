@@ -1,9 +1,10 @@
 #pragma once
 #include <DxLib.h>
+#include "ActorBase.h"
 
 class AnimationController;
 
-class Player
+class Player : public ActorBase
 {
 public:
 	// 定数
@@ -21,34 +22,25 @@ public:
 	Player();
 	~Player();
 
-	void Init();	// 初期化
-	void Update();	// 更新
-	void Draw();	// 描画
-	void Delete();	// 解放
-
-	VECTOR GetPos(void) { return pos_; }
+	void Update() override;	// 更新
+	void Draw() override;	// 描画
+	void Delete() override;	// 解放
 
 private:
-	// アニメーション制御
-	AnimationController* animControll_;
+	// ロード
+	void Load() override;
 
-	// モデル情報
-	int modelId_;	// モデルID
-	VECTOR pos_;	// 座標
-	VECTOR angle_;	// 角度
-	VECTOR scale_;	// 拡大値
+	// 大きさ、回転、座標の初期化
+	void InitTransform() override;
 
-	// ローカル角度
-	VECTOR localAngle_;
+	// アニメーションの初期化
+	void InitAnimation() override;
 
-	//移動方向
-	VECTOR moveDir_;
+	// 初期化後の個別処理
+	void InitPost() override;
 
-	// 入力値の補間
-	VECTOR prevInputDir_;
-	
 	// プレイヤー移動
-	void Move();
+	void Move() override;
 
 	// プレイヤーの遅延回転処理
 	void DelayRotate();

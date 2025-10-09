@@ -10,11 +10,14 @@ public:
 	~ActorBase();
 
 	void Init();
-	void Update();
-	void Draw();
-	void Delete();
+	virtual void Update();
+	virtual void Draw();
+	virtual void Delete();
 
-private:
+	// 座標を取得
+	const VECTOR& GetPos() const { return pos_; }
+
+protected:
 
 	// アニメーション制御
 	AnimationController* animCont_;

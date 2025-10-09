@@ -21,8 +21,8 @@ void ActorBase::Init()
 	// transform初期化
 	InitTransform();
 
-	// 大きさ、回転、ざひょうのモデル設定
-	InitTransformPost();
+	//// 大きさ、回転、ざひょうのモデル設定
+	//InitTransformPost();
 
 	// アニメーションの初期化
 	InitAnimation();

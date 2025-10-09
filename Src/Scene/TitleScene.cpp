@@ -5,14 +5,16 @@
 #include "../Manager/Camera.h"
 #include "../Object/Grid.h"
 #include "../Object/Stage.h"
-#include "../Object/Player.h"
+#include "../Object/Actor/Player.h"
 #include "TitleScene.h"
+#include "../Object/Actor/Enemy.h"
 
 TitleScene::TitleScene(void) : SceneBase()
 {
 	grid_ = nullptr;
 	stage_ = nullptr;
 	player_ = nullptr;
+	enemy_ = nullptr;
 }
 
 TitleScene::~TitleScene(void)
@@ -33,6 +35,10 @@ void TitleScene::Init(void)
 	player_ = new Player();
 	player_->Init();
 
+	// エネミー初期化
+	enemy_ = new Enemy();
+	enemy_->Init();
+	
 	// カメラモードの変更
 	Camera* camera = SceneManager::GetInstance().GetCamera();
 	camera->SetFollow(player_);
@@ -50,6 +56,9 @@ void TitleScene::Update(void)
 
 	// プレイヤー更新
 	player_->Update();
+
+	// エネミー更新
+	enemy_->Update();
 }
 
 void TitleScene::Draw(void)
@@ -62,6 +71,9 @@ void TitleScene::Draw(void)
 
 	// プレイヤー描画
 	player_->Draw();
+
+	// エネミー描画
+	enemy_->Draw();
 }
 
 void TitleScene::Release(void)
@@ -77,4 +89,8 @@ void TitleScene::Release(void)
 	// プレイヤー解放
 	player_->Delete();
 	delete player_;
+
+	// エネミー解放
+	enemy_->Delete();
+	delete enemy_;
 }

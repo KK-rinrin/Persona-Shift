@@ -1,11 +1,11 @@
 #include "Player.h"
-#include "../Application.h"
-#include "../Utility/AsoUtility.h"
-#include "../Utility/MatrixUtility.h"
-#include "../Object/Common/AnimationController.h"
-#include "../Manager/InputManager.h"
-#include "../Manager/SceneManager.h"
-#include "../Manager/Camera.h"
+#include "../../Application.h"
+#include "../../Utility/AsoUtility.h"
+#include "../../Utility/MatrixUtility.h"
+#include "../Common/AnimationController.h"
+#include "../../Manager/InputManager.h"
+#include "../../Manager/SceneManager.h"
+#include "../../Manager/Camera.h"
 
 Player::Player()
 {
@@ -15,11 +15,15 @@ Player::~Player()
 {
 }
 
-void Player::Init()
+void Player::Load()
 {
 	// モデルの読み込み
 	modelId_ = MV1LoadModel((Application::PATH_MODEL + "Player/Player.mv1").c_str());
 
+}
+
+void Player::InitTransform()
+{
 	// モデルの角度
 	angle_ = AsoUtility::VECTOR_ZERO;
 	localAngle_ = { 0.0f,AsoUtility::Deg2RadF(180.0f),0.0f };
@@ -37,49 +41,36 @@ void Player::Init()
 	// モデルの位置設定
 	pos_ = AsoUtility::VECTOR_ZERO;
 	MV1SetPosition(modelId_, pos_);
+}
 
+void Player::InitAnimation()
+{
 	// モデルアニメーション制御の初期化
-	animControll_ = new AnimationController(modelId_);
+	animCont_ = new AnimationController(modelId_);
 
 	// アニメーションの追加
-	animControll_->Add(
+	animCont_->Add(
 		static_cast<int>(ANIM_TYPE::IDLE), 30.0f,
 		Application::PATH_MODEL + "Player/Idle.mv1"
 	);
-	animControll_->Add(
+	animCont_->Add(
 		static_cast<int>(ANIM_TYPE::WALK), 30.0f,
 		Application::PATH_MODEL + "Player/Walk.mv1"
 	);
 
 	// 初期アニメーションの再生
-	animControll_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+	animCont_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+}
 
+void Player::InitPost()
+{
 	// さいころの初期化
 	InitDice();
 }
 
 void Player::Update()
 {
-
-	////	モデルの総回転
-	//angle_.y += 0.01f;
-	//if (AsoUtility::Rad2DegF(angle_.y) >= 360.0f) { angle_.y = 0.0f; }
-
-	// プレイヤーの遅延回転処理
-	DelayRotate();
-
-	// 行列の合成（子、親と指定すると親⇒子の順に適用される）
-	MATRIX mat = MatrixUtility::Multiplication(localAngle_, angle_);
-
-	// 回転行列をモデルに反映
-	MV1SetRotationMatrix(modelId_, mat);
-
-	// プレイヤーの移動処理
-	Move();
-	MV1SetPosition(modelId_, pos_);
-
-	// アニメの更新
-	animControll_->Update();
+	ActorBase::Update();
 
 	// さいころのZ軸回転
 	diceAngle_.z += 0.01f;
@@ -89,7 +80,8 @@ void Player::Update()
 
 void Player::Draw()
 {
-	MV1DrawModel(modelId_);
+	ActorBase::Draw();
+
 	MV1DrawModel(diceModelId_);
 
 	DrawFormatString(0, 50, 0xffffff,
@@ -102,10 +94,10 @@ void Player::Draw()
 
 void Player::Delete()
 {
-	MV1DeleteModel(modelId_);
+	ActorBase::Delete();
 	MV1DeleteModel(diceModelId_);
-	delete animControll_;
 }
+
 
 void Player::Move()
 {
@@ -159,23 +151,13 @@ void Player::Move()
 		pos_ = VAdd(pos_, VScale(moveDir_, MOVE_POW));
 
 		// 歩くアニメ
-		animControll_->Play(static_cast<int>(ANIM_TYPE::WALK));
+		animCont_->Play(static_cast<int>(ANIM_TYPE::WALK));
 	}
 	else
 	{
-		animControll_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+		animCont_->Play(static_cast<int>(ANIM_TYPE::IDLE));
 
 	}
-
-}
-
-void Player::DelayRotate()
-{
-	// 移動方向から角度に変換する
-	float goal = atan2f(moveDir_.x, moveDir_.z);
-
-	// 最短経路で補間
-	angle_.y = AsoUtility::LerpAngle(angle_.y, goal, 0.2f);
 
 }
 

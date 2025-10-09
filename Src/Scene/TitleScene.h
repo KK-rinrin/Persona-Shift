@@ -3,6 +3,7 @@
 class Grid;
 class Stage;
 class Player;
+class Enemy;
 
 class TitleScene : public SceneBase
 {
@@ -30,4 +31,7 @@ private:
 
 	// プレイヤー
 	Player* player_;
+
+	// エネミー
+	Enemy* enemy_;
 };
