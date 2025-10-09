@@ -26,6 +26,7 @@ void Player::Init()
 
 	// 角度から方向を変換する
 	moveDir_ = { sinf(angle_.y),0.0f,cosf(angle_.y) };
+	prevInputDir_ = moveDir_;
 
 	// 行列の合成（子、親と指定すると親⇒子の順に適用される）
 	MATRIX mat = MatrixUtility::Multiplication(localAngle_, angle_);
@@ -135,6 +136,15 @@ void Player::Move()
 	// 移動しているか
 	if (!AsoUtility::EqualsVZero(dir))
 	{
+		// 入力値の補間
+		const float SMOOTH = 0.10f;
+		dir.x = prevInputDir_.x + (dir.x - prevInputDir_.x) * SMOOTH;
+		dir.y = prevInputDir_.y + (dir.y - prevInputDir_.y) * SMOOTH;
+		dir.z = prevInputDir_.z + (dir.z - prevInputDir_.z) * SMOOTH;
+		prevInputDir_ = dir;
+
+		dir = VNorm(dir);
+		
 		// XYZの回転行列
 		MATRIX mat = MGetIdent();
 		mat = MMult(mat, MGetRotY(cameraAngle.y));
@@ -147,6 +157,14 @@ void Player::Move()
 
 		// 方向＊スピードで移動量を作成して座標に足す
 		pos_ = VAdd(pos_, VScale(moveDir_, MOVE_POW));
+
+		// 歩くアニメ
+		animControll_->Play(static_cast<int>(ANIM_TYPE::WALK));
+	}
+	else
+	{
+		animControll_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+
 	}
 
 }

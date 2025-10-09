@@ -1,6 +1,8 @@
 #pragma once
 #include <DxLib.h>
 
+class Player;
+
 class Camera
 {
 public:
@@ -9,7 +11,10 @@ public:
 	static constexpr VECTOR DEFAULT_POS = { 0.0f,200.0f,-500.0f };
 
 	// カメラの初期角度
-	static constexpr VECTOR DEFAULT_ANGLE = { 30.0f * DX_PI_F / 180.0f,0.0f,0.0f };
+	static constexpr VECTOR DEFAULT_ANGLE = { 0.0f,0.0f,0.0f };
+
+	// 追従対象からの相対座標
+	static constexpr VECTOR FOLLOW_LOCAL_POS = { 0.0f,300.0f,-400.0f };
 
 	// カメラのクリップ範囲
 	static constexpr float VIEW_NEAR = 1.0f;
@@ -21,6 +26,7 @@ public:
 		NONE,
 		FIXED_POINT,	// 定点カメラ
 		FREE,			// フリーカメラ
+		FOLLOW,			// 追従カメラ
 	};
 
 public:
@@ -41,6 +47,7 @@ public:
 	void SetBeforeDraw(void);
 	void SetBeforeDrawFixedPoint();
 	void SetBeforeDrawFree();
+	void SetBeforeDrawFollow();
 
 	// デバッグ用描画
 	void DrawDebug(void);
@@ -54,10 +61,22 @@ public:
 	// 角度の取得
 	const VECTOR& GetAngle(void) const;
 
+	// 注視点の取得
+	const VECTOR& GetTargetPos() const { return targetPos_; }
+
 	// カメラモード変更
 	void ChangeMode(MODE mode);
 
+	// 追従対象の設定
+	void SetFollow(Player* follow) { follow_ = follow; }
+
 private:
+
+	// 追従対象
+	Player* follow_;
+
+	// 注視点
+	VECTOR targetPos_;
 
 	// カメラモード
 	MODE mode_;

@@ -1,6 +1,7 @@
 #include "Camera.h"
 #include "InputManager.h"
 #include "../Utility/AsoUtility.h"
+#include "../Object/Player.h"
 
 Camera::Camera(void)
 {
@@ -22,6 +23,7 @@ void Camera::Init(void)
 	
 	// カメラの所為角度
 	angle_ = DEFAULT_ANGLE;
+
 }
 
 void Camera::Update(void)
@@ -41,15 +43,17 @@ void Camera::SetBeforeDraw(void)
 	case Camera::MODE::FREE:
 		SetBeforeDrawFree();
 		break;
+	case Camera::MODE::FOLLOW:
+		SetBeforeDrawFollow();
+		break;
 	}
-
-	SetCameraPositionAndAngle(
-		pos_, angle_.x, angle_.y, angle_.z);
 }
 
 void Camera::SetBeforeDrawFixedPoint()
 {
 	// 何もしない
+	SetCameraPositionAndAngle(
+		pos_, angle_.x, angle_.y, angle_.z);
 }
 
 void Camera::SetBeforeDrawFree()
@@ -72,7 +76,42 @@ void Camera::SetBeforeDrawFree()
 		MoveXYZDirectionPad();
 	}
 
+	SetCameraPositionAndAngle(
+		pos_, angle_.x, angle_.y, angle_.z);
+}
 
+void Camera::SetBeforeDrawFollow()
+{
+	// ゲームパッドの数を確認
+	if (GetJoypadNum() == 0)
+	{
+		MoveXYZDirection();
+	}
+	else
+	{
+		MoveXYZDirectionPad();
+	}
+
+	// 注視点の移動
+	VECTOR followPos = follow_->GetPos();
+	targetPos_ = followPos;
+
+	// カメラの移動
+	// カメラの回転行列
+	MATRIX mat = MGetIdent();
+	mat = MMult(mat, MGetRotX(angle_.x));
+	mat = MMult(mat, MGetRotY(angle_.y));
+
+	// 相対座標を回転させて、回転後の相対座標を取得する
+	VECTOR localRotPos = VTransform(FOLLOW_LOCAL_POS, mat);
+
+	// 相対座標からワールド座標に直してカメラ座標とする
+	pos_ = VAdd(followPos, localRotPos);
+
+	// カメラの上方向を計算
+	VECTOR up = VTransform(AsoUtility::DIR_U, mat);
+
+	SetCameraPositionAndTargetAndUpVec(pos_, targetPos_, up);
 }
 
 void Camera::DrawDebug(void)
@@ -111,6 +150,8 @@ void Camera::ChangeMode(MODE mode)
 	case Camera::MODE::FIXED_POINT:
 		break;
 	case Camera::MODE::FREE:
+		break;
+	case Camera::MODE::FOLLOW:
 		break;
 	}
 }

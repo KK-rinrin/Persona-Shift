@@ -21,10 +21,6 @@ TitleScene::~TitleScene(void)
 
 void TitleScene::Init(void)
 {
-	// カメラモードの変更
-	Camera* camera = SceneManager::GetInstance().GetCamera();
-	camera->ChangeMode(Camera::MODE::FREE);
-
 	// グリッド初期化
 	grid_ = new Grid();
 	grid_->Init();
@@ -36,6 +32,12 @@ void TitleScene::Init(void)
 	// プレイヤー初期化
 	player_ = new Player();
 	player_->Init();
+
+	// カメラモードの変更
+	Camera* camera = SceneManager::GetInstance().GetCamera();
+	camera->SetFollow(player_);
+	camera->ChangeMode(Camera::MODE::FOLLOW);
+
 }
 
 void TitleScene::Update(void)
