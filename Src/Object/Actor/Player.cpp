@@ -41,6 +41,8 @@ void Player::InitTransform()
 	// ƒ‚ƒfƒ‹‚ÌˆÊ’uİ’è
 	pos_ = AsoUtility::VECTOR_ZERO;
 	MV1SetPosition(modelId_, pos_);
+
+	isColl_ = true;
 }
 
 void Player::InitAnimation()

@@ -17,6 +17,11 @@ public:
 	// 座標を取得
 	const VECTOR& GetPos() const { return pos_; }
 
+	// ステージと衝突
+	void CollisionStage(const VECTOR& pos);
+
+	bool GetColl() { return isColl_; }
+
 protected:
 
 	// アニメーション制御
@@ -36,8 +41,13 @@ protected:
 	// 移動方向
 	VECTOR moveDir_;
 
+	// ジャンプ力
+	float jumpPow_;
+
 	// 入力値の補間
 	VECTOR prevInputDir_;
+
+	bool isColl_;
 	
 	// ロード
 	virtual void Load() = 0;

@@ -12,6 +12,8 @@ public:
 	void Draw();	// 描画
 	void Delete();	// 解放
 
+	int GetModelId() { return modelId_; }
+
 private:
 	// ステージのモデルID
 	int modelId_;

@@ -21,6 +21,9 @@ void Stage::Init()
 
 	// ƒ‚ƒfƒ‹‚ÌˆÊ’u‚ğİ’è
 	MV1SetPosition(modelId_, pos_);
+
+	// Õ“Ë”»’èî•ñ‚Ì\’z
+	MV1SetupCollInfo(modelId_, -1);
 }
 
 void Stage::Update()

@@ -1,9 +1,10 @@
 #pragma once
 #include "SceneBase.h"
+#include <vector>
+
 class Grid;
 class Stage;
-class Player;
-class Enemy;
+class ActorBase;
 
 class TitleScene : public SceneBase
 {
@@ -29,9 +30,12 @@ private:
 	// ステージ
 	Stage* stage_;
 
-	// プレイヤー
-	Player* player_;
+	// すべてのあくたー
+	std::vector<ActorBase*> allActor_;
 
-	// エネミー
-	Enemy* enemy_;
+	// 衝突判定(床)
+	void FieldCollision(ActorBase* actor);
+
+	// 衝突判定（壁）
+	void WallCollision(ActorBase* actor);
 };

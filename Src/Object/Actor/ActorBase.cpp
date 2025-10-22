@@ -7,6 +7,10 @@
 
 ActorBase::ActorBase()
 {
+	angle_ = { 0.0f,0.0f,0.0f };
+	animType_ = 0;
+	jumpPow_ = 0.0f;
+	isColl_ = true;
 }
 
 ActorBase::~ActorBase()
@@ -45,6 +49,14 @@ void ActorBase::Update()
 
 	// 移動処理
 	Move();
+
+	// 重力処理（加速度を速度に加算させる）
+	jumpPow_ -= 0.8f;
+
+	// プレイヤーの座標に移動量を加算する
+	pos_.y += jumpPow_;
+
+	// モデルに座標を反映
 	MV1SetPosition(modelId_, pos_);
 
 	// アニメーションの更新
@@ -62,6 +74,13 @@ void ActorBase::Delete()
 
 	animCont_->Delete();
 	delete animCont_;
+}
+
+void ActorBase::CollisionStage(const VECTOR& pos)
+{
+	// 衝突判定に指定座標を押し戻す
+	pos_ = pos;
+	jumpPow_ = 0.0f;
 }
 
 void ActorBase::InitTransformPost()
