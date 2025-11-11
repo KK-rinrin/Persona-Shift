@@ -60,5 +60,8 @@ private:
 	//@‚³‚­‚Ä‚«
 	void Search();
 
+	// ˆÚ“®
+	void Move() override;
+
 
 };

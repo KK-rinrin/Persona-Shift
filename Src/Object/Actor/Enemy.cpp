@@ -21,6 +21,8 @@ void Enemy::Update()
 
 	// õ“G
 	Search();
+
+	Move();
 }
 
 void Enemy::Draw()
@@ -182,4 +184,9 @@ void Enemy::Search()
 	{
 		isHearPlayer_ = true;
 	}
+}
+
+void Enemy::Move()
+{
+	
 }
