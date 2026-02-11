@@ -22,7 +22,7 @@ public:
 	enum class SCENE_ID
 	{
 		NONE,
-		Game,
+		TITLE,
 		GAME
 	};
 	
@@ -34,9 +34,6 @@ public:
 
 	// 初期化
 	void Init(void);
-	
-	// 3Dの初期化
-	void Init3D(void);
 
 	// 更新
 	void Update(void);
@@ -55,9 +52,6 @@ public:
 
 	// デルタタイムの取得
 	float GetDeltaTime(void) const;
-
-	// カメラの取得
-	Camera* GetCamera(void) const;
 
 private:
 

@@ -30,6 +30,10 @@ void GameScene::Init(void)
 
 }
 
+void GameScene::Load(void)
+{
+}
+
 void GameScene::Update(void)
 {
 	for (auto actor : allActor_)

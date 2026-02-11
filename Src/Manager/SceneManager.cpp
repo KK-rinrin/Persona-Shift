@@ -1,10 +1,9 @@
 #include <chrono>
 #include <DxLib.h>
-#include "../Common/Fader.h"
 #include "../Scene/GameScene.h"
-#include "Camera.h"
-#include "MiniCamera.h"
+#include "../Scene/TitleScene.h"
 #include "SceneManager.h"
+#include "../Common/Fader.h"
 
 SceneManager* SceneManager::instance_ = nullptr;
 
@@ -25,59 +24,19 @@ SceneManager& SceneManager::GetInstance(void)
 void SceneManager::Init(void)
 {
 
-	sceneId_ = SCENE_ID::Game;
+	sceneId_ = SCENE_ID::TITLE;
 	waitSceneId_ = SCENE_ID::NONE;
 
-	// フェード機能の初期化
-	fader_ = new Fader();
-	fader_->Init();
-
-	// カメラ
-	camera_ = new Camera();
-	camera_->Init();
-
-	scene_ = new GameScene();
+	scene_ = new TitleScene();
 	scene_->Init();
-
-	miniCamera_ = new MiniCamera(camera_);
-	miniCamera_->Init();
 
 	isSceneChanging_ = false;
 
 	// デルタタイム
 	preTime_ = std::chrono::system_clock::now();
 
-	// 3D用の設定
-	Init3D();
-
 	// 初期シーンの設定
-	DoChangeScene(SCENE_ID::Game);
-
-}
-
-void SceneManager::Init3D(void)
-{
-
-	// 背景色設定
-	SetBackgroundColor(
-		BACKGROUND_COLOR_R, 
-		BACKGROUND_COLOR_G, 
-		BACKGROUND_COLOR_B);
-
-	// Zバッファを有効にする
-	SetUseZBuffer3D(true);
-
-	// Zバッファへの書き込みを有効にする
-	SetWriteZBuffer3D(true);
-
-	// バックカリングを有効にする
-	SetUseBackCulling(true);
-
-	// ライトの設定
-	SetUseLighting(true);
-
-	// 正面から斜め下に向かったライト
-	ChangeLightTypeDir({ 0.00f, -1.00f, 1.00f });
+	DoChangeScene(SCENE_ID::TITLE);
 
 }
 
@@ -107,19 +66,11 @@ void SceneManager::Update(void)
 		// 各シーンの更新処理
 		scene_->Update();
 	}
-
-	// カメラの更新
-	camera_->Update();
-
-	// ミニカメラ
-	miniCamera_->Update();
 	
 }
 
 void SceneManager::Draw(void)
 {
-	
-	miniCamera_->DrawScreen();
 
 	// 描画先グラフィック領域の指定
 	// (３Ｄ描画で使用するカメラの設定などがリセットされる)
@@ -128,17 +79,8 @@ void SceneManager::Draw(void)
 	// 画面を初期化
 	ClearDrawScreen();
 
-	// カメラの設定
-	camera_->SetBeforeDraw();
-
 	// 各シーンの描画処理
 	scene_->Draw();
-
-	// カメラのデバッグ処理
-	camera_->DrawDebug();
-
-	// ミニカメラ
-	miniCamera_->Draw();
 
 	// 暗転・明転
 	fader_->Draw();
@@ -149,17 +91,11 @@ void SceneManager::Destroy(void)
 {
 
 	// シーンの解放
-	scene_->Release();
+	scene_->Delete();
 	delete scene_;
 
 	// フェード機能の解放
 	delete fader_;
-
-	camera_->Release();
-	delete camera_;
-
-	miniCamera_->Release();
-	delete miniCamera_;
 
 	// インスタンスのメモリ解放
 	delete instance_;
@@ -188,11 +124,6 @@ float SceneManager::GetDeltaTime(void) const
 {
 	//return 1.0f / 60.0f;
 	return deltaTime_;
-}
-
-Camera* SceneManager::GetCamera(void) const
-{
-	return camera_;
 }
 
 SceneManager::SceneManager(void)
@@ -229,16 +160,17 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 	// 現在のシーンを解放
 	if (scene_ != nullptr)
 	{
-		scene_->Release();
+		scene_->Delete();
 		delete scene_;
 	}
 
 	switch (sceneId_)
 	{
-	case SCENE_ID::Game:
-		scene_ = new GameScene();
+	case SCENE_ID::TITLE:
+		scene_ = new TitleScene();
 		break;
 	case SCENE_ID::GAME:
+		scene_ = new GameScene();
 		break;
 	}
 

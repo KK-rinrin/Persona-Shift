@@ -6,18 +6,19 @@ class Grid;
 class Stage;
 class ActorBase;
 
-class TitleScene : public SceneBase
+class GameScene : public SceneBase
 {
 
 public:
 
 	// コンストラクタ
-	TitleScene(void);
+	GameScene(void);
 
 	// デストラクタ
-	~TitleScene(void) override;
+	~GameScene(void) override;
 
 	void Init(void) override;
+	void Load(void) override;
 	void Update(void) override;
 	void Draw(void) override;
 	void Delete(void) override;

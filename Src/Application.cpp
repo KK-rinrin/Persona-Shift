@@ -5,7 +5,9 @@
 
 Application* Application::instance_ = nullptr;
 
-const std::string Application::PATH_MODEL = "Data/Model/";
+const std::string Application::PATH_DATA= "Data/";
+const std::string Application::PATH_IMAGE = PATH_DATA + "Image/";
+const std::string Application::PATH_EFFECT = PATH_DATA + "Effect/";
 
 void Application::CreateInstance(void)
 {
@@ -25,7 +27,7 @@ void Application::Init(void)
 {
 
 	// アプリケーションの初期設定
-	SetWindowText("3DWorld");
+	SetWindowText("Persona Shift");
 
 	// ウィンドウサイズ
 	SetGraphMode(SCREEN_SIZE_X, SCREEN_SIZE_Y, 32);

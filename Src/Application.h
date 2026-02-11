@@ -7,14 +7,13 @@ class Application
 public:
 
 	// スクリーンサイズ
-	static constexpr int SCREEN_SIZE_X = 1024;
-	static constexpr int SCREEN_SIZE_Y = 640;
+	static constexpr int SCREEN_SIZE_X = 900;
+	static constexpr int SCREEN_SIZE_Y = 600;
 
 	// データパス関連
 	//-------------------------------------------
 	static const std::string PATH_DATA;
 	static const std::string PATH_IMAGE;
-	static const std::string PATH_MODEL;
 	static const std::string PATH_EFFECT;
 	//-------------------------------------------
 

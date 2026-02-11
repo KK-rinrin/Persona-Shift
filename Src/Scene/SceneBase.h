@@ -14,6 +14,9 @@ public:
 	// 初期化処理
 	virtual void Init(void) = 0;
 
+	// ロード処理
+	virtual void Load(void) = 0;
+
 	// 更新ステップ
 	virtual void Update(void) = 0;
 
@@ -21,6 +24,6 @@ public:
 	virtual void Draw(void) = 0;
 
 	// 解放処理
-	virtual void Release(void) = 0;
+	virtual void Delete(void) = 0;
 
 };
