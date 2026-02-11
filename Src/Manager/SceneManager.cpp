@@ -1,7 +1,7 @@
 #include <chrono>
 #include <DxLib.h>
 #include "../Common/Fader.h"
-#include "../Scene/TitleScene.h"
+#include "../Scene/GameScene.h"
 #include "Camera.h"
 #include "MiniCamera.h"
 #include "SceneManager.h"
@@ -25,7 +25,7 @@ SceneManager& SceneManager::GetInstance(void)
 void SceneManager::Init(void)
 {
 
-	sceneId_ = SCENE_ID::TITLE;
+	sceneId_ = SCENE_ID::Game;
 	waitSceneId_ = SCENE_ID::NONE;
 
 	// フェード機能の初期化
@@ -36,7 +36,7 @@ void SceneManager::Init(void)
 	camera_ = new Camera();
 	camera_->Init();
 
-	scene_ = new TitleScene();
+	scene_ = new GameScene();
 	scene_->Init();
 
 	miniCamera_ = new MiniCamera(camera_);
@@ -51,7 +51,7 @@ void SceneManager::Init(void)
 	Init3D();
 
 	// 初期シーンの設定
-	DoChangeScene(SCENE_ID::TITLE);
+	DoChangeScene(SCENE_ID::Game);
 
 }
 
@@ -235,8 +235,8 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 
 	switch (sceneId_)
 	{
-	case SCENE_ID::TITLE:
-		scene_ = new TitleScene();
+	case SCENE_ID::Game:
+		scene_ = new GameScene();
 		break;
 	case SCENE_ID::GAME:
 		break;
