@@ -5,10 +5,11 @@
 
 class TitleScene : public SceneBase
 {
-	public:
+public:
+	static constexpr int BLINK_INTERVAL = 30; // 点滅の間隔
 
-		static constexpr int TITLE_SIZE_WID = 637;   //タイトル画面の縦サイズ
-		static constexpr int TITLE_SIZE_HIG = 161;   //タイトル画面の横サイズ
+		static constexpr int TITLE_SIZE_WID = 600;   //タイトル画面の縦サイズ
+		static constexpr int TITLE_SIZE_HIG = 250;   //タイトル画面の横サイズ
 
 	// コンストラクタ
 	TitleScene(void);
@@ -22,6 +23,12 @@ class TitleScene : public SceneBase
 
 private:
 	// 何か必要ならここにメンバ変数を追加
-	int img;   //タイトル画像のハンドル番号
+	int bg_; // 背景
+	int logo_; // ロゴ
+	int startimg_; // スタートの文字
 	int prevAllKey, nowAllKey;
+
+	// 点滅処理用
+	int blinkCount_;		// 点滅のカウンタ
+	bool isStartVisible_;	// スタートの文字が表示されているか
 };

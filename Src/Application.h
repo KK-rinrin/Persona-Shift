@@ -15,6 +15,7 @@ public:
 	static const std::string PATH_DATA;
 	static const std::string PATH_IMAGE;
 	static const std::string PATH_EFFECT;
+	static const std::string PATH_TITLE;
 	//-------------------------------------------
 
 	// インスタンスを明示的に生成
