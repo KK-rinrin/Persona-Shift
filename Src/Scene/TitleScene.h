@@ -23,4 +23,5 @@ class TitleScene : public SceneBase
 private:
 	// 何か必要ならここにメンバ変数を追加
 	int img;   //タイトル画像のハンドル番号
+	int prevAllKey, nowAllKey;
 };

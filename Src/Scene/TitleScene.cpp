@@ -14,8 +14,8 @@ TitleScene::~TitleScene()
 
 void TitleScene::Init(void)
 {
-	img = LoadGraph("image/Title.bmp");
-
+	img = LoadGraph("image/title.bmp");
+	prevAllKey = nowAllKey = 0;
 }
 
 void TitleScene::Load(void)
@@ -24,7 +24,10 @@ void TitleScene::Load(void)
 
 void TitleScene::Update(void)
 {
-	if (InputManager::GetInstance().IsTrgUp(KEY_INPUT_SPACE))
+	prevAllKey = nowAllKey;
+	nowAllKey = CheckHitKeyAll(KEY_ALL_ACCESS);
+
+	if (prevAllKey>0&&nowAllKey==0)
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
 	}
