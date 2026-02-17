@@ -27,6 +27,8 @@ void SceneManager::Init(void)
 	sceneId_ = SCENE_ID::TITLE;
 	waitSceneId_ = SCENE_ID::NONE;
 
+	fader_ = new Fader();
+
 	scene_ = new TitleScene();
 	scene_->Init();
 
@@ -37,7 +39,6 @@ void SceneManager::Init(void)
 
 	// ‰ŠúƒV[ƒ“‚Ìİ’è
 	DoChangeScene(SCENE_ID::TITLE);
-
 }
 
 void SceneManager::Update(void)
