@@ -28,6 +28,7 @@ void SceneManager::Init(void)
 	waitSceneId_ = SCENE_ID::NONE;
 
 	fader_ = new Fader();
+	fader_->Init();
 
 	scene_ = new TitleScene();
 	scene_->Init();

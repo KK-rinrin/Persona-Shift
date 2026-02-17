@@ -14,7 +14,7 @@ TitleScene::~TitleScene()
 
 void TitleScene::Init(void)
 {
-	img = LoadGraph("image/title.bmp");
+	img = LoadGraph("image/logo.png");
 	prevAllKey = nowAllKey = 0;
 }
 
@@ -35,7 +35,7 @@ void TitleScene::Update(void)
 
 void TitleScene::Draw(void)
 {
-	DrawGraph(0, 0, img, true);
+	DrawGraph(0,0, img, true);
 }
 
 void TitleScene::Delete(void)
