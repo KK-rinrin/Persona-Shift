@@ -8,9 +8,6 @@ class TitleScene : public SceneBase
 public:
 	static constexpr int BLINK_INTERVAL = 30; // 点滅の間隔
 
-		static constexpr int TITLE_SIZE_WID = 600;   //タイトル画面の縦サイズ
-		static constexpr int TITLE_SIZE_HIG = 250;   //タイトル画面の横サイズ
-
 	// コンストラクタ
 	TitleScene(void);
 	// デストラクタ
