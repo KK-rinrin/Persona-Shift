@@ -3,12 +3,14 @@
 #include "../Manager/InputManager.h"
 #include "../Manager/SceneManager.h"
 #include "../Object/Actor/Player.h"
-#include "GameScene.h"
 #include "../Object/Actor/Gimmicks.h"
+#include "../Object/UI/UI.h"
+#include "GameScene.h"
+#include "../Application.h"
 
 GameScene::GameScene(void) : SceneBase()
 {
-	allActor_.clear();
+	gimmicks_.clear();
 }
 
 GameScene::~GameScene(void)
@@ -17,45 +19,73 @@ GameScene::~GameScene(void)
 
 void GameScene::Init(void)
 {
-	Player* player = new Player();
-	Gimmicks* enemy = new Gimmicks(player);
+	player_ = new Player();
+	Gimmicks* gimmick1 = new Gimmicks(player_);
+	Gimmicks* gimmick2 = new Gimmicks(player_);
+	Gimmicks* gimmick3 = new Gimmicks(player_);
 
-	allActor_.push_back(player);
-	allActor_.push_back(enemy);
+	gimmicks_.push_back(gimmick1);
+	gimmicks_.push_back(gimmick2);
+	gimmicks_.push_back(gimmick3);
 
-	for (auto actor : allActor_)
-	{
-		actor->Init();
+	player_->Init();
+	for (auto gimmick : gimmicks_)
+		{
+		gimmick->Init();
 	}
+	bg_.Init();
 
+	ui_ = new UI();
+	ui_->Init(player_);
 }
 
 void GameScene::Load(void)
 {
+	player_->Load();
+	for (auto gimmick : gimmicks_)
+	{
+		gimmick->Load();
+	}
+	bg_.Load();
+	ui_->Load();
 }
 
 void GameScene::Update(void)
 {
-	for (auto actor : allActor_)
+	bg_.Update();
+	player_->Update();
+	for (auto gimmick : gimmicks_)
 	{
-		actor->Update();
+		gimmick->Update();
 	}
+
+	ui_->Update();
 }
 
 void GameScene::Draw(void)
 {
-
-	for (auto actor : allActor_)
+	bg_.Draw();
+	player_->Draw();
+	for (auto gimmick : gimmicks_)
 	{
-		actor->Draw();
+		gimmick->Draw();
 	}
+
+	ui_->Draw();
 }
 
 void GameScene::Delete(void)
 {
-	for (auto actor : allActor_)
+	bg_.Delete();
+	player_->Delete();
+	delete player_;
+
+	for (auto gimmick : gimmicks_)
 	{
-		actor->Delete();
-		delete actor;
+		gimmick->Delete();
+		delete gimmick;
 	}
+
+	ui_->Delete();
+	delete ui_;
 }
