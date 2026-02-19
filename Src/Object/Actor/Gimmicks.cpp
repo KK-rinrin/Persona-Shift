@@ -1,7 +1,7 @@
 #include "Gimmicks.h"
 #include "../../Application.h"
 
-Gimmicks::Gimmicks(Player* player)
+Gimmicks::Gimmicks()
 {
 }
 
@@ -12,10 +12,15 @@ Gimmicks::~Gimmicks()
 void Gimmicks::Init()
 {
 	ActorBase::Init();
+	type_ = Type::None;
+	isPassed_ = false;
+	isToppa_ = false;
+	x = X_START;
 }
 
 void Gimmicks::Load()
 {
+	// ギミックの種類ごとに画像を読み込む
 	imageHandle[static_cast<int>(Type::Child)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/child.png").c_str());
 	toppaHandle[static_cast<int>(Type::Child)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/child_happy.png").c_str());
 
@@ -31,12 +36,28 @@ void Gimmicks::Load()
 
 void Gimmicks::Update()
 {
-	ActorBase::Update();
+	// ギミックを左に移動させる
+	x -= GameScene::MOVE_SPEED;
+
+	// 画面外に出たら削除する
+	if (x < -400)
+	{
+		Delete();
+		delete this;
+	}
 }
 
 void Gimmicks::Draw()
 {
-	ActorBase::Draw();
+	if (type_ == Type::None)
+	{
+		return;	// 種類なしなら描画しない
+	}
+
+	// ギミックの種類に応じた画像を描画する
+	DrawGraph(x, Y,
+		isToppa_ ? toppaHandle[static_cast<int>(type_)] : imageHandle[static_cast<int>(type_)]	// 突破後画像かデフォルト画像か
+		,true);
 }
 
 void Gimmicks::Delete()
@@ -46,4 +67,11 @@ void Gimmicks::Delete()
 		DeleteGraph(imageHandle[i]);
 		DeleteGraph(toppaHandle[i]);
 	}
+}
+
+void Gimmicks::SetGimmick(Type type)
+{
+	type_ = type;
+	isPassed_ = false;
+	x = X_START;
 }

@@ -12,6 +12,8 @@ class GameScene : public SceneBase
 {
 public:
 	static constexpr int PROGRESS_MAX = 3000;	// ステージの長さ（フレーム）
+	static constexpr int GIMMICK_INTERVAL = 500;	// ギミックの出現間隔（フレーム）
+	static constexpr int MOVE_SPEED = 4;	// 移動速度（px/frame）
 
 public:
 
@@ -28,6 +30,10 @@ public:
 	void Delete(void) override;
 
 private:
+	void CheckGimmicks(Gimmicks* gimmick);	// ギミックの判定
+
+	void SetGimmick(Gimmicks* gimmick);	// ギミックの設置
+
 	int progress_;	// 進行度
 
 	Player* player_;	// プレイヤー

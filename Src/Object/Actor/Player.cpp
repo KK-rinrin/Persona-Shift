@@ -28,18 +28,18 @@ void Player::Init()
 void Player::Load()
 {
 	imageHandle_[static_cast<int>(Personality::Mercy)] = 
-		LoadGraph("Resources/Image/Game/mercy_chara.png");
+		LoadGraph("Data/Image/Game/mercy_chara.png");
 	imageHandle_[static_cast<int>(Personality::Logic)] =
-		LoadGraph("Resources/Image/Game/logic_chara.png");
+		LoadGraph("Data/Image/Game/logic_chara.png");
 	imageHandle_[static_cast<int>(Personality::Slayer)] =
-		LoadGraph("Resources/Image/Game/slayer_chara.png");
+		LoadGraph("Data/Image/Game/slayer_chara.png");
 	imageHandle_[static_cast<int>(Personality::Haze)] =
-		LoadGraph("Resources/Image/Game/haze_chara.png");
+		LoadGraph("Data/Image/Game/haze_chara.png");
 }
 
 void Player::Update()
 {
-	ActorBase::Update();
+	ChangePersonality();
 }
 
 void Player::Draw()
@@ -53,5 +53,55 @@ void Player::Delete()
 	for (int i = 0; i < static_cast<int>(Personality::MAX); i++)
 	{
 		DeleteGraph(imageHandle_[i]);
+	}
+}
+
+void Player::ChangePersonality()
+{
+	if (coolTime_ > 0)
+	{
+		coolTime_--;
+		return;
+	}
+
+	if (CheckHitKey(KEY_INPUT_H))
+	{
+		if (personality_ == Personality::Mercy)
+		{
+			return;
+		}
+		personality_ = Personality::Mercy;
+		coolTime_ = COOL_TIME;
+
+	}
+	else if (CheckHitKey(KEY_INPUT_J))
+	{
+		if (personality_ == Personality::Logic)
+		{
+			return;
+		}
+		personality_ = Personality::Logic;
+		coolTime_ = COOL_TIME;
+
+	}
+	else if (CheckHitKey(KEY_INPUT_K))
+	{
+		if (personality_ == Personality::Slayer)
+		{
+			return;
+		}
+		personality_ = Personality::Slayer;
+		coolTime_ = COOL_TIME;
+
+	}
+	else if (CheckHitKey(KEY_INPUT_L))
+	{
+		if (personality_ == Personality::Haze)
+		{
+			return;
+		}
+		personality_ = Personality::Haze;
+		coolTime_ = COOL_TIME;
+
 	}
 }

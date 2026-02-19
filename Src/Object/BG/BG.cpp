@@ -1,4 +1,5 @@
 #include "BG.h"
+#include "../../Scene/GameScene.h"
 
 BG::BG()
 {
@@ -18,15 +19,15 @@ void BG::Init()
 
 void BG::Load()
 {
-	BGHandle_ = LoadGraph("Resources/Image/bg.png");
-	skyHandle_ = LoadGraph("Resources/Image/Game/BG/sky.png");
-	groundHandle_ = LoadGraph("Resources/Image/Game/BG/ground.png");
+	BGHandle_ = LoadGraph("Data/Image/bg.png");
+	skyHandle_ = LoadGraph("Data/Image/Game/BG/sky.png");
+	groundHandle_ = LoadGraph("Data/Image/Game/BG/ground.png");
 }
 
 void BG::Update()
 {
-	ground1X_ -= GROUND_SPEED;
-	ground2X_ -= GROUND_SPEED;
+	ground1X_ -= GameScene::MOVE_SPEED;
+	ground2X_ -= GameScene::MOVE_SPEED;
 	if (ground1X_ <= -GROUND_WIDTH)
 	{
 		ground1X_ = ground2X_ + GROUND_WIDTH;

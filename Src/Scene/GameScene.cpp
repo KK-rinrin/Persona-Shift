@@ -20,9 +20,9 @@ GameScene::~GameScene(void)
 void GameScene::Init(void)
 {
 	player_ = new Player();
-	Gimmicks* gimmick1 = new Gimmicks(player_);
-	Gimmicks* gimmick2 = new Gimmicks(player_);
-	Gimmicks* gimmick3 = new Gimmicks(player_);
+	Gimmicks* gimmick1 = new Gimmicks();
+	Gimmicks* gimmick2 = new Gimmicks();
+	Gimmicks* gimmick3 = new Gimmicks();
 
 	gimmicks_.push_back(gimmick1);
 	gimmicks_.push_back(gimmick2);
@@ -35,8 +35,10 @@ void GameScene::Init(void)
 	}
 	bg_.Init();
 
-	ui_ = new UI();
-	ui_->Init(player_);
+	ui_ = new UI(player_);
+	ui_->Init();
+
+	Load();
 }
 
 void GameScene::Load(void)
@@ -52,11 +54,22 @@ void GameScene::Load(void)
 
 void GameScene::Update(void)
 {
+	// 進行度を増やす
+	progress_++;
+	if (progress_ > PROGRESS_MAX)
+	{
+		// ステージクリア処理
+		// SceneManager::GetInstance()->ChangeScene(SceneManager::Scene::Result);
+	}
+
 	bg_.Update();
 	player_->Update();
 	for (auto gimmick : gimmicks_)
 	{
 		gimmick->Update();
+
+		// if (gimmickがプレイヤーと当たったとき)
+		CheckGimmicks(gimmick);
 	}
 
 	ui_->Update();
@@ -68,7 +81,7 @@ void GameScene::Draw(void)
 	player_->Draw();
 	for (auto gimmick : gimmicks_)
 	{
-		gimmick->Draw();
+		gimmick->Draw();	// ここエラー出る。なんでかな
 	}
 
 	ui_->Draw();
@@ -89,3 +102,81 @@ void GameScene::Delete(void)
 	ui_->Delete();
 	delete ui_;
 }
+
+void GameScene::CheckGimmicks(Gimmicks* gimmick)
+{
+	// 通過後なら判定しない
+	if (gimmick->GetIsPassed())
+	{
+		return;
+	}
+
+	// ギミックとプレイヤーが当たった時の判定
+	if (player_->GetPersonality() == Player::Personality::Mercy)
+	{
+		if (gimmick->GetType() == Gimmicks::Type::Child)
+		{
+			// ギミックを突破する処理
+			gimmick->Toppa();
+		}
+		else
+		{
+			// ギミックを突破失敗処理
+			player_->DifHP(-1);
+		}
+	}
+	else if (player_->GetPersonality() == Player::Personality::Logic)
+	{
+		if (gimmick->GetType() == Gimmicks::Type::Box)
+		{
+			// ギミックを突破する処理
+			gimmick->Toppa();
+		}
+		else
+		{
+			// ギミックを突破失敗処理
+			player_->DifHP(-1);
+		}
+	}
+	else if (player_->GetPersonality() == Player::Personality::Slayer)
+	{
+		if (gimmick->GetType() == Gimmicks::Type::Wall)
+		{
+			// ギミックを突破する処理
+			gimmick->Toppa();
+		}
+		else
+		{
+			// ギミックを突破失敗処理
+			player_->DifHP(-1);
+		}
+	}
+	else if (player_->GetPersonality() == Player::Personality::Haze)
+	{
+		if (gimmick->GetType() == Gimmicks::Type::Hallucination)
+		{
+			// ギミックを突破する処理
+			gimmick->Toppa();
+		}
+		else
+		{
+			// ギミックを突破失敗処理
+			player_->DifHP(-1);
+		}
+	}
+
+	// ギミックを通過後、また判定されないようにする処理
+	gimmick->Passed();
+
+}
+
+void GameScene::SetGimmick(Gimmicks* gimmick)
+{
+	// 進行度に応じてギミックを設置する処理
+	if (progress_ % GIMMICK_INTERVAL == 0)
+	{
+		int typeIndex = rand() % static_cast<int>(Gimmicks::Type::MAX) + 1;	// None以外のランダムなタイプ
+		gimmick->SetGimmick(static_cast<Gimmicks::Type>(typeIndex));
+	}
+}
+

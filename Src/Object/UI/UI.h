@@ -9,13 +9,23 @@ public:
 	static constexpr int HPY = 546;	// HPのY座標
 	static constexpr int HP_SPACING = 43;	// HPの間隔
 
-	static constexpr int CHARX = 10;	// キャラのX座標
-	static constexpr int CHARY = 470;	// キャラのY座標
+	// ここから下はなるべくいじらないでください
+	static constexpr int CHARX = 10;	// 文字のX座標
+	static constexpr int CHARY = 470;	// 文字のY座標
+
+	static constexpr int PERX = 417;	// 人格UIのX座標
+	static constexpr int PERY = 465;	// 人格UIのY座標
+
+	static constexpr int PER_SPACING = 120;	// 人格UIの間隔
+
+	static constexpr int PER_WIDTH = 112;	// 人格UIの幅
+	static constexpr int PER_HEIGHT = 118;	// 人格UIの高さ
+	// ここから上はなるべくいじらないでください
 
 public:
-	UI();
+	UI(Player* player);
 	~UI();
-	void Init(Player* player);
+	void Init();
 	void Load();
 	void Update();
 	void Draw();
@@ -25,5 +35,8 @@ private:
 	Player* player_;	// プレイヤーのポインタ
 	int charHandle_;	// 文字の画像ハンドル
 	int HPHandle_[2];	// HPハートの画像ハンドル（0:ない、1:ある）
+
+	int perHandle_[static_cast<int>(Player::Personality::MAX)];	// 人格UI画像ハンドル
+	int perSelectedHandle_[static_cast<int>(Player::Personality::MAX)];	// 選択中の人格UI画像ハンドル
 
 };

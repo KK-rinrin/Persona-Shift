@@ -4,8 +4,6 @@
 class BG
 {
 public:
-	static constexpr int GROUND_SPEED = 2;	// 地面の移動速度
-
 	static constexpr int GROUND_WIDTH = 850;	// 地面の幅
 	static constexpr int GROUND_Y = 400;	// 地面のY座標
 

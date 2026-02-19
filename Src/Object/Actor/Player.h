@@ -21,9 +21,10 @@ public:
 	static constexpr int MAX_HP = 7;	// 最大HP
 	static constexpr int DEF_HP = 5;	// 初期HP
 	static constexpr Personality DEF_PERSON = Personality::Mercy;	// 初期人格
+	static constexpr int COOL_TIME = 120;	// 人格切り替えのクールタイム（フレーム）
 
 	static constexpr int CHARA_X = 100;	// キャラのX座標
-	static constexpr int CHARA_Y = 300;	// キャラのY座標
+	static constexpr int CHARA_Y = 200;	// キャラのY座標
 
 public:
 	Player();
@@ -36,13 +37,16 @@ public:
 	void Delete() override;	// 解放
 
 	Personality GetPersonality() { return personality_; }	// 人格タグの取得
-	void ChangePersonality(Personality newP) { personality_ = newP; }	// 人格タグの変更
 
 	int GetHP() { return HP; }	// HPの取得
 	void DifHP(int dif) { HP = min(max(HP + dif,0),7); }	// HPの増減
 
+	bool isCoolDown() { return coolTime_ > 0; }	// クールダウン中かどうか
+	float GetCoolRate() { return static_cast<float>(coolTime_) / static_cast<float>(COOL_TIME); }	// クールタイムの経過率（0.0～1.0）
+
 private:
-	// ロード
+	void ChangePersonality();	// 人格の切り替え
+	int coolTime_;	// 人格切り替えのクールタイム
 
 	Personality personality_;	// 人格タグ
 	int HP;	// HP（0～7）
