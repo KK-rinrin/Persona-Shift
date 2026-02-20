@@ -39,6 +39,8 @@ public:
 	void Passed() { isPassed_ = true; }	// ギミック通過フラグの設定
 	void Toppa() { isToppa_ = true; isPassed_ = true; }	// ギミック突破フラグの設定
 
+	bool IsBreak()const;   //画面外のギミックの破棄の際に使用
+
 private:
 	int imageHandle[static_cast<int>(Type::MAX)];	// ギミックデフォルト画像ハンドル
 	int toppaHandle[static_cast<int>(Type::MAX)];	// ギミック突破後画像ハンドル

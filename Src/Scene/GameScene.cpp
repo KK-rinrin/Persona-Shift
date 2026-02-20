@@ -79,10 +79,13 @@ void GameScene::Draw(void)
 {
 	bg_.Draw();
 	player_->Draw();
-	for (auto gimmick : gimmicks_)
+	for (auto&g:gimmicks_)
 	{
-		gimmick->Draw();	// ここエラー出る。なんでかな
+		g->Update();//全ギミックを更新
 	}
+
+	gimmicks_.erase(std::remove_if(gimmicks_.begin(), gimmicks_.end(), [](auto& g) {return g->IsBreak(); })//画面買いに出たギミックを後ろへ
+		, gimmicks_.end());   //画面外に出たギミックを削除
 
 	ui_->Draw();
 }

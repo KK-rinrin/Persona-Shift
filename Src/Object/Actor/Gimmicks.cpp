@@ -38,13 +38,14 @@ void Gimmicks::Update()
 {
 	// ギミックを左に移動させる
 	x -= GameScene::MOVE_SPEED;
-
+#if 0
 	// 画面外に出たら削除する
 	if (x < -400)
 	{
 		Delete();
 		delete this;
 	}
+#endif
 }
 
 void Gimmicks::Draw()
@@ -74,4 +75,9 @@ void Gimmicks::SetGimmick(Type type)
 	type_ = type;
 	isPassed_ = false;
 	x = X_START;
+}
+
+bool Gimmicks::IsBreak()const
+{
+	return -400;
 }
