@@ -23,7 +23,7 @@ public:
 	static constexpr Personality DEF_PERSON = Personality::Mercy;	// 初期人格
 	static constexpr int COOL_TIME = 120;	// 人格切り替えのクールタイム（フレーム）
 
-	static constexpr int CHARA_X = 100;	// キャラのX座標
+	static constexpr int CHARA_X = 0;	// キャラのX座標
 	static constexpr int CHARA_Y = 200;	// キャラのY座標
 
 public:
