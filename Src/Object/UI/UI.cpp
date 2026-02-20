@@ -53,10 +53,11 @@ void UI::Draw()
 
 	for (int i = 0; i < Player::MAX_HP; ++i)
 	{
-		bool filled = (i >= Player::MAX_HP - hp);
+		bool filled = (i < hp);
+		int x = HPX + HP_SPACING * (Player::MAX_HP - 1 - i);
 
 		DrawGraph(
-			HPX + HP_SPACING * i,
+			x,
 			HPY,
 			HPHandle_[filled],
 			true
