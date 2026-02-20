@@ -4,8 +4,8 @@
 class BG
 {
 public:
-	static constexpr int GROUND_WIDTH = 850;	// 地面の幅
-	static constexpr int GROUND_Y = 400;	// 地面のY座標
+	static constexpr int GROUND_WIDTH = 1000;	// 地面の幅
+	static constexpr int GROUND_Y = 0;	// 地面のY座標
 
 public:
 	BG();

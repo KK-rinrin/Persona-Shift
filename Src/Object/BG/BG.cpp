@@ -54,6 +54,7 @@ void BG::Draw()
 		DrawGraph(ground2X_, GROUND_Y, groundHandle_, true);
 		DrawGraph(ground1X_, GROUND_Y, groundHandle_, true);
 	}
+
 }
 
 void BG::Delete()
