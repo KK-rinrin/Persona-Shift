@@ -44,7 +44,7 @@ void BG::Draw()
 	DrawGraph(0, 0, skyHandle_, true);
 
 	// d‚È‚è‡‚ğl—¶‚µ‚Ä’n–Ê‚ğ•`‰æ
-	if (ground1X_ < ground2X_)
+	if (ground1X_ > ground2X_)
 	{
 		DrawGraph(ground1X_, GROUND_Y, groundHandle_, true);
 		DrawGraph(ground2X_, GROUND_Y, groundHandle_, true);
