@@ -1,6 +1,7 @@
 #pragma once
 #include "ActorBase.h"
 #include "../../Scene/GameScene.h"
+#include "../../Common/Vector2.h"
 
 class Player;
 
@@ -40,6 +41,11 @@ public:
 	void Toppa() { isToppa_ = true; isPassed_ = true; }	// ギミック突破フラグの設定
 
 	bool IsBreak()const;   //画面外のギミックの破棄の際に使用
+	int GetPosX(void) { return x; }   //ギミックのX座標を求める
+	int GetPosY(void) { return Y; }   //ギミックのY座標を求める
+
+	Vector2 hitSize_;   //ギミックごとの当たり判定サイズ
+
 
 private:
 	int imageHandle[static_cast<int>(Type::MAX)];	// ギミックデフォルト画像ハンドル
@@ -49,5 +55,4 @@ private:
 	int x;	// ギミックの座標
 	bool isPassed_;	// ギミック通過フラグ
 	bool isToppa_;	// ギミック突破フラグ（失敗時はfalseのまま）
-
 };

@@ -70,14 +70,26 @@ void Gimmicks::Delete()
 	}
 }
 
-void Gimmicks::SetGimmick(Type type)
-{
-	type_ = type;
-	isPassed_ = false;
-	x = X_START;
-}
-
 bool Gimmicks::IsBreak()const
 {
-	return -400;
+	return x < -400;
 }
+
+void Gimmicks::SetGimmick(Type type)   //ƒMƒ~ƒbƒN‚²‚Æ‚Ì“–‚½‚è”»’è
+{
+	type_ = type;
+
+	switch (type)
+	{
+	case Type::Child:
+		hitSize_ = { 329, 320 };
+		break;
+	case  Type::Box:
+		hitSize_ = { 329,320 };
+		break;
+	case Type::Wall:
+		hitSize_ = { 181,320 };
+		break;
+	}
+}
+

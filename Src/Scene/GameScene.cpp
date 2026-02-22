@@ -7,6 +7,7 @@
 #include "../Object/UI/UI.h"
 #include "GameScene.h"
 #include "../Application.h"
+#include "../Utility/AsoUtility.h"
 
 GameScene::GameScene(void) : SceneBase()
 {
@@ -33,6 +34,9 @@ void GameScene::Init(void)
 		{
 		gimmick->Init();
 	}
+	//gimmicks_は空のまま
+	gimmicks_.clear();
+
 	bg_.Init();
 
 	ui_ = new UI(player_);
@@ -62,6 +66,12 @@ void GameScene::Update(void)
 		// SceneManager::GetInstance()->ChangeScene(SceneManager::Scene::Result);
 	}
 
+	//ギミックの種類を進行度に応じて設定
+	if (progress_ % GIMMICK_INTERVAL == 0)
+	{
+		SpawnGimmick();
+	}
+
 	bg_.Update();
 	player_->Update();
 	for (auto gimmick : gimmicks_)
@@ -69,8 +79,13 @@ void GameScene::Update(void)
 		gimmick->Update();
 
 		// if (gimmickがプレイヤーと当たったとき)
-		CheckGimmicks(gimmick);
+		CollisionCheck(gimmick);
 	}
+	gimmicks_.erase(
+		std::remove_if(gimmicks_.begin(), gimmicks_.end(),
+			[](auto& g) {return g->IsBreak(); })//画面外に出たギミックを後ろへ
+		, gimmicks_.end());   //画面外に出たギミックを削除
+
 
 	ui_->Update();
 }
@@ -81,11 +96,9 @@ void GameScene::Draw(void)
 	player_->Draw();
 	for (auto&g:gimmicks_)
 	{
-		g->Update();//全ギミックを更新
+		g->Draw();//全ギミックを更新
 	}
 
-	gimmicks_.erase(std::remove_if(gimmicks_.begin(), gimmicks_.end(), [](auto& g) {return g->IsBreak(); })//画面買いに出たギミックを後ろへ
-		, gimmicks_.end());   //画面外に出たギミックを削除
 
 	ui_->Draw();
 }
@@ -181,5 +194,52 @@ void GameScene::SetGimmick(Gimmicks* gimmick)
 		int typeIndex = rand() % static_cast<int>(Gimmicks::Type::MAX) + 1;	// None以外のランダムなタイプ
 		gimmick->SetGimmick(static_cast<Gimmicks::Type>(typeIndex));
 	}
+}
+
+void GameScene::CollisionCheck(Gimmicks*gimmick)
+{
+	if (gimmick->GetIsPassed())return;
+
+	//当たり判定を追加
+	if (!CollisionCheckRectCenter(gimmick))return;
+
+	//当たった際の処理
+	CheckGimmicks(gimmick);
+}
+
+bool GameScene::CollisionCheckRectCenter(Gimmicks*gimmick)
+{
+
+	//プレイヤーの矩形
+	int px = player_->CHARA_X;
+	int py = player_->CHARA_Y;
+	int pw = 191;
+	int ph = 247;
+
+	//ギミックの矩形
+	int gx = gimmick->GetPosX();
+	int gy = gimmick->GetPosY();
+	int gw = gimmick->hitSize_.x;
+	int gh = gimmick->hitSize_.y;
+
+	//矩形同士の当たり判定
+	return (px<gx + gw &&
+		    px + pw>gx &&
+		    py<gy + gh &&
+		    py + ph>gy);
+}
+
+void GameScene::SpawnGimmick(void)
+{
+	//新しいギミックを生成
+	Gimmicks* g = new Gimmicks();
+	g->Init();
+	g->Load();
+
+	//ランダムな種類を設定(Noneをのぞく1～MAX-1)
+	int typeIndex = rand() % static_cast<int>(Gimmicks::Type::MAX) + 1;
+	g->SetGimmick(static_cast<Gimmicks::Type>(typeIndex));
+
+	gimmicks_.push_back(g);
 }
 
