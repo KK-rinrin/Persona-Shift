@@ -8,7 +8,7 @@ class Player;
 class Gimmicks : public ActorBase
 {
 public:
-	static constexpr int Y = 200;	// ギミックのY座標
+	static constexpr int Y = 150;	// ギミックのY座標
 	static constexpr int X_START = 1300;	// ギミックの初期X座標
 
 	// ギミックの種類

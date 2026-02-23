@@ -92,7 +92,7 @@ void UI::Draw()
 
 			DrawBox(
 				x,
-				overlayTop,               // Å© Ç±Ç±Ç™èdóv
+				overlayTop,
 				x + PER_WIDTH,
 				y + PER_HEIGHT,
 				GetColor(0, 0, 0),
