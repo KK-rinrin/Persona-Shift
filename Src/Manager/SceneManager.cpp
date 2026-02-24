@@ -41,6 +41,7 @@ void SceneManager::Init(void)
 
 	// 初期シーンの設定
 	DoChangeScene(SCENE_ID::TITLE);
+
 }
 
 void SceneManager::Update(void)
@@ -56,6 +57,17 @@ void SceneManager::Update(void)
 	deltaTime_ = static_cast<float>(
 		std::chrono::duration_cast<std::chrono::nanoseconds>(nowTime - preTime_).count() / 1000000000.0);
 	preTime_ = nowTime;
+
+	//スローモーション処理
+	if (SlowTimer_ > 0.0f) {
+		SlowTimer_ -= deltaTime_;
+		if (SlowTimer_ <= 0.0f) {
+			TimeScale_ = 1.0f;   //元に戻す
+		}
+	}
+
+	//TimeScaleを適用
+	float scaledDelta = deltaTime_ * TimeScale_;
 
 	// フェード機能の更新
 	fader_->Update();
@@ -217,5 +229,12 @@ void SceneManager::Fade(void)
 	}
 
 }
+
+void SceneManager::StartSlowMotion(float duration, float scale = 0.2f)
+{
+	SlowTimer_ = duration;
+	TimeScale_ = scale;
+}
+
 
 

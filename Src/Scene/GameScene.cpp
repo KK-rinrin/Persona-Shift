@@ -149,6 +149,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
 			player_->DifHP(-1);
+			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Logic)
@@ -162,6 +163,8 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
 			player_->DifHP(-1);
+			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
+
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Slayer)
@@ -175,6 +178,8 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
 			player_->DifHP(-1);
+			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
+
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Haze)
@@ -188,6 +193,8 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
 			player_->DifHP(-1);
+			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
+
 		}
 	}
 
