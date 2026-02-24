@@ -93,12 +93,12 @@ void GameScene::Update(void)
 void GameScene::Draw(void)
 {
 	bg_.Draw();
-	player_->Draw();
+
 	for (auto&g:gimmicks_)
 	{
 		g->Draw();//全ギミックを更新
 	}
-
+	player_->Draw();
 
 	ui_->Draw();
 }

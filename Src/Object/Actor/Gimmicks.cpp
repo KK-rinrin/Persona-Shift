@@ -90,6 +90,9 @@ void Gimmicks::SetGimmick(Type type)   //ƒMƒ~ƒbƒN‚²‚Æ‚Ì“–‚½‚è”»’è
 	case Type::Wall:
 		hitSize_ = { 181,320 };
 		break;
+	case Type::Hallucination:
+		hitSize_ = { 329,320 };
+		break;
 	}
 }
 
