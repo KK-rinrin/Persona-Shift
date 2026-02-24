@@ -9,6 +9,7 @@ const std::string Application::PATH_DATA= "Data/";
 const std::string Application::PATH_IMAGE = PATH_DATA + "Image/";
 const std::string Application::PATH_EFFECT = PATH_DATA + "Effect/";
 const std::string Application::PATH_TITLE = PATH_IMAGE + "Title/";
+const std::string Application::PATH_GAMEOVER = PATH_IMAGE + "Game/";
 
 void Application::CreateInstance(void)
 {

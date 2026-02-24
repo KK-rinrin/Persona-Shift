@@ -2,6 +2,7 @@
 #include <DxLib.h>
 #include "../Scene/GameScene.h"
 #include "../Scene/TitleScene.h"
+#include "../Scene/GameOverScene.h"
 #include "SceneManager.h"
 #include "../Common/Fader.h"
 
@@ -173,6 +174,9 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 		break;
 	case SCENE_ID::GAME:
 		scene_ = new GameScene();
+		break;
+	case SCENE_ID::GAMEOVER:
+		scene_ = new GameOverScene();
 		break;
 	}
 

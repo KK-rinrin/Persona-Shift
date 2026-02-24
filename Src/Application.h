@@ -16,6 +16,7 @@ public:
 	static const std::string PATH_IMAGE;
 	static const std::string PATH_EFFECT;
 	static const std::string PATH_TITLE;
+	static const std::string PATH_GAMEOVER;
 	//-------------------------------------------
 
 	// インスタンスを明示的に生成

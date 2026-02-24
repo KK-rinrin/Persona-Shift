@@ -63,7 +63,11 @@ void GameScene::Update(void)
 	if (progress_ > PROGRESS_MAX)
 	{
 		// ステージクリア処理
-		// SceneManager::GetInstance()->ChangeScene(SceneManager::Scene::Result);
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
+	}
+	if (CheckHitKey(KEY_INPUT_C))//デバック用
+	{
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
 	}
 
 	//ギミックの種類を進行度に応じて設定
@@ -88,6 +92,12 @@ void GameScene::Update(void)
 
 
 	ui_->Update();
+
+	if (player_->GetHP() == 0)
+	{
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
+
+	}
 }
 
 void GameScene::Draw(void)
