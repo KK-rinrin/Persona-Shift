@@ -58,13 +58,6 @@ void SceneManager::Update(void)
 		std::chrono::duration_cast<std::chrono::nanoseconds>(nowTime - preTime_).count() / 1000000000.0);
 	preTime_ = nowTime;
 
-	//スローモーション処理
-	if (SlowTimer_ > 0.0f) {
-		SlowTimer_ -= deltaTime_;
-		if (SlowTimer_ <= 0.0f) {
-			TimeScale_ = 1.0f;   //元に戻す
-		}
-	}
 
 	//TimeScaleを適用
 	float scaledDelta = deltaTime_ * TimeScale_;
@@ -230,11 +223,6 @@ void SceneManager::Fade(void)
 
 }
 
-void SceneManager::StartSlowMotion(float duration, float scale = 0.2f)
-{
-	SlowTimer_ = duration;
-	TimeScale_ = scale;
-}
 
 
 

@@ -54,9 +54,6 @@ public:
 	// デルタタイムの取得
 	float GetDeltaTime(void) const;
 
-	//ダメージ時のスローモーション
-	void StartSlowMotion(float duration, float scale = 0.2f);
-
 private:
 
 	// 静的インスタンス
@@ -84,7 +81,6 @@ private:
 	std::chrono::system_clock::time_point preTime_;
 	float deltaTime_;
 	float TimeScale_;
-	float SlowTimer_;
 	
 	// デフォルトコンストラクタをprivateにして、
 	// 外部から生成できない様にする

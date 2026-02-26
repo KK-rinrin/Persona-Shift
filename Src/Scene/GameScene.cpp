@@ -11,7 +11,7 @@
 
 GameScene::GameScene(void) : SceneBase()
 {
-	gimmicks_.clear();
+//	gimmicks_.clear();
 }
 
 GameScene::~GameScene(void)
@@ -43,6 +43,12 @@ void GameScene::Init(void)
 	ui_->Init();
 
 	Load();
+
+	slowCounter = 0;
+	blinkCounter = 0;
+
+	//一時的な描画領域の作成
+	tempScreen = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, true);
 }
 
 void GameScene::Load(void)
@@ -58,6 +64,26 @@ void GameScene::Load(void)
 
 void GameScene::Update(void)
 {
+
+	//ヒットスロー
+	if (slowCounter > 0)
+	{
+		slowCounter--;
+		//5フレームに一度だけ動かす
+		if (slowCounter % 5 != 0)
+		{
+			return;
+		}
+	}
+	//----------------------------------
+	if (slowCounter == 0) {
+		if (blinkCounter > 0)
+		{
+			blinkCounter--;
+		}
+	}
+
+
 	// 進行度を増やす
 	progress_++;
 	if (progress_ > PROGRESS_MAX)
@@ -101,16 +127,74 @@ void GameScene::Update(void)
 }
 
 void GameScene::Draw(void)
-{
+{	
+	//振動
+	if (slowCounter > 0)
+	{
+		//描画先のスクリーンを設定
+		SetDrawScreen(tempScreen);
+	}
+
 	bg_.Draw();
 
-	for (auto&g:gimmicks_)
+	for (auto& g : gimmicks_)
 	{
 		g->Draw();//全ギミックを更新
 	}
-	player_->Draw();
 
 	ui_->Draw();
+
+
+	//振動
+	if (slowCounter > 0)
+	{
+		//描画先スクリーンを再設定
+		SetDrawScreen(DX_SCREEN_BACK);
+		//0or1
+		int shake = (slowCounter / 5) % 2;
+		//0or2
+		shake *= 2;
+		//-1or1
+		shake -= 1;
+		//-5or5
+		shake *= 5;
+
+		DrawGraph(shake, shake, tempScreen, true);
+
+		//slowCounterが減るほど薄くなる
+		int alpha = 200 * slowCounter / SLOW_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+			GetColor(200, 0, 0), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+
+	}
+
+
+	//プレイヤー点滅処理
+		if (blinkCounter > 0) {
+			//点滅速度(値を変えると早さが変わる)
+			const int blinkSpeed = 2;
+			//slowCounterの値でON/OFFを切り替える
+			if ((blinkCounter / blinkSpeed) % 2 == 0)
+			{
+				player_->Draw();
+			}
+			else
+			{
+				//描画しない
+			}
+		}
+		else
+		{
+			//通常時は普通に描画
+			player_->Draw();
+		}
+
 }
 
 void GameScene::Delete(void)
@@ -127,6 +211,8 @@ void GameScene::Delete(void)
 
 	ui_->Delete();
 	delete ui_;
+
+	DeleteGraph(tempScreen);
 }
 
 void GameScene::CheckGimmicks(Gimmicks* gimmick)
@@ -149,7 +235,9 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ギミックを突破失敗処理
 			player_->DifHP(-1);
-			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
+			//カウンターの値の設定
+			slowCounter = SLOW_DISP_TIME;
+			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Logic)
@@ -163,8 +251,9 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ギミックを突破失敗処理
 			player_->DifHP(-1);
-			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
-
+			//カウンターの値の設定
+			slowCounter = SLOW_DISP_TIME;
+			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Slayer)
@@ -178,8 +267,9 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ギミックを突破失敗処理
 			player_->DifHP(-1);
-			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
-
+			//カウンターの値の設定
+			slowCounter = SLOW_DISP_TIME;
+			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Haze)
@@ -193,8 +283,9 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ギミックを突破失敗処理
 			player_->DifHP(-1);
-			SceneManager::GetInstance().StartSlowMotion(.03f, 0.2f);
-
+			//カウンターの値の設定
+			slowCounter = SLOW_DISP_TIME;
+			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
 		}
 	}
 
@@ -222,6 +313,7 @@ void GameScene::CollisionCheck(Gimmicks*gimmick)
 
 	//当たった際の処理
 	CheckGimmicks(gimmick);
+
 }
 
 bool GameScene::CollisionCheckRectCenter(Gimmicks*gimmick)
