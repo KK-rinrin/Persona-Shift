@@ -6,9 +6,9 @@ class UI
 {
 public:
 	// ここから下はなるべくいじらないでください
-	static constexpr int HPX = 84;	// HPのX座標
-	static constexpr int HPY = 546;	// HPのY座標
-	static constexpr int HP_SPACING = 43;	// HPの間隔
+	static constexpr int HPX = 130;	// HPのX座標
+	static constexpr int HPY = 540;	// HPのY座標
+	static constexpr int HP_SPACING = 40;	// HPの間隔
 
 	static constexpr int CHARX = 10;	// 文字のX座標
 	static constexpr int CHARY = 470;	// 文字のY座標

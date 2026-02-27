@@ -132,6 +132,7 @@ void GameScene::Draw(void)
 	//U“®
 	if (slowCounter > 0)
 	{
+		player_->SetDamaged(true);
 		//•`‰ææ‚ÌƒXƒNƒŠ[ƒ“‚ğİ’è
 		SetDrawScreen(tempScreen);
 	}
@@ -187,6 +188,8 @@ void GameScene::Draw(void)
 			{
 				//•`‰æ‚µ‚È‚¢
 			}
+			if (blinkCounter <= BLINK_DISP_TIME - 60)
+				player_->SetDamaged(false);
 		}
 		else
 		{

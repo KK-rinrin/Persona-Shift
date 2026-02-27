@@ -6,8 +6,12 @@ Player::Player()
 	personality_ = Personality::Mercy;
 	for (int i = 0; i < static_cast<int>(Personality::MAX); i++)
 	{
-		imageHandle_[i] = -1;
+		for (int j = 0; j < 4; j++)
+		imageHandle_[i][j] = -1;
 	}
+	animCounter_ = 0;
+	animFrame_ = 0;
+	isDamaged_ = false;
 }
 
 Player::~Player()
@@ -21,39 +25,80 @@ void Player::Init()
 	personality_ = DEF_PERSON;
 	for (int i = 0; i < static_cast<int>(Personality::MAX); i++)
 	{
-		imageHandle_[i] = -1;
+		for (int j = 0; j < 4; j++)
+		imageHandle_[i][j] = -1;
 	}
 }
 
 void Player::Load()
 {
-	imageHandle_[static_cast<int>(Personality::Mercy)] = 
-		LoadGraph("Data/Image/Game/mercy_chara.png");
-	imageHandle_[static_cast<int>(Personality::Logic)] =
-		LoadGraph("Data/Image/Game/logic_chara.png");
-	imageHandle_[static_cast<int>(Personality::Slayer)] =
-		LoadGraph("Data/Image/Game/slayer_chara.png");
-	imageHandle_[static_cast<int>(Personality::Haze)] =
-		LoadGraph("Data/Image/Game/haze_chara.png");
+	LoadDivGraph("Data/Image/Game/1_mercy_chara.png", 4, 2, 2, 200, 240, imageHandle_[static_cast<int>(Personality::Mercy)]);
+	LoadDivGraph("Data/Image/Game/2_logic_chara.png", 4, 2, 2, 200, 240, imageHandle_[static_cast<int>(Personality::Logic)]);
+	LoadDivGraph("Data/Image/Game/3_slayer_chara.png", 4, 2, 2, 200, 240, imageHandle_[static_cast<int>(Personality::Slayer)]);
+	LoadDivGraph("Data/Image/Game/4_haze_chara.png", 4, 2, 2, 200, 240, imageHandle_[static_cast<int>(Personality::Haze)]);
 }
 
 void Player::Update()
 {
 	ChangePersonality();
+
+	// アニメーションの更新
+	animCounter_++;
+
+	// アニメーション更新
+	animCounter_++;
+
+	if (!isDamaged_)
+	{
+		// ---- 通常アニメ ----
+
+		// ダメージ明けならリセット
+		if (animFrame_ >= 2)
+		{
+			animFrame_ = 0;
+			animCounter_ = 0;
+		}
+
+		if (animCounter_ >= ANIM_INTERVAL)
+		{
+			animCounter_ = 0;
+			animFrame_ = (animFrame_ + 1) % 2;
+		}
+	}
+	else
+	{
+		// ---- ダメージアニメ ----
+
+		// ダメージ開始直後
+		if (animFrame_ < 2)
+		{
+			animFrame_ = 2;
+			animCounter_ = 0;
+		}
+		// 2 → 3 をスロー
+		else if (animFrame_ == 2)
+		{
+			if (animCounter_ >= ANIM_INTERVAL * DAMAGE_ANIM_SLOW)
+			{
+				animFrame_ = 3;
+				animCounter_ = 0;
+			}
+		}
+		// 3は固定（何もしない）
+	}
 }
 
 void Player::Draw()
 {
 	ActorBase::Draw();
-	DrawGraph(CHARA_X, CHARA_Y, imageHandle_[static_cast<int>(personality_)], true);
+	DrawGraph(CHARA_X, CHARA_Y, imageHandle_[static_cast<int>(personality_)][animFrame_], true);
 }
 
 void Player::Delete()
 {
 	for (int i = 0; i < static_cast<int>(Personality::MAX); i++)
-	{
-		DeleteGraph(imageHandle_[i]);
-	}
+		for (int j = 0; j < 4; j++)
+			DeleteGraph(imageHandle_[i][j]);
 }
 
 void Player::ChangePersonality()

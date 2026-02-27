@@ -25,6 +25,8 @@ public:
 
 	static constexpr int CHARA_X = 0;	// キャラのX座標
 	static constexpr int CHARA_Y = 200;	// キャラのY座標
+	static constexpr int ANIM_INTERVAL = 20;	// アニメーションのフレーム切り替え間隔（フレーム数）
+	static constexpr float DAMAGE_ANIM_SLOW = 2.0f;	// ダメージを受けたときのアニメーションのスロー倍率
 
 public:
 	Player();
@@ -44,6 +46,7 @@ public:
 	bool isCoolDown(Personality per) { return coolTime_[static_cast<int>(per)] > 0; }	// クールダウン中かどうか
 	float GetCoolRate(Personality per) { return static_cast<float>(coolTime_[static_cast<int>(per)]) / static_cast<float>(COOL_TIME); }	// クールタイムの経過率（0.0～1.0）
 	
+	void SetDamaged(bool dam) { isDamaged_ = dam; }	// ダメージを受けたかどうかの設定
 private:
 	void ChangePersonality();	// 人格の切り替え
 	int coolTime_[static_cast<int>(Personality::MAX)];	// 人格切り替えのクールタイム
@@ -52,7 +55,10 @@ private:
 	int HP;	// HP（0～7）
 
 	// プレイヤーの画像ハンドル（人格ごとに異なる）
-	// 将来的に二次元配列にしてアニメーションに対応させよう
-	int imageHandle_[static_cast<int>(Personality::MAX)];
+	int imageHandle_[static_cast<int>(Personality::MAX)][4]; // [人格タグ][アニメーションフレーム]の2次元配列
+
+	int animCounter_;	// アニメーション用のカウンター
+	int animFrame_;	// アニメーションのフレーム
+	bool isDamaged_;	// ダメージを受けたかどうかのフラグ
 
 };
