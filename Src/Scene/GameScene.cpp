@@ -80,6 +80,7 @@ void GameScene::Update(void)
 		if (blinkCounter > 0)
 		{
 			blinkCounter--;
+
 		}
 	}
 
@@ -177,10 +178,8 @@ void GameScene::Draw(void)
 
 	//プレイヤー点滅処理
 		if (blinkCounter > 0) {
-			//点滅速度(値を変えると早さが変わる)
-			const int blinkSpeed = 2;
-			//slowCounterの値でON/OFFを切り替える
-			if ((blinkCounter / blinkSpeed) % 2 == 0)
+			//BLINK_INTERVAL間隔でON/OFFを切り替える
+			if ((blinkCounter / BLINK_INTERVAL) % 2 == 0)
 			{
 				player_->Draw();
 			}

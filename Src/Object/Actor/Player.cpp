@@ -58,50 +58,36 @@ void Player::Delete()
 
 void Player::ChangePersonality()
 {
-	if (coolTime_ > 0)
+	for (int p = 0; p < static_cast<int>(Personality::MAX); p++)
 	{
-		coolTime_--;
-		return;
+		if (coolTime_[p] > 0)
+		{
+			coolTime_[p]--;
+		}
 	}
 
-	if (CheckHitKey(KEY_INPUT_H))
+	Personality p = personality_;
+	if (CheckHitKey(KEY_INPUT_A))
 	{
-		if (personality_ == Personality::Mercy)
-		{
-			return;
-		}
-		personality_ = Personality::Mercy;
-		coolTime_ = COOL_TIME;
+		p = Personality::Mercy;
 
 	}
-	else if (CheckHitKey(KEY_INPUT_J))
+	else if (CheckHitKey(KEY_INPUT_S))
 	{
-		if (personality_ == Personality::Logic)
-		{
-			return;
-		}
-		personality_ = Personality::Logic;
-		coolTime_ = COOL_TIME;
-
+		p = Personality::Logic;
 	}
-	else if (CheckHitKey(KEY_INPUT_K))
+	else if (CheckHitKey(KEY_INPUT_D))
 	{
-		if (personality_ == Personality::Slayer)
-		{
-			return;
-		}
-		personality_ = Personality::Slayer;
-		coolTime_ = COOL_TIME;
-
+		p = Personality::Slayer;
 	}
-	else if (CheckHitKey(KEY_INPUT_L))
+	else if (CheckHitKey(KEY_INPUT_F))
 	{
-		if (personality_ == Personality::Haze)
-		{
-			return;
-		}
-		personality_ = Personality::Haze;
-		coolTime_ = COOL_TIME;
-
+		p = Personality::Haze;
+	}
+	
+	if (p != personality_ && !isCoolDown(p))
+	{
+		personality_ = p;
+		coolTime_[static_cast<int>(p)] = COOL_TIME;
 	}
 }

@@ -24,7 +24,9 @@ public:
 		NONE,
 		TITLE,
 		GAME,
-		GAMEOVER
+		SELECT,
+		GAMEOVER,
+		CLEAR
 	};
 	
 	// インスタンスの生成

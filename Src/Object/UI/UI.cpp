@@ -37,6 +37,8 @@ void UI::Load()
 	perSelectedHandle_[static_cast<int>(Player::Personality::Haze)] =
 		LoadGraph("Data/Image/Game/UI/4_haze_select.png");
 
+	selectedHandle_ = LoadGraph("Data/Image/Game/UI/selected.png");
+	futoHandle_ = LoadGraph("Data/Image/Game/UI/futowaku.png");
 }
 
 void UI::Update()
@@ -67,23 +69,38 @@ void UI::Draw()
 	// 人格UI
 	for (int i = 0; i < static_cast<int>(Player::Personality::MAX); ++i)
 	{
-		int x = PERX + PER_SPACING * i + 6;
-		int y = PERY + 6;
+		int x = PERX + PER_SPACING * i;
+		int y = PERY;
 
 		auto p = static_cast<Player::Personality>(i);		// 人格タグ
 		bool selected = (player_->GetPersonality() == p);	// 選択中の人格かどうか
 
+		// selected ? perSelectedHandle_[i] : perHandle_[i],
+
+		if (selected)
+		{
+			DrawGraph(
+				x,
+				y,
+				futoHandle_,
+				true
+			);
+		}
+
 		DrawGraph(
-			PERX + PER_SPACING * i,
-			PERY,
-			selected ? perSelectedHandle_[i] : perHandle_[i],
+			x,
+			y,
+			perHandle_[i],
 			true
 		);
 
 		// クールダウン中ならオーバーレイ
-		if (player_->isCoolDown())
+		if (player_->isCoolDown(p))
 		{
-			float rate = player_->GetCoolRate();  // 1.0 → 0.0
+			int xx = PERX + PER_SPACING * i + 6;
+			int yy = PERY + 6;
+
+			float rate = player_->GetCoolRate(p);  // 1.0 → 0.0
 			int overlayHeight = static_cast<int>(PER_HEIGHT * rate);
 
 			int overlayTop = y + (PER_HEIGHT - overlayHeight);
@@ -91,15 +108,25 @@ void UI::Draw()
 			SetDrawBlendMode(DX_BLENDMODE_ALPHA, 180);
 
 			DrawBox(
-				x,
+				xx,
 				overlayTop,
-				x + PER_WIDTH,
-				y + PER_HEIGHT,
+				xx + PER_WIDTH,
+				yy + PER_HEIGHT,
 				GetColor(0, 0, 0),
 				TRUE
 			);
 
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+		}
+
+		if (selected)
+		{
+			DrawGraph(
+				x,
+				y,
+				selectedHandle_,
+				true
+			);
 		}
 	}
 }
@@ -118,4 +145,6 @@ void UI::Delete()
 		DeleteGraph(perHandle_[i]);
 		DeleteGraph(perSelectedHandle_[i]);
 	}
+	DeleteGraph(selectedHandle_);
+	DeleteGraph(futoHandle_);
 }
