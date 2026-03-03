@@ -8,6 +8,7 @@
 #include "GameScene.h"
 #include "../Application.h"
 #include "../Utility/AsoUtility.h"
+#include "../Lv/StageDesign.h"
 
 GameScene::GameScene(void) : SceneBase()
 {
@@ -20,21 +21,12 @@ GameScene::~GameScene(void)
 
 void GameScene::Init(void)
 {
-	player_ = new Player();
-	Gimmicks* gimmick1 = new Gimmicks();
-	Gimmicks* gimmick2 = new Gimmicks();
-	Gimmicks* gimmick3 = new Gimmicks();
+	stageIndex_ = 0;
 
-	gimmicks_.push_back(gimmick1);
-	gimmicks_.push_back(gimmick2);
-	gimmicks_.push_back(gimmick3);
+	player_ = new Player();
 
 	player_->Init();
-	for (auto gimmick : gimmicks_)
-	{
-		gimmick->Init();
-	}
-	//gimmicks_は空のまま
+	
 	gimmicks_.clear();
 
 	bg_.Init();
@@ -92,6 +84,22 @@ void GameScene::Update(void)
 	// 進行度を増やす
 	progress_++;
 
+	// 固定出現処理
+	if (stageIndex_ < _countof(data))
+	{
+		if (progress_ == data[stageIndex_].spawnFrame)
+		{
+			Gimmicks* g = new Gimmicks();
+			g->Init();
+			g->Load();
+			g->SetGimmick(data[stageIndex_].gimmickType);
+
+			gimmicks_.push_back(g);
+
+			stageIndex_++;
+		}
+	}
+
 	if (progress_ > PROGRESS_MAX)
 	{
 		// ステージクリア処理
@@ -101,12 +109,6 @@ void GameScene::Update(void)
 	if (CheckHitKey(KEY_INPUT_C))//デバック用
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
-	}
-
-	//ギミックの種類を進行度に応じて設定
-	if (progress_ % GIMMICK_INTERVAL == 0)
-	{
-		SpawnGimmick();
 	}
 
 	bg_.Update();
@@ -366,20 +368,6 @@ bool GameScene::CollisionCheckRectCenter(Gimmicks*gimmick)
 		    px + pw>gx &&
 		    py<gy + gh &&
 		    py + ph>gy);
-}
-
-void GameScene::SpawnGimmick(void)
-{
-	//新しいギミックを生成
-	Gimmicks* g = new Gimmicks();
-	g->Init();
-	g->Load();
-
-	//ランダムな種類を設定(Noneをのぞく1～MAX-1)
-	int typeIndex = rand() % static_cast<int>(Gimmicks::Type::MAX) + 1;
-	g->SetGimmick(static_cast<Gimmicks::Type>(typeIndex));
-
-	gimmicks_.push_back(g);
 }
 
 #if 0

@@ -36,6 +36,9 @@ public:
 	int maxProgress_ = 1;
 
 private:
+	void DrawPersonalityUI();
+	void DrawProgressBar(Player::Personality per);
+
 	Player* player_;	// プレイヤーのポインタ
 	int charHandle_;	// 文字の画像ハンドル
 	int HPHandle_[2];	// HPハートの画像ハンドル（0:ない、1:ある）

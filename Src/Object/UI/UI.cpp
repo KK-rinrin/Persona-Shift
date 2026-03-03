@@ -82,6 +82,37 @@ void UI::Draw()
 	}
 
 	// 人格UI
+	DrawPersonalityUI();
+}
+
+void UI::Delete()
+{
+	DeleteGraph(charHandle_);
+
+	for (int i = 0; i < 2; i++)
+	{
+		DeleteGraph(HPHandle_[i]);
+	}
+
+	for (int i = 0; i < static_cast<int>(Player::Personality::MAX); i++)
+	{
+		DeleteGraph(perHandle_[i]);
+		DeleteGraph(perSelectedHandle_[i]);
+		DeleteGraph(perSinchokuHandle_[i]);
+	}
+	DeleteGraph(selectedHandle_);
+	DeleteGraph(futoHandle_);
+	DeleteGraph(sinchokuHandle_);
+}
+
+void UI::SetProgress(int progress, int maxProgress)
+{
+	progress_ = progress;
+	maxProgress_ = maxProgress;
+}
+
+void UI::DrawPersonalityUI()
+{
 	for (int i = 0; i < static_cast<int>(Player::Personality::MAX); ++i)
 	{
 		int x = PERX + PER_SPACING * i;
@@ -144,63 +175,43 @@ void UI::Draw()
 				true
 			);
 		}
-		if(selected){
-			//進捗率(0.0～1.0)
-			float rate = (float)progress_ / maxProgress_;
-			if (rate > 1.0f)rate = 1.0f;
-
-			//進捗バー画像のサイズを取得
-			int barW, barH;
-			GetGraphSize(sinchokuHandle_, &barW, &barH);
-
-			//バーの左端
-			const int BAR_X = 5;
-			const int BAR_Y = 0;
-
-			//アイコンサイズ取得
-			int iconW, iconH;
-			GetGraphSize(perSinchokuHandle_[i], &iconW, &iconH);
-
-			//アイコンの高さ調整(バーの上に重ねる)
-			const int ICON_OFFSET_Y = 0;   
-
-			//進捗に応じたX座標
-			int iconX = BAR_X + (int)((barW - 100) * rate);
-			int iconY = BAR_Y + ICON_OFFSET_Y;
-
-			//人格ごとの進捗アイコンを描画
-			DrawGraph(
-				iconX,
-				iconY,
-				perSinchokuHandle_[i],
-				true
-			);
-		}
+		DrawProgressBar(p);
 	}
 }
 
-void UI::Delete()
+void UI::DrawProgressBar(Player::Personality per)
 {
-	DeleteGraph(charHandle_);
+	bool selected = (player_->GetPersonality() == per);
+	if (selected) {
+		//進捗率(0.0～1.0)
+		float rate = (float)progress_ / maxProgress_;
+		if (rate > 1.0f)rate = 1.0f;
 
-	for (int i = 0; i < 2; i++)
-	{
-		DeleteGraph(HPHandle_[i]);
+		//進捗バー画像のサイズを取得
+		int barW, barH;
+		GetGraphSize(sinchokuHandle_, &barW, &barH);
+
+		//バーの左端
+		const int BAR_X = 5;
+		const int BAR_Y = 0;
+
+		//アイコンサイズ取得
+		int iconW, iconH;
+		GetGraphSize(perSinchokuHandle_[static_cast<int>(per)], &iconW, &iconH);
+
+		//アイコンの高さ調整(バーの上に重ねる)
+		const int ICON_OFFSET_Y = 0;
+
+		//進捗に応じたX座標
+		int iconX = BAR_X + (int)((barW - 100) * rate);
+		int iconY = BAR_Y + ICON_OFFSET_Y;
+
+		//人格ごとの進捗アイコンを描画
+		DrawGraph(
+			iconX,
+			iconY,
+			perSinchokuHandle_[static_cast<int>(per)],
+			true
+		);
 	}
-
-	for (int i = 0; i < static_cast<int>(Player::Personality::MAX); i++)
-	{
-		DeleteGraph(perHandle_[i]);
-		DeleteGraph(perSelectedHandle_[i]);
-		DeleteGraph(perSinchokuHandle_[i]);
-	}
-	DeleteGraph(selectedHandle_);
-	DeleteGraph(futoHandle_);
-	DeleteGraph(sinchokuHandle_);
-}
-
-void UI::SetProgress(int progress, int maxProgress)
-{
-	progress_ = progress;
-	maxProgress_ = maxProgress;
 }

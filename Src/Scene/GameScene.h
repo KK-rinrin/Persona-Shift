@@ -11,7 +11,7 @@ class UI;
 class GameScene : public SceneBase
 {
 public:
-	static constexpr int PROGRESS_MAX = 3000;	// ステージの長さ（フレーム）
+	static constexpr int PROGRESS_MAX = 3060;	// ステージの長さ（フレーム）
 	static constexpr int GIMMICK_INTERVAL = 300;	// ギミックの出現間隔（フレーム）
 	static constexpr int MOVE_SPEED = 6;	// 移動速度（px/frame）
 	static constexpr int SLOW_DISP_TIME = 60;   //スロー表示する時間(フレーム数)
@@ -39,9 +39,9 @@ private:
 	void SetGimmick(Gimmicks* gimmick);	// ギミックの設置
 	void CollisionCheck(Gimmicks* gimmick);
 	bool CollisionCheckRectCenter(Gimmicks*gimmick);   //ギミックとプレイヤーの当たり判定
-	void SpawnGimmick(void);   //ギミックの生成
 	void SetEffect(void);   //ギミック突破時のエフェクト再生
 
+	int stageIndex_;	// 次に出すギミックのインデックス
 
 	int progress_;	// 進行度
 	int slowCounter;   //スロー表示用のカウンター
