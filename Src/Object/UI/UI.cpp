@@ -59,6 +59,9 @@ void UI::Update()
 
 void UI::Draw()
 {
+	//進捗バー
+	DrawGraph(5, 0, sinchokuHandle_, true);
+
 
 	// HPUI
 	DrawGraph(CHARX, CHARY, charHandle_, true);
@@ -132,9 +135,6 @@ void UI::Draw()
 			SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
 		}
 
-		//進捗バー
-		DrawGraph(5, 0, sinchokuHandle_, true);
-
 		if (selected)
 		{
 			DrawGraph(
@@ -143,7 +143,8 @@ void UI::Draw()
 				selectedHandle_,
 				true
 			);
-
+		}
+		if(selected){
 			//進捗率(0.0～1.0)
 			float rate = (float)progress_ / maxProgress_;
 			if (rate > 1.0f)rate = 1.0f;
@@ -161,7 +162,7 @@ void UI::Draw()
 			GetGraphSize(perSinchokuHandle_[i], &iconW, &iconH);
 
 			//アイコンの高さ調整(バーの上に重ねる)
-			const int ICON_OFFSET_Y = -20;   
+			const int ICON_OFFSET_Y = 0;   
 
 			//進捗に応じたX座標
 			int iconX = BAR_X + (int)(barW * rate);
