@@ -39,6 +39,9 @@ void UI::Load()
 
 	selectedHandle_ = LoadGraph("Data/Image/Game/UI/selected.png");
 	futoHandle_ = LoadGraph("Data/Image/Game/UI/futowaku.png");
+	sinchokuHandle_ = LoadGraph("Data/Image/Game/UI/sinchoku_bar.png");
+
+
 }
 
 void UI::Update()
@@ -129,6 +132,9 @@ void UI::Draw()
 			);
 		}
 	}
+
+	//êiíªÉoÅ[
+	DrawGraph(5, 0, sinchokuHandle_, true);
 }
 
 void UI::Delete()

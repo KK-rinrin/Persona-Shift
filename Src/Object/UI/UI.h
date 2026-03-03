@@ -40,4 +40,5 @@ private:
 	int perSelectedHandle_[static_cast<int>(Player::Personality::MAX)];	// 選択中の人格UI画像ハンドル
 	int selectedHandle_;	// 選択中を示すチェックアイコン
 	int futoHandle_; // 選択中を示す太枠
+	int sinchokuHandle_;   //進捗バーの画像ハンドル
 };
