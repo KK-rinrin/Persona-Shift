@@ -87,11 +87,14 @@ void GameScene::Update(void)
 
 	// 進行度を増やす
 	progress_++;
+
+#if 0
 	if (progress_ > PROGRESS_MAX)
 	{
 		// ステージクリア処理
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
 	}
+#endif
 	if (CheckHitKey(KEY_INPUT_C))//デバック用
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
@@ -123,8 +126,8 @@ void GameScene::Update(void)
 	if (player_->GetHP() == 0)
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
-
 	}
+	ui_->SetProgress(progress_, PROGRESS_MAX);
 }
 
 void GameScene::Draw(void)
@@ -196,6 +199,12 @@ void GameScene::Draw(void)
 			//通常時は普通に描画
 			player_->Draw();
 		}
+
+		if (progress_ > PROGRESS_MAX)
+		{
+			
+		}
+
 
 }
 

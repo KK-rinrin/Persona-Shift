@@ -19,6 +19,7 @@ public:
 		Box,			// 箱（カシコ突破）
 		Wall,			// 壁（クルイ突破）
 		Hallucination,	// 幻覚（ソラ突破）
+
 		MAX				// ギミック種類総数
 	};
 
@@ -50,6 +51,7 @@ public:
 private:
 	int imageHandle[static_cast<int>(Type::MAX)];	// ギミックデフォルト画像ハンドル
 	int toppaHandle[static_cast<int>(Type::MAX)];	// ギミック突破後画像ハンドル
+
 
 	Type type_;	// ギミックの種類
 	int x;	// ギミックの座標

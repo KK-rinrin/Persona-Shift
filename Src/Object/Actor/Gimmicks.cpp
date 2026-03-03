@@ -32,6 +32,7 @@ void Gimmicks::Load()
 
 	imageHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination.png").c_str());
 	toppaHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination_.png").c_str());
+
 }
 
 void Gimmicks::Update()

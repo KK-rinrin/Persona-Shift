@@ -31,6 +31,10 @@ public:
 	void Draw();
 	void Delete();
 
+	void SetProgress(int progress, int maxProgress);
+	int progress_ = 0;
+	int maxProgress_ = 1;
+
 private:
 	Player* player_;	// プレイヤーのポインタ
 	int charHandle_;	// 文字の画像ハンドル
@@ -41,4 +45,5 @@ private:
 	int selectedHandle_;	// 選択中を示すチェックアイコン
 	int futoHandle_; // 選択中を示す太枠
 	int sinchokuHandle_;   //進捗バーの画像ハンドル
+	int perSinchokuHandle_[static_cast<int>(Player::Personality::MAX)];//進捗バーに表示する人格UI画像ハンドル
 };
