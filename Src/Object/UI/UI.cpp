@@ -153,4 +153,5 @@ void UI::Delete()
 	}
 	DeleteGraph(selectedHandle_);
 	DeleteGraph(futoHandle_);
+	DeleteGraph(sinchokuHandle_);
 }
