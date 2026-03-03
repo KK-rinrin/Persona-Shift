@@ -8,8 +8,9 @@ GameOverScene::GameOverScene()
 	bg_ = - 1;
 	logo_ = -1;
 	startimg_ = -1;
-	isStartVisible_ = true;
-	blinkCount_ = 0;
+	moveY_ = 0;
+	isMovingUp_ = true;
+	nowAllKey = prevAllKey = 0;
 }
 
 GameOverScene::~GameOverScene()
@@ -25,8 +26,8 @@ void GameOverScene::Init(void)
 void GameOverScene::Load(void)
 {
 	bg_ = LoadGraph((Application::PATH_IMAGE + "bg.png").c_str());
-	logo_ = LoadGraph((Application::PATH_GAMEOVER + "GameOver.png").c_str());
-	startimg_ = LoadGraph((Application::PATH_TITLE + "push_to_start.png").c_str());
+	logo_ = LoadGraph((Application::PATH_GAME + "GameOver.png").c_str());
+	startimg_ = LoadGraph((Application::PATH_GAME + "push_to_retry.png").c_str());
 }
 
 void GameOverScene::Update(void)
@@ -39,11 +40,23 @@ void GameOverScene::Update(void)
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::TITLE);
 	}
 
-	blinkCount_++;
-	if (blinkCount_ > BLINK_INTERVAL)
+	if (isMovingUp_)
 	{
-		isStartVisible_ = !isStartVisible_;
-		blinkCount_ = 0;
+		moveY_ -= 1;
+		if (moveY_ <= -Y_MOVE_MAX)
+		{
+			moveY_ = -Y_MOVE_MAX;
+			isMovingUp_ = false;
+		}
+	}
+	else
+	{
+		moveY_ += 1;
+		if (moveY_ >= Y_MOVE_MAX)
+		{
+			moveY_ = Y_MOVE_MAX;
+			isMovingUp_ = true;
+		}
 	}
 }
 
@@ -53,8 +66,8 @@ void GameOverScene::Draw(void)
 	int x = Application::SCREEN_SIZE_X / 2;
 	DrawRotaGraph(x, 150, 1.0, 0.0, logo_, true);
 
-	if (isStartVisible_)
-		DrawRotaGraph(x, 500, 1.0, 0.0, startimg_, true);
+	int y = INIT_Y + moveY_;
+	DrawRotaGraph(x, y, 1.0, 0.0, startimg_, true);
 }
 
 void GameOverScene::Delete(void)

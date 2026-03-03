@@ -6,7 +6,8 @@
 class GameOverScene : public SceneBase
 {
 public:
-	static constexpr int BLINK_INTERVAL = 30; // 点滅の間隔
+	static constexpr int Y_MOVE_MAX = 20; // 上下の移動量の最大値
+	static constexpr int INIT_Y = 500; // 初期のY座標
 
 	// コンストラクタ
 	GameOverScene(void);
@@ -25,9 +26,8 @@ private:
 	int startimg_; // スタートの文字
 	int prevAllKey, nowAllKey;
 
-	// 点滅処理用
-	int blinkCount_;		// 点滅のカウンタ
-	bool isStartVisible_;	// スタートの文字が表示されているか
-
+	// 上下に移動
+	int moveY_;
+	bool isMovingUp_;
 };
 
