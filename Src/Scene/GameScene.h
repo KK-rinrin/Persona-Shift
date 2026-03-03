@@ -11,7 +11,7 @@ class UI;
 class GameScene : public SceneBase
 {
 public:
-	static constexpr int PROGRESS_MAX = 5000;	// ステージの長さ（フレーム）
+	static constexpr int PROGRESS_MAX = 3000;	// ステージの長さ（フレーム）
 	static constexpr int GIMMICK_INTERVAL = 300;	// ギミックの出現間隔（フレーム）
 	static constexpr int MOVE_SPEED = 6;	// 移動速度（px/frame）
 	static constexpr int SLOW_DISP_TIME = 60;   //スロー表示する時間(フレーム数)

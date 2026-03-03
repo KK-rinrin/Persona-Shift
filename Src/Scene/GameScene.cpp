@@ -88,13 +88,12 @@ void GameScene::Update(void)
 	// 進行度を増やす
 	progress_++;
 
-#if 0
 	if (progress_ > PROGRESS_MAX)
 	{
 		// ステージクリア処理
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
 	}
-#endif
+
 	if (CheckHitKey(KEY_INPUT_C))//デバック用
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);

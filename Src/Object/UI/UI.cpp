@@ -165,7 +165,7 @@ void UI::Draw()
 			const int ICON_OFFSET_Y = 0;   
 
 			//進捗に応じたX座標
-			int iconX = BAR_X + (int)(barW * rate);
+			int iconX = BAR_X + (int)((barW - 100) * rate);
 			int iconY = BAR_Y + ICON_OFFSET_Y;
 
 			//人格ごとの進捗アイコンを描画
