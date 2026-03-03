@@ -10,8 +10,8 @@ struct StageData
 StageData data[] =
 {
 	{ Gimmicks::Type::Child, 300 },
-	{ Gimmicks::Type::Box, 600 },
 	{ Gimmicks::Type::Box, 400 },
+	{ Gimmicks::Type::Box, 600 },
 	{ Gimmicks::Type::Hallucination, 900 },
 	{ Gimmicks::Type::Hallucination, 1200 },
 	{ Gimmicks::Type::Wall, 1500 },
