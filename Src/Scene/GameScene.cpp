@@ -11,7 +11,7 @@
 
 GameScene::GameScene(void) : SceneBase()
 {
-//	gimmicks_.clear();
+	//	gimmicks_.clear();
 }
 
 GameScene::~GameScene(void)
@@ -31,7 +31,7 @@ void GameScene::Init(void)
 
 	player_->Init();
 	for (auto gimmick : gimmicks_)
-		{
+	{
 		gimmick->Init();
 	}
 	//gimmicks_‚Í‹ó‚Ì‚Ü‚Ü
@@ -83,6 +83,10 @@ void GameScene::Update(void)
 
 		}
 	}
+	if (toppaCounter > 0){
+		toppaCounter--;
+	}
+
 
 
 	// is“x‚ð‘‚â‚·
@@ -131,6 +135,7 @@ void GameScene::Update(void)
 
 void GameScene::Draw(void)
 {	
+
 	//U“®
 	if (slowCounter > 0)
 	{
@@ -140,6 +145,20 @@ void GameScene::Draw(void)
 	}
 
 	bg_.Draw();
+
+	
+	if (toppaCounter > 0)
+	{
+		int alpha = 200 * toppaCounter / TOPPA_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+			GetColor(200, 200, 200), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	}
 
 	for (auto& g : gimmicks_)
 	{
@@ -174,8 +193,6 @@ void GameScene::Draw(void)
 		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
 			GetColor(200, 0, 0), true);
 		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-
-
 	}
 
 
@@ -203,7 +220,6 @@ void GameScene::Draw(void)
 		{
 			
 		}
-
 
 }
 
@@ -240,6 +256,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
 		}
 		else
 		{
@@ -256,6 +273,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
 		}
 		else
 		{
@@ -272,6 +290,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
 		}
 		else
 		{
@@ -288,6 +307,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
 		}
 		else
 		{
@@ -362,3 +382,73 @@ void GameScene::SpawnGimmick(void)
 	gimmicks_.push_back(g);
 }
 
+#if 0
+void GameScene::SetEffect(void)
+{
+	if (childtoppaCounter > 0) {
+		childtoppaCounter--;
+	}
+	else if (bombtoppaCounter > 0) {
+		bombtoppaCounter--;
+	}
+	else if (walltoppaCounter > 0) {
+		walltoppaCounter--;
+	}
+	else if (hallucinationtoppaCounter > 0) {
+		hallucinationtoppaCounter--;
+	}
+
+
+	if (childtoppaCounter > 0)
+	{
+		//slowCounter‚ªŒ¸‚é‚Ù‚Ç”–‚­‚È‚é
+		int alpha = 200 * childtoppaCounter / TOPPA_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+			GetColor(0, 200, 0), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	}
+	else if (bombtoppaCounter > 0)
+	{
+		//slowCounter‚ªŒ¸‚é‚Ù‚Ç”–‚­‚È‚é
+		int alpha = 200 * bombtoppaCounter / TOPPA_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+			GetColor(0, 0, 200), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	}
+	else if (walltoppaCounter > 0)
+	{
+		int alpha = 200 * walltoppaCounter / TOPPA_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+		GetColor(200, 200, 0), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	}
+	else if (hallucinationtoppaCounter > 0)
+	{
+		int alpha = 200 * hallucinationtoppaCounter / TOPPA_DISP_TIME;
+		if (alpha > 200)alpha = 255;
+		if (alpha < 0)alpha = 0;
+
+		SetDrawBlendMode(DX_BLENDMODE_ALPHA, alpha);
+		DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y,
+			GetColor(200, 200, 200), true);
+		SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	}
+
+}
+#endif

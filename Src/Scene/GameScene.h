@@ -17,6 +17,8 @@ public:
 	static constexpr int SLOW_DISP_TIME = 60;   //スロー表示する時間(フレーム数)
 	static constexpr int BLINK_DISP_TIME = 180;   //キャラクターを点滅させる時間(フレーム)
 	static constexpr int BLINK_INTERVAL = 15;   //点滅のON/OFFを切り替える間隔(フレーム)
+	static constexpr int TOPPA_DISP_TIME = 30;   //スロー表示する時間(フレーム数)
+
 
 public:
 
@@ -38,12 +40,18 @@ private:
 	void CollisionCheck(Gimmicks* gimmick);
 	bool CollisionCheckRectCenter(Gimmicks*gimmick);   //ギミックとプレイヤーの当たり判定
 	void SpawnGimmick(void);   //ギミックの生成
+	void SetEffect(void);   //ギミック突破時のエフェクト再生
 
 
 	int progress_;	// 進行度
 	int slowCounter;   //スロー表示用のカウンター
 	int tempScreen;   //画面振動用の一時的な描画領域
 	int blinkCounter; //キャラクター点滅用
+	int childtoppaCounter;   //子供ギミック突破時のカウンター
+	int bombtoppaCounter;    //爆弾ギミック突破用のカウンター
+	int walltoppaCounter;    //壁ギミック突破用のカウンター
+	int hallucinationtoppaCounter;    //幻覚ギミック突破用のカウンター
+	int toppaCounter;
 
 	Player* player_;	// プレイヤー
 	std::vector<Gimmicks*> gimmicks_;	// ギミックのリスト
