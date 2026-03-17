@@ -39,6 +39,7 @@ public:
 	void Delete() override;	// ‰ğ•ú
 
 	Personality GetPersonality() { return personality_; }	// lŠiƒ^ƒO‚Ìæ“¾
+	void SetPersonality(Personality p);
 
 	int GetHP() { return HP; }	// HP‚Ìæ“¾
 	void DifHP(int dif) { HP = min(max(HP + dif,0),7); }	// HP‚Ì‘Œ¸

@@ -55,6 +55,26 @@ void UI::Load()
 
 void UI::Update()
 {
+	int mx, my;
+	GetMousePoint(&mx, &my);
+
+	//左クリックされた瞬間だけ判定
+	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
+	{
+		for (int i = 0;i < static_cast<int>(Player::Personality::MAX);i++)
+		{
+			int x = PERX + PER_SPACING * i;
+			int y = PERY;
+
+			//UIの当たり判定
+			if (mx >= x && mx <= x + PER_WIDTH &&
+				my >= y && my <= y + PER_HEIGHT)
+			{
+				//クリックされた人格をプレイヤーに設定
+				player_->SetPersonality(static_cast<Player::Personality>(i));
+			}
+		}
+	}
 }
 
 void UI::Draw()

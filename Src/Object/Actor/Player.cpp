@@ -136,3 +136,15 @@ void Player::ChangePersonality()
 		coolTime_[static_cast<int>(p)] = COOL_TIME;
 	}
 }
+
+void Player::SetPersonality(Personality p)
+{
+	//クールダウン中なら切り替え不可
+	if (isCoolDown(p))return;
+
+	personality_ = p;
+
+	//切り替えた人格にクールダウンを付与
+    coolTime_[static_cast<int>(p)] = COOL_TIME;
+
+}
