@@ -100,12 +100,6 @@ void GameScene::Update(void)
 		}
 	}
 
-	if (progress_ > PROGRESS_MAX)
-	{
-		// ステージクリア処理
-		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
-	}
-
 	if (CheckHitKey(KEY_INPUT_C))//デバック用
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
@@ -132,7 +126,9 @@ void GameScene::Update(void)
 	{
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
 	}
-	ui_->SetProgress(progress_, PROGRESS_MAX);
+
+	int ProgressMax = data[_countof(data) - 1].spawnFrame + 200;
+	ui_->SetProgress(progress_, ProgressMax);
 }
 
 void GameScene::Draw(void)
@@ -218,11 +214,6 @@ void GameScene::Draw(void)
 			player_->Draw();
 		}
 
-		if (progress_ > PROGRESS_MAX)
-		{
-			
-		}
-
 }
 
 void GameScene::Delete(void)
@@ -245,6 +236,14 @@ void GameScene::Delete(void)
 
 void GameScene::CheckGimmicks(Gimmicks* gimmick)
 {
+	// ゴールに当たったときの処理
+	if (gimmick->GetType() == Gimmicks::Type::Goal)
+	{
+		// ゴール処理
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
+		return;
+	}
+
 	// 通過後なら判定しない
 	if (gimmick->GetIsPassed())
 	{
@@ -325,6 +324,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	gimmick->Passed();
 
 }
+#if 0
 
 void GameScene::SetGimmick(Gimmicks* gimmick)
 {
@@ -335,6 +335,7 @@ void GameScene::SetGimmick(Gimmicks* gimmick)
 		gimmick->SetGimmick(static_cast<Gimmicks::Type>(typeIndex));
 	}
 }
+#endif
 
 void GameScene::CollisionCheck(Gimmicks*gimmick)
 {

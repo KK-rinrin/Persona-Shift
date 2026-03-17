@@ -15,11 +15,11 @@ public:
 	enum class Type
 	{
 		None,			// なし
+		Goal,			// ゴール位置（ステージクリア）
 		Child,			// 子供（ユウ突破）
 		Box,			// 箱（カシコ突破）
 		Wall,			// 壁（クルイ突破）
 		Hallucination,	// 幻覚（ソラ突破）
-
 		MAX				// ギミック種類総数
 	};
 
@@ -41,7 +41,7 @@ public:
 	void Passed() { isPassed_ = true; }	// ギミック通過フラグの設定
 	void Toppa() { isToppa_ = true; isPassed_ = true; }	// ギミック突破フラグの設定
 
-	bool IsBreak()const;   //画面外のギミックの破棄の際に使用
+	bool IsBreak() const;   //画面外のギミックの破棄の際に使用
 	int GetPosX(void) { return x; }   //ギミックのX座標を求める
 	int GetPosY(void) { return Y; }   //ギミックのY座標を求める
 

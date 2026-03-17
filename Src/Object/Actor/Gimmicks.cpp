@@ -33,20 +33,14 @@ void Gimmicks::Load()
 	imageHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination.png").c_str());
 	toppaHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination_.png").c_str());
 
+	imageHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
+	toppaHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
 }
 
 void Gimmicks::Update()
 {
 	// ギミックを左に移動させる
 	x -= GameScene::MOVE_SPEED;
-#if 0
-	// 画面外に出たら削除する
-	if (x < -400)
-	{
-		Delete();
-		delete this;
-	}
-#endif
 }
 
 void Gimmicks::Draw()
@@ -94,6 +88,10 @@ void Gimmicks::SetGimmick(Type type)   //ギミックごとの当たり判定
 	case Type::Hallucination:
 		hitSize_ = { 329,320 };
 		break;
+	case Type::Goal:
+		hitSize_ = { 150,320 };
+		break;
+
 	}
 }
 
