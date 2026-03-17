@@ -7,7 +7,7 @@ class GameOverScene : public SceneBase
 {
 public:
 	static constexpr int Y_MOVE_MAX = 20; // 上下の移動量の最大値
-	static constexpr int INIT_Y = 500; // 初期のY座標
+	static constexpr int INIT_Y = 400; // 初期のY座標
 
 	// コンストラクタ
 	GameOverScene(void);

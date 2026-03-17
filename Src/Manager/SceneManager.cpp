@@ -3,6 +3,7 @@
 #include "../Scene/GameScene.h"
 #include "../Scene/TitleScene.h"
 #include "../Scene/GameOverScene.h"
+#include "../Scene/GameClearScene.h"
 #include "SceneManager.h"
 #include "../Common/Fader.h"
 
@@ -182,6 +183,9 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 		break;
 	case SCENE_ID::GAMEOVER:
 		scene_ = new GameOverScene();
+		break;
+	case SCENE_ID::CLEAR:
+		scene_ = new GameClearScene();
 		break;
 	}
 

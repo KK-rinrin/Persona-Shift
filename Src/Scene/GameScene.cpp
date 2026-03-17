@@ -102,7 +102,7 @@ void GameScene::Update(void)
 
 	if (CheckHitKey(KEY_INPUT_C))//デバック用
 	{
-		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::CLEAR);
 	}
 
 	bg_.Update();
@@ -240,7 +240,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	if (gimmick->GetType() == Gimmicks::Type::Goal)
 	{
 		// ゴール処理
-		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::CLEAR);
 		return;
 	}
 

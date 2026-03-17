@@ -1,0 +1,78 @@
+#include "GameClearScene.h"
+#include <DxLib.h>
+#include "../Application.h"
+
+
+GameClearScene::GameClearScene()
+{
+	bg_ = - 1;
+	logo_ = -1;
+	startimg_ = -1;
+	moveY_ = 0;
+	isMovingUp_ = true;
+	nowAllKey = prevAllKey = 0;
+}
+
+GameClearScene::~GameClearScene()
+{
+}
+
+void GameClearScene::Init(void)
+{
+	prevAllKey = nowAllKey = 0;
+	Load();
+}
+
+void GameClearScene::Load(void)
+{
+	bg_ = LoadGraph((Application::PATH_IMAGE + "bg.png").c_str());
+	logo_ = LoadGraph((Application::PATH_GAME + "GameClear.png").c_str());
+	startimg_ = LoadGraph((Application::PATH_GAME + "push_to_title.png").c_str());
+}
+
+void GameClearScene::Update(void)
+{
+	prevAllKey = nowAllKey;
+	nowAllKey = CheckHitKeyAll(DX_CHECKINPUT_KEY);
+
+	if (prevAllKey > 0 && nowAllKey == 0)
+	{
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::TITLE);
+	}
+
+	if (isMovingUp_)
+	{
+		moveY_ -= 1;
+		if (moveY_ <= -Y_MOVE_MAX)
+		{
+			moveY_ = -Y_MOVE_MAX;
+			isMovingUp_ = false;
+		}
+	}
+	else
+	{
+		moveY_ += 1;
+		if (moveY_ >= Y_MOVE_MAX)
+		{
+			moveY_ = Y_MOVE_MAX;
+			isMovingUp_ = true;
+		}
+	}
+}
+
+void GameClearScene::Draw(void)
+{
+	DrawGraph(0, 0, bg_, false);
+	int x = Application::SCREEN_SIZE_X / 2;
+	DrawRotaGraph(x, 150, 1.0, 0.0, logo_, true);
+
+	int y = INIT_Y + moveY_;
+	DrawRotaGraph(x, y, 1.0, 0.0, startimg_, true);
+}
+
+void GameClearScene::Delete(void)
+{
+	DeleteGraph(bg_);
+	DeleteGraph(logo_);
+	DeleteGraph(startimg_);
+}
