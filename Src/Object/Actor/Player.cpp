@@ -142,6 +142,9 @@ void Player::SetPersonality(Personality p)
 	//クールダウン中なら切り替え不可
 	if (isCoolDown(p))return;
 
+	//既に選択済みならクリックできない
+	if (personality_ == p)return;
+
 	personality_ = p;
 
 	//切り替えた人格にクールダウンを付与
