@@ -21,6 +21,9 @@ void Gimmicks::Init()
 void Gimmicks::Load()
 {
 	// ギミックの種類ごとに画像を読み込む
+	imageHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
+	toppaHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
+
 	imageHandle[static_cast<int>(Type::Child)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/child.png").c_str());
 	toppaHandle[static_cast<int>(Type::Child)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/child_happy.png").c_str());
 
@@ -33,8 +36,18 @@ void Gimmicks::Load()
 	imageHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination.png").c_str());
 	toppaHandle[static_cast<int>(Type::Hallucination)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/hallucination_.png").c_str());
 
-	imageHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
-	toppaHandle[static_cast<int>(Type::Goal)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/goal.png").c_str());
+	imageHandle[static_cast<int>(Type::Grandma)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/grandma.png").c_str());
+	toppaHandle[static_cast<int>(Type::Grandma)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/grandma_smile.png").c_str());
+
+	imageHandle[static_cast<int>(Type::Box2)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/Box.png").c_str());
+	toppaHandle[static_cast<int>(Type::Box2)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/Box_open.png").c_str());
+
+	imageHandle[static_cast<int>(Type::Bully)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/bullying.png").c_str());
+	toppaHandle[static_cast<int>(Type::Bully)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/bullying_toppa.png").c_str());
+
+	imageHandle[static_cast<int>(Type::Women)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/women_talking.png").c_str());
+	toppaHandle[static_cast<int>(Type::Women)] = LoadGraph((Application::PATH_IMAGE + "Game/Gimmicks/women_talking_toppa.png").c_str());
+
 }
 
 void Gimmicks::Update()
@@ -90,6 +103,18 @@ void Gimmicks::SetGimmick(Type type)   //ギミックごとの当たり判定
 		break;
 	case Type::Goal:
 		hitSize_ = { 150,320 };
+		break;
+	case Type::Grandma:
+		hitSize_ = { 329,320 };
+		break;
+	case Type::Box2:
+		hitSize_ = { 329,320 };
+		break;
+	case Type::Bully:
+		hitSize_ = { 329,320 };
+		break;
+	case Type::Women:
+		hitSize_ = { 329,320 };
 		break;
 
 	}
