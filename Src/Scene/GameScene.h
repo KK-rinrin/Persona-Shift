@@ -7,6 +7,7 @@ class Stage;
 class Player;
 class Gimmicks;
 class UI;
+class StageData;
 
 class GameScene : public SceneBase
 {
@@ -21,7 +22,7 @@ public:
 public:
 
 	// コンストラクタ
-	GameScene(void);
+	GameScene(int stageNo);
 
 	// デストラクタ
 	~GameScene(void) override;
@@ -53,6 +54,7 @@ private:
 
 	Player* player_;	// プレイヤー
 	std::vector<Gimmicks*> gimmicks_;	// ギミックのリスト
+	std::vector<StageData> currentData_;	// 現在のステージのデータ
 	BG bg_;	// 背景
 	UI* ui_;	// UI
 };
