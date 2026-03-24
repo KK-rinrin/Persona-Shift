@@ -17,6 +17,7 @@ public:
 	static const std::string PATH_EFFECT;
 	static const std::string PATH_TITLE;
 	static const std::string PATH_GAME;
+	static const std::string PATH_MUSIC;
 	//-------------------------------------------
 
 	// インスタンスを明示的に生成

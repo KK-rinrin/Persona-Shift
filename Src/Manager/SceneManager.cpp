@@ -182,6 +182,10 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 		break;
 	case SCENE_ID::SELECT:
 		scene_ = new SelectScene();
+<<<<<<< HEAD
+=======
+		//scene_ = new SelectScene();
+>>>>>>> origin/master
 		break;
 	case SCENE_ID::GAME:
 		scene_ = new GameScene(Application::stageNumber);
