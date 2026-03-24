@@ -175,6 +175,7 @@ StageData data2[] =
 	{ Gimmicks::Type::Grandma, 100 },
 	{ Gimmicks::Type::Goal, 200 }
 };
+
 std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
 {
 	std::vector<StageData>result;

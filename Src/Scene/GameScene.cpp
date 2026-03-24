@@ -259,6 +259,18 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
+		if (gimmick->GetType() == Gimmicks::Type::Grandma)
+		{
+			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
+			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
+		}
+		if (gimmick->GetType() == Gimmicks::Type::Bully)
+		{
+			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
+			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
+		}
 		else
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
@@ -271,6 +283,12 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	else if (player_->GetPersonality() == Player::Personality::Logic)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Box)
+		{
+			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
+			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
+		}
+		if (gimmick->GetType() == Gimmicks::Type::Box2)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
@@ -293,6 +311,12 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
+		if (gimmick->GetType() == Gimmicks::Type::Bully)
+		{
+			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
+			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
+		}
 		else
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”jŽ¸”sˆ—
@@ -305,6 +329,12 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	else if (player_->GetPersonality() == Player::Personality::Haze)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Hallucination)
+		{
+			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
+			gimmick->Toppa();
+			toppaCounter = TOPPA_DISP_TIME;
+		}
+		if (gimmick->GetType() == Gimmicks::Type::Women)
 		{
 			// ƒMƒ~ƒbƒN‚ð“Ë”j‚·‚éˆ—
 			gimmick->Toppa();
