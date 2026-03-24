@@ -132,7 +132,6 @@ void GameScene::Update(void)
 
 	// プレイヤー更新
 	player_->Update();
-	for (auto& gimmick : gimmicks_)
 
 	// プレイヤーの人格が変わったら BGM を切り替える（変化時のみ実行）
 	Player::Personality p = player_->GetPersonality();
