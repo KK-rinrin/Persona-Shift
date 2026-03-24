@@ -6,6 +6,7 @@
 #include "../Scene/GameClearScene.h"
 #include "SceneManager.h"
 #include "../Common/Fader.h"
+#include "../Scene/SelectScene.h"
 
 SceneManager* SceneManager::instance_ = nullptr;
 
@@ -177,6 +178,9 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 	{
 	case SCENE_ID::TITLE:
 		scene_ = new TitleScene();
+		break;
+	case SCENE_ID::SELECT:
+		scene_ = new SelectScene();
 		break;
 	case SCENE_ID::GAME:
 		scene_ = new GameScene();

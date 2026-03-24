@@ -9,7 +9,6 @@ struct StageData
 
 // 絶対座標のデータ配列(旧式)
 // ※こっちのデータを使う場合は相対座標のデータ配列をコメントアウトすること
-
 StageData data[] =
 {
 	// --- 基本4人格紹介 ---
@@ -32,7 +31,7 @@ StageData data[] =
 
 	{ Gimmicks::Type::Goal, 3000 }
 };
-
+#if 0
 StageData data1[] =
 {
 	// --- 紹介 ---
@@ -175,6 +174,7 @@ StageData data2[] =
 	{ Gimmicks::Type::Grandma, 100 },
 	{ Gimmicks::Type::Goal, 200 }
 };
+#endif
 
 std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
 {

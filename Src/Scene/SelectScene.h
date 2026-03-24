@@ -1,5 +1,7 @@
 #pragma once
 #include "SceneBase.h"
+#include"../Manager/SceneManager.h"
+#include"../Manager/InputManager.h"
 
 class SelectScene : public SceneBase
 {
@@ -14,5 +16,11 @@ public:
 
 private:
 	int bgHandle_;	// ”wŒi‚Ì‰æ‘œƒnƒ“ƒhƒ‹
+	int Stage1;
+	int Stage2;
+	int Stage3;
+	int Stage4;
+	int Select;
+	int back;
 
 };
