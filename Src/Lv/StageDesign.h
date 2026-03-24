@@ -9,90 +9,7 @@ struct StageData
 
 // 絶対座標のデータ配列(旧式)
 // ※こっちのデータを使う場合は相対座標のデータ配列をコメントアウトすること
-<<<<<<< HEAD
-StageData data[] =
-{
-	// --- 基本4人格紹介 ---
-	{ Gimmicks::Type::Child, 100 },          // ユウ
-	{ Gimmicks::Type::Box, 350 },            // カシコ
-	{ Gimmicks::Type::Wall, 600 },           // クルイ
-	{ Gimmicks::Type::Hallucination, 850 },  // ソラ
 
-	// --- もう一周 ---
-	{ Gimmicks::Type::Child, 1200 },
-	{ Gimmicks::Type::Box, 1450 },
-	{ Gimmicks::Type::Wall, 1700 },
-	{ Gimmicks::Type::Hallucination, 1950 },
-
-	// --- 順番崩し ---
-	{ Gimmicks::Type::Box, 2200 },
-	{ Gimmicks::Type::Hallucination, 2400 },
-	{ Gimmicks::Type::Wall, 2600 },
-	{ Gimmicks::Type::Child, 2800 },
-
-	{ Gimmicks::Type::Goal, 3000 }
-};
-#if 0
-StageData data1[] =
-{
-	// --- 紹介 ---
-	{ Gimmicks::Type::Child, 200 },
-	{ Gimmicks::Type::Grandma, 450 },
-
-	{ Gimmicks::Type::Box, 700 },
-	{ Gimmicks::Type::Box2, 950 },
-
-	{ Gimmicks::Type::Hallucination, 1200 },
-	{ Gimmicks::Type::Women, 1450 },
-
-	{ Gimmicks::Type::Wall, 1700 },
-	{ Gimmicks::Type::Bully, 1950 },
-
-
-	// --- ここから完全ミックス ---
-
-	{ Gimmicks::Type::Women, 2400 },
-	{ Gimmicks::Type::Child, 2650 },
-	{ Gimmicks::Type::Box2, 2900 },
-	{ Gimmicks::Type::Hallucination, 3150 },
-	{ Gimmicks::Type::Bully, 3400 },
-	{ Gimmicks::Type::Box, 3650 },
-	{ Gimmicks::Type::Grandma, 3900 },
-	{ Gimmicks::Type::Wall, 4150 },
-
-	// 終盤
-	{ Gimmicks::Type::Hallucination, 4500 },
-	{ Gimmicks::Type::Box2, 4750 },
-
-	// ユウ系で締め
-	{ Gimmicks::Type::Child, 5200 },
-
-	{ Gimmicks::Type::Goal, 5600 }
-};
-
-StageData data2[] =
-{
-	{ Gimmicks::Type::Child, 50 },
-	{ Gimmicks::Type::Box2, 200 },
-	{ Gimmicks::Type::Box, 300 },
-	{ Gimmicks::Type::Hallucination, 500 },
-	{ Gimmicks::Type::Hallucination, 700 },
-	{ Gimmicks::Type::Wall, 800 },
-	{ Gimmicks::Type::Bully, 900 },
-	{ Gimmicks::Type::Child, 1100 },
-	{ Gimmicks::Type::Box2, 1500 },
-	{ Gimmicks::Type::Hallucination, 1600 },
-	{ Gimmicks::Type::Women, 1700 },
-	{ Gimmicks::Type::Child, 1900 },
-	{ Gimmicks::Type::Child, 2000 },
-	{ Gimmicks::Type::Grandma, 2100 },
-	{ Gimmicks::Type::Box, 2400 },
-	{ Gimmicks::Type::Wall, 2600 },
-	{ Gimmicks::Type::Bully, 2700 },
-	{ Gimmicks::Type::Grandma, 2800 },
-	{ Gimmicks::Type::Goal, 3000 }
-};
-=======
 
 //StageData data[] =
 //{
@@ -176,7 +93,6 @@ StageData data2[] =
 //	{ Gimmicks::Type::Grandma, 2800 },
 //	{ Gimmicks::Type::Goal, 3000 }
 //};
->>>>>>> origin/master
 
 // 相対座標のデータ配列
 
@@ -260,7 +176,6 @@ StageData data2_rel[] =
 	{ Gimmicks::Type::Grandma, 100 },
 	{ Gimmicks::Type::Goal, 200 }
 };
-#endif
 
 std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
 {

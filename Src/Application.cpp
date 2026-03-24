@@ -4,6 +4,7 @@
 #include "Application.h"
 
 Application* Application::instance_ = nullptr;
+int Application::stageNumber = 0;
 
 const std::string Application::PATH_DATA= "Data/";
 const std::string Application::PATH_IMAGE = PATH_DATA + "Image/";

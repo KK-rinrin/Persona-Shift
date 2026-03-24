@@ -53,7 +53,7 @@ void GameScene::Init()
 void GameScene::Load(void)
 {
 	player_->Load();
-	for (auto gimmick : gimmicks_)
+	for (auto& gimmick : gimmicks_)
 	{
 		gimmick->Load();
 	}
@@ -114,7 +114,7 @@ void GameScene::Update(void)
 
 	bg_.Update();
 	player_->Update();
-	for (auto gimmick : gimmicks_)
+	for (auto& gimmick : gimmicks_)
 	{
 		gimmick->Update();
 		CollisionCheck(gimmick);
@@ -229,7 +229,7 @@ void GameScene::Delete(void)
 	player_->Delete();
 	delete player_;
 
-	for (auto gimmick : gimmicks_)
+	for (auto& gimmick : gimmicks_)
 	{
 		gimmick->Delete();
 		delete gimmick;

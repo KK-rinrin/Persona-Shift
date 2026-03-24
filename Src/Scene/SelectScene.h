@@ -13,6 +13,7 @@ public:
 	void Update(void) override;
 	void Draw(void) override;
 	void Delete(void) override;
+	bool IsTrigger(int key);
 
 private:
 	int bgHandle_;	// ”wŒi‚Ì‰æ‘œƒnƒ“ƒhƒ‹
@@ -22,5 +23,8 @@ private:
 	int Stage4;
 	int Select;
 	int back;
+	int selectIndex;
+	int prevAllKey[256];
+	int nowAllKey[256];
 
 };

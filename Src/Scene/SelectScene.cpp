@@ -12,6 +12,13 @@ SelectScene::SelectScene(void)
 	Select =- 1;
 	back =- 1;
 
+	selectIndex = 0;
+
+	//前のフレームのキー状態を初期化
+	for (int i = 0;i < 256;i++) {
+		prevAllKey[i] = 0;
+	}
+
 }
 
 SelectScene::~SelectScene(void)
@@ -20,36 +27,83 @@ SelectScene::~SelectScene(void)
 
 void SelectScene::Init(void)
 {
+	//念のため再初期化
+	for (int i = 0;i < 256;i++) {
+		prevAllKey[i] = 0;
+	}
+
 	Load();
 }
 
 void SelectScene::Load(void)
 {
-	bgHandle_ = LoadGraph((Application::PATH_IMAGE + "Image/Select/bg.png").c_str());
-	Stage1 = LoadGraph((Application::PATH_IMAGE + "stage0.png").c_str());
-	Stage2 = LoadGraph((Application::PATH_IMAGE + "stage1.png").c_str());
-	Stage3 = LoadGraph((Application::PATH_IMAGE + "stage2.png").c_str());
-	Stage4 = LoadGraph((Application::PATH_IMAGE + "stage3.png").c_str());
-	back = LoadGraph((Application::PATH_IMAGE + "back.png").c_str());
-	Select = LoadGraph((Application::PATH_IMAGE + "selecting.png").c_str());
+	bgHandle_ = LoadGraph((Application::PATH_DATA + "Image/Select/bg.png").c_str());
+	Stage1 = LoadGraph((Application::PATH_IMAGE + "Select/stage0.png").c_str());
+	Stage2 = LoadGraph((Application::PATH_IMAGE + "Select/stage1.png").c_str());
+	Stage3 = LoadGraph((Application::PATH_IMAGE + "Select/stage2.png").c_str());
+	Stage4 = LoadGraph((Application::PATH_IMAGE + "Select/stage3.png").c_str());
+	back = LoadGraph((Application::PATH_IMAGE + "Select/back.png").c_str());
+	Select = LoadGraph((Application::PATH_IMAGE + "Select/selecting.png").c_str());
 
 }
 
 void SelectScene::Update(void)
 {
-	if (CheckHitKey(KEY_INPUT_SPACE))
-	{
-		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
+	int nowKey[256];
+	for (int i = 0;i < 256;i++) {
+		nowKey[i] = CheckHitKey(i);
 	}
+
+	//上下キーで選択
+	if (IsTrigger(KEY_INPUT_UP)) {
+		selectIndex--;
+		if (selectIndex < 0)selectIndex = 4;
+	}
+	if (IsTrigger(KEY_INPUT_DOWN)) {
+		selectIndex++;
+		if (selectIndex > 4)selectIndex = 0;
+	}
+
+	//決定
+	if (IsTrigger(KEY_INPUT_SPACE)) {
+		if (selectIndex == 4) {
+
+			//back
+			SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::TITLE);
+		}
+		else {
+			//ステージ番号をゲームへ渡す
+			Application::stageNumber = selectIndex;
+			SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
+		}
+	}
+	// --- Update の最後で前フレーム状態を更新 ---
+	for (int i = 0; i < 256; i++) {
+		prevAllKey[i] = nowKey[i];
+	}
+
 }
+
 
 void SelectScene::Draw(void)
 {
 	DrawGraph(0, 0, bgHandle_, false);
-	DrawGraph(0, 10, Stage1, true);
-	DrawGraph(0, 20, Stage2, true);
-	DrawGraph(0, 30, Stage3, true);
-	DrawGraph(0, 40, Stage4, true);
+
+	int x = 50;
+	int y = 150;
+	int pitch = 80;
+
+	//カーソル
+	DrawGraph(x - 50, y + selectIndex * pitch, Select, true);
+
+	DrawGraph(x, y+0*pitch, Stage1, true);
+	DrawGraph(x, y+1*pitch, Stage2, true);
+	DrawGraph(x, y+2*pitch, Stage3, true);
+	DrawGraph(x, y+3*pitch, Stage4, true);
+
+	//Back
+	DrawGraph(x, y + 4 * pitch, back, true);
+
 }
 
 void SelectScene::Delete(void)
@@ -61,4 +115,8 @@ void SelectScene::Delete(void)
 	DeleteGraph(Stage4);
 	DeleteGraph(back);
 	DeleteGraph(Select);
+}
+bool SelectScene::IsTrigger(int key)
+{
+	return (CheckHitKey (key) == 1) && (prevAllKey[key] == 0);
 }
