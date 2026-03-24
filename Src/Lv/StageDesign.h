@@ -90,3 +90,17 @@ StageData data[] =
 //	{ Gimmicks::Type::Goal, 3000 }
 //};
 
+std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
+{
+	std::vector<StageData>result;
+	result.reserve(relData.size());
+
+	int sum = 0;
+	for (const auto& d : relData)
+	{
+		sum += d.spawnFrame;
+		result.push_back({ d.gimmickType,sum });
+	}
+	return result;
+}
+
