@@ -9,10 +9,6 @@ struct StageData
 
 // 絶対座標のデータ配列(旧式)
 // ※こっちのデータを使う場合は相対座標のデータ配列をコメントアウトすること
-<<<<<<< HEAD
-
-=======
->>>>>>> origin/master
 
 //StageData data[] =
 //{

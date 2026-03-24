@@ -55,17 +55,17 @@ void SelectScene::Update(void)
 	}
 
 	//è„â∫ÉLÅ[Ç≈ëIë
-	if (IsTrigger(KEY_INPUT_UP)) {
+	if (IsTrigger(KEY_INPUT_UP) || IsTrigger(KEY_INPUT_W)) {
 		selectIndex--;
 		if (selectIndex < 0)selectIndex = 4;
 	}
-	if (IsTrigger(KEY_INPUT_DOWN)) {
+	if (IsTrigger(KEY_INPUT_DOWN) || IsTrigger(KEY_INPUT_S)) {
 		selectIndex++;
 		if (selectIndex > 4)selectIndex = 0;
 	}
 
 	//åàíË
-	if (IsTrigger(KEY_INPUT_SPACE)) {
+	if (IsTrigger(KEY_INPUT_SPACE) || IsTrigger(KEY_INPUT_RETURN)) {
 		if (selectIndex == 4) {
 
 			//back
