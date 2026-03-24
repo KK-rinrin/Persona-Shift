@@ -10,17 +10,24 @@
 #include "../Utility/AsoUtility.h"
 #include "../Lv/StageDesign.h"
 
-GameScene::GameScene(void) : SceneBase()
+GameScene::GameScene(int stageNo) : SceneBase()
 {
 	//	gimmicks_.clear();
+	if (stageNo == 0) currentData_ = data0;
+	if (stageNo == 1) currentData_ = data1;
+	if (stageNo == 2) currentData_ = data2;
+
 }
 
 GameScene::~GameScene(void)
 {
 }
 
-void GameScene::Init(void)
+void GameScene::Init()
 {
+
+	progress_ = 0;
+
 	stageIndex_ = 0;
 
 	player_ = new Player();
@@ -85,14 +92,14 @@ void GameScene::Update(void)
 	progress_++;
 
 	// 固定出現処理
-	if (stageIndex_ < _countof(data))
+	if (stageIndex_ < currentData_.size())
 	{
-		if (progress_ == data[stageIndex_].spawnFrame)
+		if (progress_ == currentData_[stageIndex_].spawnFrame)
 		{
 			Gimmicks* g = new Gimmicks();
 			g->Init();
 			g->Load();
-			g->SetGimmick(data[stageIndex_].gimmickType);
+			g->SetGimmick(currentData_[stageIndex_].gimmickType);
 
 			gimmicks_.push_back(g);
 
@@ -110,14 +117,14 @@ void GameScene::Update(void)
 	for (auto gimmick : gimmicks_)
 	{
 		gimmick->Update();
-
-		// if (gimmickがプレイヤーと当たったとき)
 		CollisionCheck(gimmick);
 	}
+
 	gimmicks_.erase(
 		std::remove_if(gimmicks_.begin(), gimmicks_.end(),
-			[](auto& g) {return g->IsBreak(); })//画面外に出たギミックを後ろへ
-		, gimmicks_.end());   //画面外に出たギミックを削除
+			[](auto& g) { return g->IsBreak(); }),
+		gimmicks_.end()
+	);
 
 
 	ui_->Update();
@@ -127,7 +134,7 @@ void GameScene::Update(void)
 		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAMEOVER);
 	}
 
-	int ProgressMax = data[_countof(data) - 1].spawnFrame + 200;
+	int ProgressMax = currentData_.back().spawnFrame + 200;
 	ui_->SetProgress(progress_, ProgressMax);
 }
 
@@ -259,13 +266,13 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
-		if (gimmick->GetType() == Gimmicks::Type::Grandma)
+		else if (gimmick->GetType() == Gimmicks::Type::Grandma)
 		{
 			// ギミックを突破する処理
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
-		if (gimmick->GetType() == Gimmicks::Type::Bully)
+		else if (gimmick->GetType() == Gimmicks::Type::Bully)
 		{
 			// ギミックを突破する処理
 			gimmick->Toppa();
@@ -288,7 +295,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
-		if (gimmick->GetType() == Gimmicks::Type::Box2)
+		else if (gimmick->GetType() == Gimmicks::Type::Box2)
 		{
 			// ギミックを突破する処理
 			gimmick->Toppa();
@@ -311,7 +318,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
-		if (gimmick->GetType() == Gimmicks::Type::Bully)
+		else if (gimmick->GetType() == Gimmicks::Type::Bully)
 		{
 			// ギミックを突破する処理
 			gimmick->Toppa();
@@ -334,7 +341,7 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
 		}
-		if (gimmick->GetType() == Gimmicks::Type::Women)
+		else if (gimmick->GetType() == Gimmicks::Type::Women)
 		{
 			// ギミックを突破する処理
 			gimmick->Toppa();

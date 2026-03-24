@@ -178,8 +178,11 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 	case SCENE_ID::TITLE:
 		scene_ = new TitleScene();
 		break;
+	case SCENE_ID::SELECT:
+		//scene_ = new SelectScene();
+		break;
 	case SCENE_ID::GAME:
-		scene_ = new GameScene();
+		scene_ = new GameScene(0);
 		break;
 	case SCENE_ID::GAMEOVER:
 		scene_ = new GameOverScene();
