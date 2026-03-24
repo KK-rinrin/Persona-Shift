@@ -7,6 +7,9 @@ struct StageData
 	int spawnFrame;		// 出現フレーム
 };
 
+// 絶対座標のデータ配列(旧式)
+// ※こっちのデータを使う場合は相対座標のデータ配列をコメントアウトすること
+
 StageData data[] =
 {
 	// --- 基本4人格紹介 ---
@@ -30,63 +33,145 @@ StageData data[] =
 	{ Gimmicks::Type::Goal, 3000 }
 };
 
-//StageData data[] =
-//{
-//	// --- 紹介 ---
-//	{ Gimmicks::Type::Child, 200 },
-//	{ Gimmicks::Type::Grandma, 450 },
-//
-//	{ Gimmicks::Type::Box, 700 },
-//	{ Gimmicks::Type::Box2, 950 },
-//
-//	{ Gimmicks::Type::Hallucination, 1200 },
-//	{ Gimmicks::Type::Women, 1450 },
-//
-//	{ Gimmicks::Type::Wall, 1700 },
-//	{ Gimmicks::Type::Bully, 1950 },
-//
-//
-//	// --- ここから完全ミックス ---
-//
-//	{ Gimmicks::Type::Women, 2400 },
-//	{ Gimmicks::Type::Child, 2650 },
-//	{ Gimmicks::Type::Box2, 2900 },
-//	{ Gimmicks::Type::Hallucination, 3150 },
-//	{ Gimmicks::Type::Bully, 3400 },
-//	{ Gimmicks::Type::Box, 3650 },
-//	{ Gimmicks::Type::Grandma, 3900 },
-//	{ Gimmicks::Type::Wall, 4150 },
-//
-//	// 終盤
-//	{ Gimmicks::Type::Hallucination, 4500 },
-//	{ Gimmicks::Type::Box2, 4750 },
-//
-//	// ユウ系で締め
-//	{ Gimmicks::Type::Child, 5200 },
-//
-//	{ Gimmicks::Type::Goal, 5600 }
-//};
+StageData data1[] =
+{
+	// --- 紹介 ---
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Grandma, 450 },
 
-//StageData datanu[] =
-//{
-//	{ Gimmicks::Type::Child, 50 },
-//	{ Gimmicks::Type::Box2, 200 },
-//	{ Gimmicks::Type::Box, 300 },
-//	{ Gimmicks::Type::Hallucination, 500 },
-//	{ Gimmicks::Type::Hallucination, 700 },
-//	{ Gimmicks::Type::Wall, 800 },
-//	{ Gimmicks::Type::Bully, 900 },
-//	{ Gimmicks::Type::Child, 1100 },
-//	{ Gimmicks::Type::Box2, 1500 },
-//	{ Gimmicks::Type::Hallucination, 1600 },
-//	{ Gimmicks::Type::Women, 1700 },
-//	{ Gimmicks::Type::Child, 1900 },
-//	{ Gimmicks::Type::Child, 2000 },
-//	{ Gimmicks::Type::Grandma, 2100 },
-//	{ Gimmicks::Type::Box, 2400 },
-//	{ Gimmicks::Type::Wall, 2600 },
-//	{ Gimmicks::Type::Bully, 2700 },
-//	{ Gimmicks::Type::Grandma, 2800 },
-//	{ Gimmicks::Type::Goal, 3000 }
-//};
+	{ Gimmicks::Type::Box, 700 },
+	{ Gimmicks::Type::Box2, 950 },
 
+	{ Gimmicks::Type::Hallucination, 1200 },
+	{ Gimmicks::Type::Women, 1450 },
+
+	{ Gimmicks::Type::Wall, 1700 },
+	{ Gimmicks::Type::Bully, 1950 },
+
+
+	// --- ここから完全ミックス ---
+
+	{ Gimmicks::Type::Women, 2400 },
+	{ Gimmicks::Type::Child, 2650 },
+	{ Gimmicks::Type::Box2, 2900 },
+	{ Gimmicks::Type::Hallucination, 3150 },
+	{ Gimmicks::Type::Bully, 3400 },
+	{ Gimmicks::Type::Box, 3650 },
+	{ Gimmicks::Type::Grandma, 3900 },
+	{ Gimmicks::Type::Wall, 4150 },
+
+	// 終盤
+	{ Gimmicks::Type::Hallucination, 4500 },
+	{ Gimmicks::Type::Box2, 4750 },
+
+	// ユウ系で締め
+	{ Gimmicks::Type::Child, 5200 },
+
+	{ Gimmicks::Type::Goal, 5600 }
+};
+
+StageData data2[] =
+{
+	{ Gimmicks::Type::Child, 50 },
+	{ Gimmicks::Type::Box2, 200 },
+	{ Gimmicks::Type::Box, 300 },
+	{ Gimmicks::Type::Hallucination, 500 },
+	{ Gimmicks::Type::Hallucination, 700 },
+	{ Gimmicks::Type::Wall, 800 },
+	{ Gimmicks::Type::Bully, 900 },
+	{ Gimmicks::Type::Child, 1100 },
+	{ Gimmicks::Type::Box2, 1500 },
+	{ Gimmicks::Type::Hallucination, 1600 },
+	{ Gimmicks::Type::Women, 1700 },
+	{ Gimmicks::Type::Child, 1900 },
+	{ Gimmicks::Type::Child, 2000 },
+	{ Gimmicks::Type::Grandma, 2100 },
+	{ Gimmicks::Type::Box, 2400 },
+	{ Gimmicks::Type::Wall, 2600 },
+	{ Gimmicks::Type::Bully, 2700 },
+	{ Gimmicks::Type::Grandma, 2800 },
+	{ Gimmicks::Type::Goal, 3000 }
+};
+
+// 相対座標のデータ配列
+
+StageData data[] =
+{
+	// --- 基本4人格紹介 ---
+	{ Gimmicks::Type::Child, 100 },
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Wall, 250 },
+	{ Gimmicks::Type::Hallucination, 250 },
+
+	// --- もう一周 ---
+	{ Gimmicks::Type::Child, 350 },
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Wall, 250 },
+	{ Gimmicks::Type::Hallucination, 250 },
+
+	// --- 順番崩し ---
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Hallucination, 200 },
+	{ Gimmicks::Type::Wall, 200 },
+	{ Gimmicks::Type::Child, 200 },
+
+	{ Gimmicks::Type::Goal, 200 }
+};
+
+StageData data1[] =
+{
+	// --- 紹介 ---
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Grandma, 250 },
+
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Box2, 250 },
+
+	{ Gimmicks::Type::Hallucination, 250 },
+	{ Gimmicks::Type::Women, 250 },
+
+	{ Gimmicks::Type::Wall, 250 },
+	{ Gimmicks::Type::Bully, 250 },
+
+	// --- ここから完全ミックス ---
+	{ Gimmicks::Type::Women, 450 },
+	{ Gimmicks::Type::Child, 250 },
+	{ Gimmicks::Type::Box2, 250 },
+	{ Gimmicks::Type::Hallucination, 250 },
+	{ Gimmicks::Type::Bully, 250 },
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Grandma, 250 },
+	{ Gimmicks::Type::Wall, 250 },
+
+	// 終盤
+	{ Gimmicks::Type::Hallucination, 350 },
+	{ Gimmicks::Type::Box2, 250 },
+
+	// ユウ系で締め
+	{ Gimmicks::Type::Child, 450 },
+
+	{ Gimmicks::Type::Goal, 400 }
+};
+
+StageData data2[] =
+{
+	{ Gimmicks::Type::Child, 50 },
+	{ Gimmicks::Type::Box2, 150 },
+	{ Gimmicks::Type::Box, 100 },
+	{ Gimmicks::Type::Hallucination, 200 },
+	{ Gimmicks::Type::Hallucination, 200 },
+	{ Gimmicks::Type::Wall, 100 },
+	{ Gimmicks::Type::Bully, 100 },
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Box2, 400 },
+	{ Gimmicks::Type::Hallucination, 100 },
+	{ Gimmicks::Type::Women, 100 },
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Child, 100 },
+	{ Gimmicks::Type::Grandma, 100 },
+	{ Gimmicks::Type::Box, 300 },
+	{ Gimmicks::Type::Wall, 200 },
+	{ Gimmicks::Type::Bully, 100 },
+	{ Gimmicks::Type::Grandma, 100 },
+	{ Gimmicks::Type::Goal, 200 }
+};
