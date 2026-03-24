@@ -9,6 +9,7 @@
 #include "../Application.h"
 #include "../Utility/AsoUtility.h"
 #include "../Lv/StageDesign.h"
+#include "../Music/MusicManager.h"
 
 GameScene::GameScene(int stageNo) : SceneBase()
 {
@@ -45,6 +46,19 @@ void GameScene::Init()
 
 	slowCounter = 0;
 	blinkCounter = 0;
+
+	// BGM 読み込み（PATH_MUSIC は Application に定義）
+	MusicManager::GetInstance().Init(220); // マスターボリューム
+	MusicManager::GetInstance().LoadBGM("mercy", (Application::PATH_MUSIC + "Game_Mercy.wav"));
+	MusicManager::GetInstance().LoadBGM("logic", (Application::PATH_MUSIC + "Game_Logic.wav"));
+	MusicManager::GetInstance().LoadBGM("slayer", (Application::PATH_MUSIC + "Game_Slayer.wav"));
+	MusicManager::GetInstance().LoadBGM("haze", (Application::PATH_MUSIC + "Game_Haze.wav"));
+
+	// シーン開始時に全トラックを同時開始（最初は "mercy" を再生）
+	MusicManager::GetInstance().StartSynchronized({ "mercy", "logic", "slayer", "haze" }, "mercy");
+
+	// 現在の人格を保存（以降の更新で変化を検出）
+	currentPersonality_ = player_->GetPersonality();
 
 	//一時的な描画領域の作成
 	tempScreen = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, true);
@@ -113,7 +127,38 @@ void GameScene::Update(void)
 	}
 
 	bg_.Update();
+
+	MusicManager::GetInstance().Update();
+
+	// プレイヤー更新
 	player_->Update();
+
+	// プレイヤーの人格が変わったら BGM を切り替える（変化時のみ実行）
+	Player::Personality p = player_->GetPersonality();
+	if (p != currentPersonality_)
+	{
+		currentPersonality_ = p;
+		switch (p)
+		{
+		case Player::Personality::Mercy:
+			MusicManager::GetInstance().SwitchTo("mercy", 60);
+			break;
+		case Player::Personality::Logic:
+			MusicManager::GetInstance().SwitchTo("logic", 60);
+			break;
+		case Player::Personality::Slayer:
+			MusicManager::GetInstance().SwitchTo("slayer", 60);
+			break;
+		case Player::Personality::Haze:
+			MusicManager::GetInstance().SwitchTo("haze", 60);
+			break;
+		default:
+			// デフォルトはミュート
+			MusicManager::GetInstance().SwitchTo("", 500);
+			break;
+		}
+	}
+
 	for (auto gimmick : gimmicks_)
 	{
 		gimmick->Update();
@@ -225,6 +270,8 @@ void GameScene::Draw(void)
 
 void GameScene::Delete(void)
 {
+	MusicManager::GetInstance().StopAll();
+
 	bg_.Delete();
 	player_->Delete();
 	delete player_;

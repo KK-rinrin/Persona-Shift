@@ -2,9 +2,9 @@
 #include "SceneBase.h"
 #include <vector>
 #include "../Object/BG/BG.h"
+#include "../Object/Actor/Player.h"
 
 class Stage;
-class Player;
 class Gimmicks;
 class UI;
 class StageData;
@@ -57,4 +57,7 @@ private:
 	std::vector<StageData> currentData_;	// 現在のステージのデータ
 	BG bg_;	// 背景
 	UI* ui_;	// UI
+
+	// 直前フレームの人格（BGM切替判定用）
+	Player::Personality currentPersonality_;
 };
