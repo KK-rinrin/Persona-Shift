@@ -17,7 +17,8 @@ public:
 	static constexpr int BLINK_DISP_TIME = 180;   //キャラクターを点滅させる時間(フレーム)
 	static constexpr int BLINK_INTERVAL = 15;   //点滅のON/OFFを切り替える間隔(フレーム)
 	static constexpr int TOPPA_DISP_TIME = 30;   //スロー表示する時間(フレーム数)
-
+	
+	static constexpr int BOX2_HP_GAIN_CHANCE = 80;	// 箱ギミック突破時のHP回復獲得率
 
 public:
 

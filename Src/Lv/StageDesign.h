@@ -148,7 +148,7 @@ StageData data1_rel[] =
 	{ Gimmicks::Type::Box2, 250 },
 
 	// ƒ†ƒEŒn‚Å’÷‚ß
-	{ Gimmicks::Type::Child, 450 },
+	{ Gimmicks::Type::Child, 270 },
 
 	{ Gimmicks::Type::Goal, 400 }
 };
@@ -173,7 +173,60 @@ StageData data2_rel[] =
 	{ Gimmicks::Type::Wall, 200 },
 	{ Gimmicks::Type::Bully, 100 },
 	{ Gimmicks::Type::Grandma, 100 },
-	{ Gimmicks::Type::Goal, 200 }
+	{ Gimmicks::Type::Goal, 400 }
+};
+
+StageData data3_rel[] =
+{
+	{ Gimmicks::Type::Child, 100 },
+	{ Gimmicks::Type::Grandma, 50 },
+	{ Gimmicks::Type::Grandma, 50 },
+	{ Gimmicks::Type::Box, 120 },
+	{ Gimmicks::Type::Box2, 200 },
+	{ Gimmicks::Type::Bully, 200 },
+	{ Gimmicks::Type::Child, 250 },
+	{ Gimmicks::Type::Women, 150 },
+	{ Gimmicks::Type::Wall, 150 },
+	{ Gimmicks::Type::Grandma, 150 },
+	{ Gimmicks::Type::Bully, 50 },
+	{ Gimmicks::Type::Box2, 150 },
+	{ Gimmicks::Type::Wall, 200 },
+	{ Gimmicks::Type::Hallucination, 130 },
+	{ Gimmicks::Type::Women, 50 },
+	{ Gimmicks::Type::Hallucination, 50 },
+	{ Gimmicks::Type::Hallucination, 50 },
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Child, 50 },
+	{ Gimmicks::Type::Grandma, 50 },
+	{ Gimmicks::Type::Box, 350 },
+	{ Gimmicks::Type::Box, 100 },
+	{ Gimmicks::Type::Box2, 200 },
+	{ Gimmicks::Type::Box, 50 },
+	{ Gimmicks::Type::Hallucination, 150 },
+	{ Gimmicks::Type::Wall, 150 },
+	{ Gimmicks::Type::Box, 250 },
+	{ Gimmicks::Type::Box2, 50 },
+	{ Gimmicks::Type::Box2, 50 },
+	{ Gimmicks::Type::Box, 50 },
+	{ Gimmicks::Type::Wall, 200 },
+	{ Gimmicks::Type::Bully, 50 },
+	{ Gimmicks::Type::Wall, 50 },
+	{ Gimmicks::Type::Wall, 50 },
+	{ Gimmicks::Type::Wall, 50 },
+	{ Gimmicks::Type::Bully, 100 },
+	{ Gimmicks::Type::Grandma, 150 },
+	{ Gimmicks::Type::Bully, 50 },
+	{ Gimmicks::Type::Child, 100 },
+	{ Gimmicks::Type::Wall, 200 },
+	{ Gimmicks::Type::Hallucination, 150 },
+	{ Gimmicks::Type::Women, 150 },
+	{ Gimmicks::Type::Women, 50 },
+	{ Gimmicks::Type::Women, 50 },
+	{ Gimmicks::Type::Grandma, 200 },
+	{ Gimmicks::Type::Grandma, 80 },
+	{ Gimmicks::Type::Child, 150 },
+	{ Gimmicks::Type::Goal, 300 }
+
 };
 
 std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
@@ -193,3 +246,4 @@ std::vector<StageData>ConvertToAbsolute(const std::vector<StageData>& relData)
 std::vector<StageData> data0 = ConvertToAbsolute(std::vector<StageData>(std::begin(data_rel), std::end(data_rel)));
 std::vector<StageData> data1 = ConvertToAbsolute(std::vector<StageData>(std::begin(data1_rel), std::end(data1_rel)));
 std::vector<StageData> data2 = ConvertToAbsolute(std::vector<StageData>(std::begin(data2_rel), std::end(data2_rel)));
+std::vector<StageData> data3 = ConvertToAbsolute(std::vector<StageData>(std::begin(data3_rel), std::end(data3_rel)));

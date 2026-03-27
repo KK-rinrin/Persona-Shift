@@ -17,6 +17,7 @@ GameScene::GameScene(int stageNo) : SceneBase()
 	if (stageNo == 0) currentData_ = data0;
 	if (stageNo == 1) currentData_ = data1;
 	if (stageNo == 2) currentData_ = data2;
+	if (stageNo == 3) currentData_ = data3;
 
 }
 
@@ -347,6 +348,8 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 			// ギミックを突破する処理
 			gimmick->Toppa();
 			toppaCounter = TOPPA_DISP_TIME;
+			if (GetRand(100) <= BOX2_HP_GAIN_CHANCE)
+				player_->DifHP(1);	// 箱を開けてHPを回復
 		}
 		else
 		{
