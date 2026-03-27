@@ -134,21 +134,18 @@ StageData data1_rel[] =
 	{ Gimmicks::Type::Bully, 250 },
 
 	// --- ここから完全ミックス ---
-	{ Gimmicks::Type::Women, 450 },
-	{ Gimmicks::Type::Child, 250 },
-	{ Gimmicks::Type::Box2, 250 },
+	{ Gimmicks::Type::Women, 350 },
+	{ Gimmicks::Type::Child, 200 },
+	{ Gimmicks::Type::Box2, 200 },
+	{ Gimmicks::Type::Hallucination, 200 },
+	{ Gimmicks::Type::Bully, 200 },
+	{ Gimmicks::Type::Box, 200 },
+	{ Gimmicks::Type::Grandma, 200 },
+	{ Gimmicks::Type::Wall, 200 },
+
 	{ Gimmicks::Type::Hallucination, 250 },
-	{ Gimmicks::Type::Bully, 250 },
-	{ Gimmicks::Type::Box, 250 },
-	{ Gimmicks::Type::Grandma, 250 },
-	{ Gimmicks::Type::Wall, 250 },
-
-	// 終盤
-	{ Gimmicks::Type::Hallucination, 350 },
-	{ Gimmicks::Type::Box2, 250 },
-
-	// ユウ系で締め
-	{ Gimmicks::Type::Child, 270 },
+	{ Gimmicks::Type::Box2, 200 },
+	{ Gimmicks::Type::Child, 200 },
 
 	{ Gimmicks::Type::Goal, 400 }
 };

@@ -155,7 +155,7 @@ void GameScene::Update(void)
 			break;
 		default:
 			// デフォルトはミュート
-			MusicManager::GetInstance().SwitchTo("", 500);
+			MusicManager::GetInstance().SwitchTo("", 200);
 			break;
 		}
 	}

@@ -23,8 +23,11 @@ private:
 	// 何か必要ならここにメンバ変数を追加
 	int bg_; // 背景
 	int logo_; // ロゴ
-	int startimg_; // スタートの文字
+	int startimg_; // クリアの文字
 	int prevAllKey, nowAllKey;
+
+	int jingleHandle_; // ジングルのハンドル
+	bool jinglePlayed_; // ジングルが再生されたかどうかのフラグ
 
 	// 上下に移動
 	int moveY_;

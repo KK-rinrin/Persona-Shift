@@ -11,6 +11,8 @@ GameClearScene::GameClearScene()
 	moveY_ = 0;
 	isMovingUp_ = true;
 	nowAllKey = prevAllKey = 0;
+	jingleHandle_ = -1;
+	jinglePlayed_ = false;
 }
 
 GameClearScene::~GameClearScene()
@@ -28,10 +30,17 @@ void GameClearScene::Load(void)
 	bg_ = LoadGraph((Application::PATH_IMAGE + "bg.png").c_str());
 	logo_ = LoadGraph((Application::PATH_GAME + "GameClear.png").c_str());
 	startimg_ = LoadGraph((Application::PATH_GAME + "push_to_title.png").c_str());
+	jingleHandle_ = LoadSoundMem((Application::PATH_MUSIC + "Game_Clear.wav").c_str());
 }
 
 void GameClearScene::Update(void)
 {
+	if (!jinglePlayed_)
+	{
+		PlaySoundMem(jingleHandle_, DX_PLAYTYPE_BACK);
+		jinglePlayed_ = true;
+	}
+
 	prevAllKey = nowAllKey;
 	nowAllKey = CheckHitKeyAll(DX_CHECKINPUT_KEY);
 
@@ -75,4 +84,5 @@ void GameClearScene::Delete(void)
 	DeleteGraph(bg_);
 	DeleteGraph(logo_);
 	DeleteGraph(startimg_);
+	DeleteSoundMem(jingleHandle_);
 }
