@@ -41,6 +41,9 @@ private:
 	bool CollisionCheckRectCenter(Gimmicks*gimmick);   //ギミックとプレイヤーの当たり判定
 	void SetEffect(void);   //ギミック突破時のエフェクト再生
 
+	void UpdatePauseMenu();
+	void DrawPauseMenu();
+
 	int stageIndex_;	// 次に出すギミックのインデックス
 
 	int progress_;	// 進行度
@@ -61,4 +64,6 @@ private:
 
 	// 直前フレームの人格（BGM切替判定用）
 	Player::Personality currentPersonality_;
+
+	bool isPause_;
 };

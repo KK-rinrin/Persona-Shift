@@ -11,6 +11,13 @@
 #include "../Lv/StageDesign.h"
 #include "../Music/MusicManager.h"
 
+// ポーズメニューの状態（このファイル内で共有）
+static int g_pauseMenuIndex = 0;
+static bool g_prevUp = false;
+static bool g_prevDown = false;
+static bool g_prevConfirm = false;
+static bool g_prevEsc = false;
+
 GameScene::GameScene(int stageNo) : SceneBase()
 {
 	//	gimmicks_.clear();
@@ -63,6 +70,12 @@ void GameScene::Init()
 
 	//一時的な描画領域の作成
 	tempScreen = MakeScreen(Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, true);
+
+	// ポーズ状態初期化
+	isPause_ = false;
+	g_pauseMenuIndex = 0;
+	g_prevUp = g_prevDown = g_prevConfirm = g_prevEsc = false;
+
 }
 
 void GameScene::Load(void)
@@ -78,6 +91,16 @@ void GameScene::Load(void)
 
 void GameScene::Update(void)
 {
+	if (isPause_)
+	{
+		UpdatePauseMenu();
+		return;
+	}
+	else if (CheckHitKey(KEY_INPUT_ESCAPE) || CheckHitKey(KEY_INPUT_X))
+	{
+		g_pauseMenuIndex = 0;
+		isPause_ = true;
+	}
 
 	//ヒットスロー
 	if (slowCounter > 0)
@@ -248,25 +271,27 @@ void GameScene::Draw(void)
 
 
 	//プレイヤー点滅処理
-		if (blinkCounter > 0) {
-			//BLINK_INTERVAL間隔でON/OFFを切り替える
-			if ((blinkCounter / BLINK_INTERVAL) % 2 == 0)
-			{
-				player_->Draw();
-			}
-			else
-			{
-				//描画しない
-			}
-			if (blinkCounter <= BLINK_DISP_TIME - 60)
-				player_->SetDamaged(false);
-		}
-		else
-		{
-			//通常時は普通に描画
-			player_->Draw();
-		}
+	if (blinkCounter > 0) {
+	//BLINK_INTERVAL間隔でON/OFFを切り替える
+	if ((blinkCounter / BLINK_INTERVAL) % 2 == 0)
+	{
+		player_->Draw();
+	}
+	else
+	{
+		//描画しない
+	}
+	if (blinkCounter <= BLINK_DISP_TIME - 60)
+		player_->SetDamaged(false);
+	}
+	else
+	{
+		//通常時は普通に描画
+		player_->Draw();
+	}
 
+	if (isPause_)
+		DrawPauseMenu();
 }
 
 void GameScene::Delete(void)
@@ -528,3 +553,101 @@ void GameScene::SetEffect(void)
 
 }
 #endif
+
+void GameScene::UpdatePauseMenu()
+{
+	// メニュー項目数
+	const int menuCount = 3;
+
+	// 現在のキー状態（押しているか）
+	bool nowUp = (CheckHitKey(KEY_INPUT_UP) != 0) || (CheckHitKey(KEY_INPUT_W) != 0);
+	bool nowDown = (CheckHitKey(KEY_INPUT_DOWN) != 0) || (CheckHitKey(KEY_INPUT_S) != 0);
+	bool nowConfirm = (CheckHitKey(KEY_INPUT_RETURN) != 0) || (CheckHitKey(KEY_INPUT_SPACE) != 0);
+	bool nowEsc = (CheckHitKey(KEY_INPUT_ESCAPE) != 0);
+
+	// 上キーの立ち上がり
+	if (nowUp && !g_prevUp)
+	{
+		g_pauseMenuIndex--;
+		if (g_pauseMenuIndex < 0) g_pauseMenuIndex = 0;
+	}
+
+	// 下キーの立ち上がり
+	if (nowDown && !g_prevDown)
+	{
+		g_pauseMenuIndex++;
+		if (g_pauseMenuIndex >= menuCount) g_pauseMenuIndex = menuCount - 1;
+	}
+
+	// 決定（Enter / Space）
+	if (nowConfirm && !g_prevConfirm)
+	{
+		switch (g_pauseMenuIndex)
+		{
+		case 0: // 再開 resume
+			isPause_ = false;
+			break;
+		case 1: // やり直す start over（現在のステージを再読み込み）
+			SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
+			break;
+		case 2: // タイトルに戻る back to title
+			SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::TITLE);
+			break;
+		}
+	}
+
+	// ESC はメニューに関係なく続行
+	if ((nowEsc && !g_prevEsc) || CheckHitKey(KEY_INPUT_X))
+	{
+		isPause_ = false;
+	}
+
+	// 前フレーム状態を更新
+	g_prevUp = nowUp;
+	g_prevDown = nowDown;
+	g_prevConfirm = nowConfirm;
+	g_prevEsc = nowEsc;
+}
+
+void GameScene::DrawPauseMenu()
+{
+	// 黒半透明オーバーレイ
+	const int overlayAlpha = 160;
+	SetDrawBlendMode(DX_BLENDMODE_ALPHA, overlayAlpha);
+	DrawBox(0, 0, Application::SCREEN_SIZE_X, Application::SCREEN_SIZE_Y, GetColor(0, 0, 0), true);
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+
+	// メニュー基本位置（左揃え）
+	const int baseX = 80;
+	const int baseY = 120;
+	const int lineHeight = 40;
+
+	// 項目テキスト（日本語 + 英語）
+	const char* menuItems[3] = {
+		"再開 resume",
+		"やり直す start over",
+		"タイトルに戻る back to title"
+	};
+
+	// 描画：選択マークとテキスト
+	for (int i = 0; i < 3; ++i)
+	{
+		int y = baseY + i * lineHeight;
+		if (i == g_pauseMenuIndex)
+		{
+			// 選択マーカー（ASCII の '>'）を左に表示
+			DrawString(baseX - 24, y, ">", GetColor(255, 200, 0));
+			// 選択中テキストは白
+			DrawString(baseX, y, menuItems[i], GetColor(255, 255, 255));
+		}
+		else
+		{
+			// 非選択テキストは薄めのグレー
+			DrawString(baseX, y, menuItems[i], GetColor(200, 200, 200));
+		}
+	}
+
+	// ヒント（小さめ）を下部に表示
+	const char* hint = "ESC = resume";
+	DrawString(16, Application::SCREEN_SIZE_Y - 24, hint, GetColor(180, 180, 180));
+}
