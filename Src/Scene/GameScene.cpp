@@ -335,77 +335,53 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Child)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
+
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Grandma)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Bully)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else
 		{
-			// ギミックを突破失敗処理
-			player_->DifHP(-1);
-			//カウンターの値の設定
-			slowCounter = SLOW_DISP_TIME;
-			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+			GimmickFail(1);
+
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Logic)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Box)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Box2)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
-			if (GetRand(100) <= BOX2_HP_GAIN_CHANCE)
-				player_->DifHP(1);	// 箱を開けてHPを回復
+			GimmickToppa(gimmick);
 		}
 		else
 		{
-			// ギミックを突破失敗処理
-			player_->DifHP(-1);
-			//カウンターの値の設定
-			slowCounter = SLOW_DISP_TIME;
-			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+			GimmickFail(1);
+
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Slayer)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Wall)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Bully)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else
 		{
-			// ギミックを突破失敗処理
-			player_->DifHP(-1);
-			//カウンターの値の設定
-			slowCounter = SLOW_DISP_TIME;
-			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+			GimmickFail(1);
+
 		}
 	}
 	else if (player_->GetPersonality() == Player::Personality::Haze)
@@ -424,17 +400,35 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		}
 		else
 		{
-			// ギミックを突破失敗処理
-			player_->DifHP(-1);
-			//カウンターの値の設定
-			slowCounter = SLOW_DISP_TIME;
-			blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+			GimmickFail(1);
 		}
 	}
 
 	// ギミックを通過後、また判定されないようにする処理
 	gimmick->Passed();
 
+}
+void GameScene::GimmickToppa(Gimmicks* gimmick)
+{
+	gimmick->Toppa();
+	toppaCounter = TOPPA_DISP_TIME;
+	combo_++;
+	ComboHPGainCheck();
+}
+void GameScene::GimmickFail(int subHP)
+{
+	combo_ = 0;
+	player_->DifHP(-subHP);
+	//カウンターの値の設定
+	slowCounter = SLOW_DISP_TIME;
+	blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+}
+void GameScene::ComboHPGainCheck()
+{
+	if (combo_ == COMBO_PER_RECOVERY)
+	{
+		player_->DifHP(1);
+	}
 }
 #if 0
 
@@ -552,6 +546,7 @@ void GameScene::SetEffect(void)
 	}
 
 }
+
 #endif
 
 void GameScene::UpdatePauseMenu()

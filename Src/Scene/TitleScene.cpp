@@ -27,10 +27,12 @@ void TitleScene::Load(void)
 	bg_ = LoadGraph((Application::PATH_IMAGE + "bg.png").c_str());
 	logo_ = LoadGraph((Application::PATH_TITLE + "logo.png").c_str());
 	startimg_ = LoadGraph((Application::PATH_TITLE + "push_to_start.png").c_str());
+	bgm_ = LoadSoundMem((Application::PATH_MUSIC + "Title.wav").c_str());
 }
 
 void TitleScene::Update(void)
 {
+
 	prevAllKey = nowAllKey;
 	nowAllKey = CheckHitKeyAll(DX_CHECKINPUT_KEY);
 
@@ -49,6 +51,9 @@ void TitleScene::Update(void)
 
 void TitleScene::Draw(void)
 {
+	if (!CheckSoundMem(bgm_))
+		PlaySoundMem(bgm_, DX_PLAYTYPE_LOOP);
+
 	DrawGraph(0, 0, bg_, false);
 	int x = Application::SCREEN_SIZE_X / 2;
 	DrawRotaGraph(x, 150, 1.0, 0.0, logo_, true);
@@ -62,4 +67,6 @@ void TitleScene::Delete(void)
 	DeleteGraph(bg_);
 	DeleteGraph(logo_);
 	DeleteGraph(startimg_);
+	StopSoundMem(bgm_);
+	DeleteSoundMem(bgm_);
 }

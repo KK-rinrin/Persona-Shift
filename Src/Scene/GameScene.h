@@ -18,7 +18,7 @@ public:
 	static constexpr int BLINK_INTERVAL = 15;   //点滅のON/OFFを切り替える間隔(フレーム)
 	static constexpr int TOPPA_DISP_TIME = 30;   //スロー表示する時間(フレーム数)
 	
-	static constexpr int BOX2_HP_GAIN_CHANCE = 80;	// 箱ギミック突破時のHP回復獲得率
+	static constexpr int COMBO_PER_RECOVERY = 10;
 
 public:
 
@@ -36,6 +36,11 @@ public:
 
 private:
 	void CheckGimmicks(Gimmicks* gimmick);	// ギミックの判定
+	void GimmickToppa(Gimmicks* gimmick);
+	void GimmickFail(int subHP);
+
+	void ComboHPGainCheck();
+
 	void SetGimmick(Gimmicks* gimmick);	// ギミックの設置
 	void CollisionCheck(Gimmicks* gimmick);
 	bool CollisionCheckRectCenter(Gimmicks*gimmick);   //ギミックとプレイヤーの当たり判定
@@ -55,6 +60,8 @@ private:
 	int walltoppaCounter;    //壁ギミック突破用のカウンター
 	int hallucinationtoppaCounter;    //幻覚ギミック突破用のカウンター
 	int toppaCounter;
+
+	int combo_; // コンボ数
 
 	Player* player_;	// プレイヤー
 	std::vector<Gimmicks*> gimmicks_;	// ギミックのリスト

@@ -23,6 +23,7 @@ private:
 	int bg_; // 背景
 	int logo_; // ロゴ
 	int startimg_; // スタートの文字
+	int bgm_;	// BGM
 	int prevAllKey, nowAllKey;
 
 	// 点滅処理用
