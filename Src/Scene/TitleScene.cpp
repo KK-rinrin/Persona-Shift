@@ -36,7 +36,7 @@ void TitleScene::Update(void)
 
 	if (prevAllKey>0&&nowAllKey==0)
 	{
-		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
+		SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::SELECT);
 	}
 
 	blinkCount_++;

@@ -2,11 +2,12 @@
 #include "SceneBase.h"
 #include <vector>
 #include "../Object/BG/BG.h"
+#include "../Object/Actor/Player.h"
 
 class Stage;
-class Player;
 class Gimmicks;
 class UI;
+class StageData;
 
 class GameScene : public SceneBase
 {
@@ -16,12 +17,13 @@ public:
 	static constexpr int BLINK_DISP_TIME = 180;   //キャラクターを点滅させる時間(フレーム)
 	static constexpr int BLINK_INTERVAL = 15;   //点滅のON/OFFを切り替える間隔(フレーム)
 	static constexpr int TOPPA_DISP_TIME = 30;   //スロー表示する時間(フレーム数)
-
+	
+	static constexpr int BOX2_HP_GAIN_CHANCE = 80;	// 箱ギミック突破時のHP回復獲得率
 
 public:
 
 	// コンストラクタ
-	GameScene(void);
+	GameScene(int stageNo);
 
 	// デストラクタ
 	~GameScene(void) override;
@@ -53,6 +55,10 @@ private:
 
 	Player* player_;	// プレイヤー
 	std::vector<Gimmicks*> gimmicks_;	// ギミックのリスト
+	std::vector<StageData> currentData_;	// 現在のステージのデータ
 	BG bg_;	// 背景
 	UI* ui_;	// UI
+
+	// 直前フレームの人格（BGM切替判定用）
+	Player::Personality currentPersonality_;
 };

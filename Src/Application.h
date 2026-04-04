@@ -17,6 +17,7 @@ public:
 	static const std::string PATH_EFFECT;
 	static const std::string PATH_TITLE;
 	static const std::string PATH_GAME;
+	static const std::string PATH_MUSIC;
 	//-------------------------------------------
 
 	// インスタンスを明示的に生成
@@ -24,6 +25,9 @@ public:
 
 	// インスタンスの取得
 	static Application& GetInstance(void);
+
+	//ステージナンバー
+	static int stageNumber;
 
 	// 初期化
 	void Init(void);

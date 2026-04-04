@@ -4,12 +4,14 @@
 #include "Application.h"
 
 Application* Application::instance_ = nullptr;
+int Application::stageNumber = 0;
 
 const std::string Application::PATH_DATA= "Data/";
 const std::string Application::PATH_IMAGE = PATH_DATA + "Image/";
 const std::string Application::PATH_EFFECT = PATH_DATA + "Effect/";
 const std::string Application::PATH_TITLE = PATH_IMAGE + "Title/";
 const std::string Application::PATH_GAME = PATH_IMAGE + "Game/";
+const std::string Application::PATH_MUSIC = PATH_DATA + "BGM/";
 
 void Application::CreateInstance(void)
 {
