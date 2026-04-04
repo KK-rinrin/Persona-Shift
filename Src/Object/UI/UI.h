@@ -34,6 +34,16 @@ public:
 	void SetProgress(int progress, int maxProgress);
 	int progress_ = 0;
 	int maxProgress_ = 1;
+	void StartCombo(int combo, int addScore);
+	bool showCombo_;
+	int addScore_ = 0;
+	int combo_=0; // コンボ数
+	int score_=0; //スコア
+	float comboScale_ = 1.0f;
+	float comboScalevel_ = 0.0f;
+	void DrawNumberFixed(int x, int y, int num, int digits, float scale);
+	void DrawNumberFixed2(int x, int y, int num, int digits, float scale);
+	void DrawScore();
 
 private:
 	void DrawPersonalityUI();
@@ -49,4 +59,7 @@ private:
 	int futoHandle_; // 選択中を示す太枠
 	int sinchokuHandle_;   //進捗バーの画像ハンドル
 	int perSinchokuHandle_[static_cast<int>(Player::Personality::MAX)];//進捗バーに表示する人格UI画像ハンドル
+	int comboText_;
+	int number_[10];
+	int numberGray_;
 };

@@ -336,7 +336,6 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 		if (gimmick->GetType() == Gimmicks::Type::Child)
 		{
 			GimmickToppa(gimmick);
-
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Grandma)
 		{
@@ -388,15 +387,11 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	{
 		if (gimmick->GetType() == Gimmicks::Type::Hallucination)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else if (gimmick->GetType() == Gimmicks::Type::Women)
 		{
-			// ギミックを突破する処理
-			gimmick->Toppa();
-			toppaCounter = TOPPA_DISP_TIME;
+			GimmickToppa(gimmick);
 		}
 		else
 		{
@@ -412,20 +407,27 @@ void GameScene::GimmickToppa(Gimmicks* gimmick)
 {
 	gimmick->Toppa();
 	toppaCounter = TOPPA_DISP_TIME;
-	combo_++;
 	ComboHPGainCheck();
+	ui_->combo_++;
+	int addScore = 100 * ui_->combo_;
+	ui_->score_ += addScore;
+	//UIに通知
+	ui_->StartCombo(ui_->combo_, addScore);
+
 }
 void GameScene::GimmickFail(int subHP)
 {
-	combo_ = 0;
+	ui_->combo_= 0;
 	player_->DifHP(-subHP);
 	//カウンターの値の設定
 	slowCounter = SLOW_DISP_TIME;
 	blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
+	//UIに通知
+	ui_->StartCombo(0, ui_->score_);
 }
 void GameScene::ComboHPGainCheck()
 {
-	if (combo_ == COMBO_PER_RECOVERY)
+	if (ui_->combo_ == COMBO_PER_RECOVERY)
 	{
 		player_->DifHP(1);
 	}

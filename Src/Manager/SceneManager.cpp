@@ -184,11 +184,7 @@ void SceneManager::DoChangeScene(SCENE_ID sceneId)
 		scene_ = new SelectScene();
 		break;
 	case SCENE_ID::GAME:
-<<<<<<< HEAD
-		scene_ = new GameScene();
-=======
 		scene_ = new GameScene(Application::stageNumber);
->>>>>>> origin/master
 		break;
 	case SCENE_ID::GAMEOVER:
 		scene_ = new GameOverScene();

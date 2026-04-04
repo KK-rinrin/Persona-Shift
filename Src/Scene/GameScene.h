@@ -61,7 +61,6 @@ private:
 	int hallucinationtoppaCounter;    //幻覚ギミック突破用のカウンター
 	int toppaCounter;
 
-	int combo_; // コンボ数
 
 	Player* player_;	// プレイヤー
 	std::vector<Gimmicks*> gimmicks_;	// ギミックのリスト

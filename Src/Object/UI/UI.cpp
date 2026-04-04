@@ -1,4 +1,5 @@
 #include "UI.h"
+#include "../../Scene/GameScene.h"
 
 UI::UI(Player* player)
 {
@@ -50,7 +51,13 @@ void UI::Load()
 	futoHandle_ = LoadGraph("Data/Image/Game/UI/futowaku.png");
 	sinchokuHandle_ = LoadGraph("Data/Image/Game/UI/sinchoku_bar.png");
 
+		comboText_ = LoadGraph("Data/Image/Game/UI/combo.png");
 
+		for (int i = 0; i < 10; i++) {
+			number_[i] = LoadGraph(("Data/Image/Game/UI/numbers/" + std::to_string(i) + ".png").c_str());
+		}
+		numberGray_ = LoadGraph("Data/Image/Game/UI/numbers/0_gray.png");
+	
 }
 
 void UI::Update()
@@ -75,6 +82,16 @@ void UI::Update()
 			}
 		}
 	}
+
+		if (!showCombo_) return;
+
+		// 拡大縮小アニメーション
+		comboScale_ += comboScalevel_;
+		if (comboScale_ < 1.0f) {
+			comboScale_ = 1.0f;
+			comboScalevel_ = 0.0f;
+		}
+
 }
 
 void UI::Draw()
@@ -103,6 +120,46 @@ void UI::Draw()
 
 	// 人格UI
 	DrawPersonalityUI();
+
+	//スコアの表示
+	DrawScore();
+
+	if (!showCombo_)return;
+
+	int baseX = 700;
+	int baseY = 150;
+
+	//COMBOの画像
+	int w=1;
+	int h=1;
+	DrawGraph(baseX, baseY, comboText_, true);
+
+	DrawExtendGraph(
+		baseX,
+		baseY,
+		baseX + int(w * comboScale_),
+		baseY + int(h * comboScale_),
+		comboText_,
+		true
+	);
+
+	//コンボ数
+	DrawNumberFixed(
+		baseX - int(60 * comboScale_),
+		baseY,
+		combo_,
+		2,
+		0.7
+	);
+
+	//+スコア
+	DrawNumberFixed(
+		baseX+70,
+		baseY+60,
+		addScore_,
+		4,
+		0.7
+	);
 }
 
 void UI::Delete()
@@ -123,6 +180,8 @@ void UI::Delete()
 	DeleteGraph(selectedHandle_);
 	DeleteGraph(futoHandle_);
 	DeleteGraph(sinchokuHandle_);
+	DeleteGraph(numberGray_);
+	DeleteGraph(number_[10]);
 }
 
 void UI::SetProgress(int progress, int maxProgress)
@@ -234,4 +293,77 @@ void UI::DrawProgressBar(Player::Personality per)
 			true
 		);
 	}
+}
+
+void UI::StartCombo(int combo, int addScore)
+{
+	//コンボ数が0なら表示しない
+	if (combo <= 0) {
+		showCombo_ = false;
+		return;
+	}
+	combo_ = combo;
+	addScore_ = addScore;
+
+	showCombo_ = true;
+	comboScale_ = 1.8f;   //ポップ開始
+	comboScalevel_ = -0.05f; //徐々に縮む
+}
+
+void UI::DrawNumberFixed(int x, int y, int num, int digits, float scale)
+{
+	std::string s = std::to_string(num);
+
+	for (int i = 0; i < digits; i++){
+		int n = s[i] - '0';
+
+		int handle = (i == 0 && n == 0) ? numberGray_ : number_[n];
+
+		int w = int(40 * scale);
+		int h = int(60 * scale);
+
+		DrawExtendGraph(x, y, x + w, y + h, handle, true);
+		x += w;
+	}
+	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
+}
+void UI::DrawNumberFixed2(int x, int y, int num, int digits, float scale)
+{
+	std::string s = std::to_string(num);
+	while (s.size() < digits) s = "0" + s;
+
+	bool leadingZero = true;
+
+	for (int i = 0; i < digits; i++) {
+		int n = s[i] - '0';
+
+		int handle;
+		if (leadingZero && n == 0) {
+			handle = numberGray_;   // ← ここでアップロードした画像を使う
+		}
+		else {
+			handle = number_[n];
+			leadingZero = false;
+		}
+
+		int w = 20;
+		int h = 40;
+
+		DrawExtendGraph(x, y, x + w, y + h, handle, true);
+
+		x += w;
+	}
+
+}
+void UI::DrawScore()
+{
+	//画面サイズ取得
+	int screenW, screenH;
+	GetScreenState(&screenW, &screenH, nullptr);
+
+	int x = 200;
+	int y = screenH - 120;
+
+	//スコアを表示
+	DrawNumberFixed2(x, y, score_, 8, 1.5f);
 }
