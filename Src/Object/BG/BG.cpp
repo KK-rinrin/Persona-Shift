@@ -61,17 +61,8 @@ void BG::Draw()
 	DrawGraph(house1X_, GROUND_Y, houseHandle_, true);
 	DrawGraph(house2X_, GROUND_Y, houseHandle_, true);
 
-	// d‚È‚è‡‚ðl—¶‚µ‚Ä’n–Ê‚ð•`‰æ
-	if (ground1X_ > ground2X_)
-	{
-		DrawGraph(ground1X_, GROUND_Y, groundHandle_, true);
-		DrawGraph(ground2X_, GROUND_Y, groundHandle_, true);
-	}
-	else
-	{
-		DrawGraph(ground2X_, GROUND_Y, groundHandle_, true);
-		DrawGraph(ground1X_, GROUND_Y, groundHandle_, true);
-	}
+	DrawGraph(ground1X_, GROUND_Y, groundHandle_, true);
+	DrawGraph(ground2X_, GROUND_Y, groundHandle_, true);
 
 }
 
