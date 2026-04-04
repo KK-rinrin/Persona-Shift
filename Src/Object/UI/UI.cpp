@@ -346,8 +346,8 @@ void UI::DrawNumberFixed2(int x, int y, int num, int digits, float scale)
 			leadingZero = false;
 		}
 
-		int w = 20;
-		int h = 40;
+		int w = 25;
+		int h = 45;
 
 		DrawExtendGraph(x, y, x + w, y + h, handle, true);
 
