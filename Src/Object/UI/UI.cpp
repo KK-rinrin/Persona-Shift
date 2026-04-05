@@ -1,5 +1,6 @@
 #include "UI.h"
 #include "../../Scene/GameScene.h"
+#include <string>
 
 UI::UI(Player* player)
 {
@@ -16,6 +17,7 @@ void UI::Init()
 
 void UI::Load()
 {
+	// UI 固有画像
 	charHandle_ = LoadGraph("Data/Image/Game/UI/HP_char.png");
 	HPHandle_[0] = LoadGraph("Data/Image/Game/UI/heart.png");
 	HPHandle_[1] = LoadGraph("Data/Image/Game/UI/heart_break.png");
@@ -51,13 +53,10 @@ void UI::Load()
 	futoHandle_ = LoadGraph("Data/Image/Game/UI/futowaku.png");
 	sinchokuHandle_ = LoadGraph("Data/Image/Game/UI/sinchoku_bar.png");
 
-		comboText_ = LoadGraph("Data/Image/Game/UI/combo.png");
+	comboText_ = LoadGraph("Data/Image/Game/UI/combo.png");
 
-		for (int i = 0; i < 10; i++) {
-			number_[i] = LoadGraph(("Data/Image/Game/UI/numbers/" + std::to_string(i) + ".png").c_str());
-		}
-		numberGray_ = LoadGraph("Data/Image/Game/UI/numbers/0_gray.png");
-	
+	// 数字画像は ScoreRenderer に委譲して読み込む
+	ScoreRenderer::GetInstance().Load();
 }
 
 void UI::Update()
@@ -65,40 +64,36 @@ void UI::Update()
 	int mx, my;
 	GetMousePoint(&mx, &my);
 
-	//左クリックされた瞬間だけ判定
+	// マウスでの人格切替
 	if ((GetMouseInput() & MOUSE_INPUT_LEFT) != 0)
 	{
-		for (int i = 0;i < static_cast<int>(Player::Personality::MAX);i++)
+		for (int i = 0; i < static_cast<int>(Player::Personality::MAX); i++)
 		{
 			int x = PERX + PER_SPACING * i;
 			int y = PERY;
 
-			//UIの当たり判定
 			if (mx >= x && mx <= x + PER_WIDTH &&
 				my >= y && my <= y + PER_HEIGHT)
 			{
-				//クリックされた人格をプレイヤーに設定
 				player_->SetPersonality(static_cast<Player::Personality>(i));
 			}
 		}
 	}
 
-		if (!showCombo_) return;
+	// コンボの視覚アニメ更新は UI が行う。ScoreManager がコンボアクティブか確認する
+	if (!ScoreManager::GetInstance().IsComboActive()) return;
 
-		// 拡大縮小アニメーション
-		comboScale_ += comboScalevel_;
-		if (comboScale_ < 1.0f) {
-			comboScale_ = 1.0f;
-			comboScalevel_ = 0.0f;
-		}
-
+	comboScale_ += comboScalevel_;
+	if (comboScale_ < 1.0f) {
+		comboScale_ = 1.0f;
+		comboScalevel_ = 0.0f;
+	}
 }
 
 void UI::Draw()
 {
 	//進捗バー
 	DrawGraph(5, 0, sinchokuHandle_, true);
-
 
 	// HPUI
 	DrawGraph(CHARX, CHARY, charHandle_, true);
@@ -121,17 +116,18 @@ void UI::Draw()
 	// 人格UI
 	DrawPersonalityUI();
 
-	//スコアの表示
+	// スコア表示
 	DrawScore();
 
-	if (!showCombo_)return;
+	// コンボ表示：ScoreManager から数値を取得
+	if (!ScoreManager::GetInstance().IsComboActive()) return;
 
 	int baseX = 700;
 	int baseY = 150;
 
-	//COMBOの画像
-	int w=1;
-	int h=1;
+	// COMBO 画像描画（既存のアニメーションを維持）
+	int w = 1;
+	int h = 1;
 	DrawGraph(baseX, baseY, comboText_, true);
 
 	DrawExtendGraph(
@@ -143,22 +139,22 @@ void UI::Draw()
 		true
 	);
 
-	//コンボ数
-	DrawNumberFixed(
+	// コンボ数値
+	ScoreRenderer::GetInstance().DrawNumberFixed3(
 		baseX - int(60 * comboScale_),
 		baseY,
-		combo_,
+		ScoreManager::GetInstance().GetCombo(),
 		2,
-		0.7
+		0.7f
 	);
 
-	//+スコア
-	DrawNumberFixed(
-		baseX+70,
-		baseY+60,
-		addScore_,
+	// +スコア
+	ScoreRenderer::GetInstance().DrawNumberFixed3(
+		baseX + 70,
+		baseY + 60,
+		ScoreManager::GetInstance().GetAddScore(),
 		4,
-		0.7
+		0.7f
 	);
 }
 
@@ -180,8 +176,9 @@ void UI::Delete()
 	DeleteGraph(selectedHandle_);
 	DeleteGraph(futoHandle_);
 	DeleteGraph(sinchokuHandle_);
-	DeleteGraph(numberGray_);
-	DeleteGraph(number_[10]);
+
+	// 数字画像は ScoreRenderer に委譲して削除
+	ScoreRenderer::GetInstance().Delete();
 }
 
 void UI::SetProgress(int progress, int maxProgress)
@@ -200,8 +197,6 @@ void UI::DrawPersonalityUI()
 		auto p = static_cast<Player::Personality>(i);		// 人格タグ
 		bool selected = (player_->GetPersonality() == p);	// 選択中の人格かどうか
 
-		// selected ? perSelectedHandle_[i] : perHandle_[i],
-
 		if (selected)
 		{
 			DrawGraph(
@@ -218,7 +213,6 @@ void UI::DrawPersonalityUI()
 			perHandle_[i],
 			true
 		);
-
 
 		// クールダウン中ならオーバーレイ
 		if (player_->isCoolDown(p))
@@ -297,73 +291,41 @@ void UI::DrawProgressBar(Player::Personality per)
 
 void UI::StartCombo(int combo, int addScore)
 {
-	//コンボ数が0なら表示しない
+	// ScoreManager に数値を渡す（視覚用に通知）
+	ScoreManager::GetInstance().StartCombo(combo, addScore);
+
+	// 視覚アニメの初期化は UI 側で行う
 	if (combo <= 0) {
+		comboScale_ = 1.0f;
+		comboScalevel_ = 0.0f;
 		showCombo_ = false;
 		return;
 	}
-	combo_ = combo;
-	addScore_ = addScore;
-
 	showCombo_ = true;
-	comboScale_ = 1.8f;   //ポップ開始
-	comboScalevel_ = -0.05f; //徐々に縮む
+	comboScale_ = 1.8f;
+	comboScalevel_ = -0.05f;
 }
 
-void UI::DrawNumberFixed(int x, int y, int num, int digits, float scale)
-{
-	std::string s = std::to_string(num);
-
-	for (int i = 0; i < digits; i++){
-		int n = s[i] - '0';
-
-		int handle = (i == 0 && n == 0) ? numberGray_ : number_[n];
-
-		int w = int(40 * scale);
-		int h = int(60 * scale);
-
-		DrawExtendGraph(x, y, x + w, y + h, handle, true);
-		x += w;
-	}
-	SetDrawBlendMode(DX_BLENDMODE_NOBLEND, 0);
-}
-void UI::DrawNumberFixed2(int x, int y, int num, int digits, float scale)
-{
-	std::string s = std::to_string(num);
-	while (s.size() < digits) s = "0" + s;
-
-	bool leadingZero = true;
-
-	for (int i = 0; i < digits; i++) {
-		int n = s[i] - '0';
-
-		int handle;
-		if (leadingZero && n == 0) {
-			handle = numberGray_;   // ← ここでアップロードした画像を使う
-		}
-		else {
-			handle = number_[n];
-			leadingZero = false;
-		}
-
-		int w = 25;
-		int h = 45;
-
-		DrawExtendGraph(x, y, x + w, y + h, handle, true);
-
-		x += w;
-	}
-
-}
 void UI::DrawScore()
 {
-	//画面サイズ取得
 	int screenW, screenH;
 	GetScreenState(&screenW, &screenH, nullptr);
 
 	int x = 200;
 	int y = screenH - 120;
 
-	//スコアを表示
-	DrawNumberFixed2(x, y, score_, 8, 1.5f);
+	// ScoreManager から取得して ScoreRenderer で描画
+	int score = ScoreManager::GetInstance().GetScore();
+	ScoreRenderer::GetInstance().DrawNumberFixed2(x, y, score, 8, 1.0f);
+}
+
+void UI::DrawNumberFixed(int x, int y, int num, int digits, float scale)
+{
+	// 単純に ScoreRenderer に委譲
+	ScoreRenderer::GetInstance().DrawNumberFixed(x, y, num, digits, scale);
+}
+
+void UI::DrawNumberFixed2(int x, int y, int num, int digits, float scale)
+{
+	ScoreRenderer::GetInstance().DrawNumberFixed2(x, y, num, digits, scale);
 }

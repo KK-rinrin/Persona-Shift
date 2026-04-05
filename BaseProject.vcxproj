@@ -19,7 +19,9 @@
     </ProjectConfiguration>
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Src\Manager\ScoreManager.cpp" />
     <ClCompile Include="Src\Music\MusicManager.cpp" />
+    <ClCompile Include="Src\Object\UI\ScoreRenderer.cpp" />
     <ClCompile Include="Src\Scene\GameClearScene.cpp" />
     <ClCompile Include="Src\Scene\GameOverScene.cpp" />
     <ClCompile Include="Src\Application.cpp" />
@@ -42,7 +44,9 @@
     <ClCompile Include="Src\Utility\MatrixUtility.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Src\Manager\ScoreManager.h" />
     <ClInclude Include="Src\Music\MusicManager.h" />
+    <ClInclude Include="Src\Object\UI\ScoreRenderer.h" />
     <ClInclude Include="Src\Scene\GameClearScene.h" />
     <ClInclude Include="Src\Scene\GameOverScene.h" />
     <ClInclude Include="Src\Application.h" />

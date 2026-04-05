@@ -1,6 +1,7 @@
 #include <DxLib.h>
 #include "TitleScene.h"
 #include "../Application.h"
+#include "../Music/MusicManager.h"
 
 
 TitleScene::TitleScene()
@@ -32,7 +33,6 @@ void TitleScene::Load(void)
 
 void TitleScene::Update(void)
 {
-
 	prevAllKey = nowAllKey;
 	nowAllKey = CheckHitKeyAll(DX_CHECKINPUT_KEY);
 

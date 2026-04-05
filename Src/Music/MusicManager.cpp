@@ -59,7 +59,6 @@ void MusicManager::StartSynchronized(const std::vector<std::string>& keys, const
 		auto& e = it->second;
 		if (!e.playing)
 		{
-			// ループ再生に変更
 			PlaySoundMem(e.handle, DX_PLAYTYPE_LOOP, TRUE); // ループ再生
 			e.playing = true;
 		}

@@ -1,6 +1,8 @@
 #include "GameClearScene.h"
 #include <DxLib.h>
 #include "../Application.h"
+#include "../Object/UI/ScoreRenderer.h"
+#include "../Manager/ScoreManager.h"
 
 
 GameClearScene::GameClearScene()
@@ -30,7 +32,9 @@ void GameClearScene::Load(void)
 	bg_ = LoadGraph((Application::PATH_IMAGE + "bg.png").c_str());
 	logo_ = LoadGraph((Application::PATH_GAME + "GameClear.png").c_str());
 	startimg_ = LoadGraph((Application::PATH_GAME + "push_to_title.png").c_str());
+	scoreChar_ = LoadGraph((Application::PATH_GAME + "/UI/score_char.png").c_str());
 	jingleHandle_ = LoadSoundMem((Application::PATH_MUSIC + "Game_Clear.wav").c_str());
+	ScoreRenderer::GetInstance().Load();
 }
 
 void GameClearScene::Update(void)
@@ -71,10 +75,13 @@ void GameClearScene::Update(void)
 
 void GameClearScene::Draw(void)
 {
+
 	DrawGraph(0, 0, bg_, false);
 	int x = Application::SCREEN_SIZE_X / 2;
 	DrawRotaGraph(x, 150, 1.0, 0.0, logo_, true);
 
+	DrawGraph(100,320, scoreChar_, true);
+	DrawScore();
 	int y = INIT_Y + moveY_;
 	DrawRotaGraph(x, y, 1.0, 0.0, startimg_, true);
 }
@@ -84,5 +91,16 @@ void GameClearScene::Delete(void)
 	DeleteGraph(bg_);
 	DeleteGraph(logo_);
 	DeleteGraph(startimg_);
+	DeleteGraph(scoreChar_);
 	DeleteSoundMem(jingleHandle_);
+	ScoreRenderer::GetInstance().Delete();
+	ScoreManager::GetInstance().Reset();
+}
+
+void GameClearScene::DrawScore()
+{
+	ScoreRenderer& scoreRenderer = ScoreRenderer::GetInstance();
+	int score = ScoreManager::GetInstance().GetScore();
+
+	scoreRenderer.DrawNumberFixed(300, 320, score, 9, 1.0f);
 }

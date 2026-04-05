@@ -1,6 +1,8 @@
 #pragma once
 #include <DxLib.h>
 #include "../Actor/Player.h"
+#include "../../Manager/ScoreManager.h"
+#include "ScoreRenderer.h"
 
 class UI
 {
@@ -34,13 +36,14 @@ public:
 	void SetProgress(int progress, int maxProgress);
 	int progress_ = 0;
 	int maxProgress_ = 1;
+
+	// UI は視覚アニメのみ担当。数値保持は ScoreManager が行う。
 	void StartCombo(int combo, int addScore);
-	bool showCombo_;
-	int addScore_ = 0;
-	int combo_=0; // コンボ数
-	int score_=0; //スコア
+
 	float comboScale_ = 1.0f;
 	float comboScalevel_ = 0.0f;
+
+	// 数字描画は ScoreRenderer に委譲するが、利便性のため宣言は残す
 	void DrawNumberFixed(int x, int y, int num, int digits, float scale);
 	void DrawNumberFixed2(int x, int y, int num, int digits, float scale);
 	void DrawScore();
@@ -60,6 +63,7 @@ private:
 	int sinchokuHandle_;   //進捗バーの画像ハンドル
 	int perSinchokuHandle_[static_cast<int>(Player::Personality::MAX)];//進捗バーに表示する人格UI画像ハンドル
 	int comboText_;
-	int number_[10];
-	int numberGray_;
+
+	// UI 側の表示制御フラグ（視覚アニメ用）
+	bool showCombo_ = false;
 };

@@ -10,6 +10,7 @@
 #include "../Utility/AsoUtility.h"
 #include "../Lv/StageDesign.h"
 #include "../Music/MusicManager.h"
+#include "../Manager/ScoreManager.h"
 
 // ポーズメニューの状態（このファイル内で共有）
 static int g_pauseMenuIndex = 0;
@@ -17,6 +18,7 @@ static bool g_prevUp = false;
 static bool g_prevDown = false;
 static bool g_prevConfirm = false;
 static bool g_prevEsc = false;
+static int g_pauseToggleLock = 0;
 
 GameScene::GameScene(int stageNo) : SceneBase()
 {
@@ -96,11 +98,29 @@ void GameScene::Update(void)
 		UpdatePauseMenu();
 		return;
 	}
-	else if (CheckHitKey(KEY_INPUT_ESCAPE) || CheckHitKey(KEY_INPUT_X))
+	else
 	{
-		g_pauseMenuIndex = 0;
-		isPause_ = true;
+		// ポーズ開閉の入力（ロック中は無視）
+		bool nowOpen = (CheckHitKey(KEY_INPUT_ESCAPE) != 0) || (CheckHitKey(KEY_INPUT_X) != 0);
+		if (g_pauseToggleLock > 0)
+		{
+			g_pauseToggleLock--; // ロックを経過フレームでカウントダウン
+		}
+		else if (nowOpen)
+		{
+			// メニュー初期選択
+			g_pauseMenuIndex = 0;
+			isPause_ = true;
+
+			// ポーズを開いた時点で前フレームのキー状態を現在の状態で埋めておく
+			// これによりキーを押しっぱなしにしたまま次フレームで即閉じるのを防ぐ
+			g_prevUp = (CheckHitKey(KEY_INPUT_UP) != 0) || (CheckHitKey(KEY_INPUT_W) != 0);
+			g_prevDown = (CheckHitKey(KEY_INPUT_DOWN) != 0) || (CheckHitKey(KEY_INPUT_S) != 0);
+			g_prevConfirm = (CheckHitKey(KEY_INPUT_RETURN) != 0) || (CheckHitKey(KEY_INPUT_SPACE) != 0);
+			g_prevEsc = (CheckHitKey(KEY_INPUT_ESCAPE) != 0) || (CheckHitKey(KEY_INPUT_X) != 0);
+		}
 	}
+	
 
 	//ヒットスロー
 	if (slowCounter > 0)
@@ -403,35 +423,45 @@ void GameScene::CheckGimmicks(Gimmicks* gimmick)
 	gimmick->Passed();
 
 }
+
 void GameScene::GimmickToppa(Gimmicks* gimmick)
 {
 	gimmick->Toppa();
 	toppaCounter = TOPPA_DISP_TIME;
-	ComboHPGainCheck();
-	ui_->combo_++;
-	int addScore = 100 * ui_->combo_;
-	ui_->score_ += addScore;
-	//UIに通知
-	ui_->StartCombo(ui_->combo_, addScore);
 
+	// 既存の順序を保持：回復判定を（増加前のコンボで）行ってからコンボ増加
+	ComboHPGainCheck();
+
+	// コンボを ScoreManager に任せて増加・スコア加算させる
+	ScoreManager::GetInstance().IncrementCombo();
+
+	// UI は視覚表示のみ。最新の数値を ScoreManager から取得して通知
+	int addScore = ScoreManager::GetInstance().GetAddScore();
+	ui_->StartCombo(ScoreManager::GetInstance().GetCombo(), addScore);
 }
+
 void GameScene::GimmickFail(int subHP)
 {
-	ui_->combo_= 0;
+	// コンボをクリア（スコアはそのまま）
+	ScoreManager::GetInstance().ClearCombo();
+
 	player_->DifHP(-subHP);
 	//カウンターの値の設定
 	slowCounter = SLOW_DISP_TIME;
 	blinkCounter = BLINK_DISP_TIME;   //点滅時間(フレーム)
-	//UIに通知
-	ui_->StartCombo(0, ui_->score_);
+	//UIに通知（視覚的にコンボ非表示にするため0,0を送る）
+	ui_->StartCombo(0, 0);
 }
+
 void GameScene::ComboHPGainCheck()
 {
-	if (ui_->combo_ == COMBO_PER_RECOVERY)
+	// UI にあった combo_ を参照していた箇所を ScoreManager 経由に変更
+	if (ScoreManager::GetInstance().GetCombo() == COMBO_PER_RECOVERY)
 	{
 		player_->DifHP(1);
 	}
 }
+
 #if 0
 
 void GameScene::SetGimmick(Gimmicks* gimmick)
@@ -560,7 +590,7 @@ void GameScene::UpdatePauseMenu()
 	bool nowUp = (CheckHitKey(KEY_INPUT_UP) != 0) || (CheckHitKey(KEY_INPUT_W) != 0);
 	bool nowDown = (CheckHitKey(KEY_INPUT_DOWN) != 0) || (CheckHitKey(KEY_INPUT_S) != 0);
 	bool nowConfirm = (CheckHitKey(KEY_INPUT_RETURN) != 0) || (CheckHitKey(KEY_INPUT_SPACE) != 0);
-	bool nowEsc = (CheckHitKey(KEY_INPUT_ESCAPE) != 0);
+	bool nowEsc = (CheckHitKey(KEY_INPUT_ESCAPE) != 0 || CheckHitKey(KEY_INPUT_X) != 0);
 
 	// 上キーの立ち上がり
 	if (nowUp && !g_prevUp)
@@ -583,6 +613,7 @@ void GameScene::UpdatePauseMenu()
 		{
 		case 0: // 再開 resume
 			isPause_ = false;
+			g_pauseToggleLock = 10; // 再ポーズ防止の短いロック（フレーム）
 			break;
 		case 1: // やり直す start over（現在のステージを再読み込み）
 			SceneManager::GetInstance().ChangeScene(SceneManager::SCENE_ID::GAME);
@@ -593,10 +624,11 @@ void GameScene::UpdatePauseMenu()
 		}
 	}
 
-	// ESC はメニューに関係なく続行
-	if ((nowEsc && !g_prevEsc) || CheckHitKey(KEY_INPUT_X))
+	// ESC/X はメニューに関係なく続行
+	if ((nowEsc && !g_prevEsc))
 	{
 		isPause_ = false;
+		g_pauseToggleLock = 10; // X押しでも同様にロックを設定
 	}
 
 	// 前フレーム状態を更新

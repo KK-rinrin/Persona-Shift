@@ -72,4 +72,5 @@ private:
 	Player::Personality currentPersonality_;
 
 	bool isPause_;
+	bool prevEsc_;
 };
