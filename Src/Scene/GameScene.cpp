@@ -654,7 +654,7 @@ void GameScene::DrawPauseMenu()
 	// 項目テキスト（日本語 + 英語）
 	const char* menuItems[3] = {
 		"再開 resume",
-		"やり直す start over",
+		"やり直す restart",
 		"タイトルに戻る back to title"
 	};
 
