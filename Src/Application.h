@@ -1,6 +1,8 @@
 #pragma once
 #include <string>
 
+class FpsControl;
+
 class Application
 {
 
@@ -64,5 +66,8 @@ private:
 
 	// デストラクタも同様
 	~Application(void) = default;
+
+	// FPS
+	FpsControl* fps_;
 
 };

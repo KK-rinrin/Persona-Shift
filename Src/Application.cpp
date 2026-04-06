@@ -2,6 +2,7 @@
 #include "Manager/InputManager.h"
 #include "Manager/SceneManager.h"
 #include "Application.h"
+#include "FpsControl/FpsControl.h"
 
 Application* Application::instance_ = nullptr;
 int Application::stageNumber = 0;
@@ -46,6 +47,10 @@ void Application::Init(void)
 		return;
 	}
 
+	// FPS初期化
+	fps_ = new FpsControl;
+	fps_->Init();
+
 	// 乱数のシード値を設定する
 	DATEDATA date;
 
@@ -75,10 +80,17 @@ void Application::Run(void)
 	while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0)
 	{
 
+		// フレームレート更新
+		// 1/60秒経過していないなら再ループさせる
+		if (!fps_->UpdateFrameRate()) continue;
+
 		inputManager.Update();
 		sceneManager.Update();
 
 		sceneManager.Draw();
+
+		fps_->CalcFrameRate();	// フレームレート計算
+		fps_->DrawFrameRate();	// フレームレート描画
 
 		ScreenFlip();
 
@@ -94,6 +106,9 @@ void Application::Destroy(void)
 
 	// 入力制御解放
 	InputManager::GetInstance().Destroy();
+
+	// フレームレート解放
+	delete fps_;
 
 	// DxLib終了
 	if (DxLib_End() == -1)
